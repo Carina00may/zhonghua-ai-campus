@@ -432,6 +432,9 @@ async function start(){
  window.campusEnvironment=campus.environmentControl
  window.campusTest={...campus,polish,features,story,records,state,space,net,buildings,overview,selectBuilding,enterWalk,openRoom,sectionView,orbit,facade,artView}
  renderer.setAnimationLoop(frame)
- if(location.hash==='#free')story.free()
+ if(location.hash==='#free'){
+  story.free()
+  overview()
+ }
 }
 start().catch(()=>location.replace('lite.html?reason=load'))

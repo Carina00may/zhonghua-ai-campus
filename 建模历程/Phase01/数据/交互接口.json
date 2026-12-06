@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "units": "m",
+  "model_coordinates": "Blender Z-up，X东Y北；GLB输出按glTF Y-up；Blender(x,y,z)→glTF(x,z,-y)",
+  "offline": "Zhonghua_Campus_Phase01.blend",
+  "runtime": "实时/Zhonghua_Campus_Exterior.glb",
+  "navigation_enabled": false,
+  "public_routes": "数据/campus.json/road_axes",
+  "cameras": "数据/镜头.json",
+  "tour": {
+    "object": "巡游 · 缓弧",
+    "frame_range": [
+      1,
+      480
+    ],
+    "fps": 24
+  },
+  "collision_policy": "候选外部碰撞体取footprints_m多边形减courtyards_m后沿Z拉伸。架空、门洞及台阶需逐一细化后才能用于通行。现阶段无已验证可走路网。",
+  "assets": [
+    {
+      "asset_id": "ZHC-001",
+      "display_name": "元培楼",
+      "root": "ZHC-001 · 元培楼",
+      "candidate_entry_m": [
+        39.702,
+        5.068
+      ],
+      "collision": "candidate_exterior_shell"
+    },
+    {
+      "asset_id": "ZHC-002",
+      "display_name": "思危楼",
+      "root": "ZHC-002 · 思危楼",
+      "candidate_entry_m": [
+        -61.102,
+        -6.476
+      ],
+      "collision": "candidate_exterior_shell"
+    },
+    {
+      "asset_id": "ZHC-003",
+      "display_name": "起孟楼",
+      "root": "ZHC-003 · 起孟楼",
+      "candidate_entry_m": [
+        -49.557,
+        -94.328
+      ],
+      "collision": "candidate_exterior_shell"
+    },
+    {
+      "asset_id": "ZHC-004",
+      "display_name": "厥文楼",
+      "root": "ZHC-004 · 厥文楼",
+      "candidate_entry_m": [
+        56.597,
+        -109.533
+      ],
+      "collision": "candidate_exterior_shell"
+    },
+    {
+      "asset_id": "ZHC-005",
+      "display_name": "炎培楼",
+      "root": "ZHC-005 · 炎培楼",
+      "candidate_entry_m": [
+        -44.207,
+        -53.781
+      ],
+      "collision": "candidate_exterior_shell"
+    },
+    {
+      "asset_id": "ZHC-006",
+      "display_name": "芒种楼",
+      "root": "ZHC-006 · 芒种楼",
+      "candidate_entry_m": null,
+      "collision": "candidate_exterior_shell"
+    },
+    {
+      "asset_id": "ZHC-007",
+      "display_name": "谷雨楼",
+      "root": "ZHC-007 · 谷雨楼",
+      "candidate_entry_m": null,
+      "collision": "candidate_exterior_shell"
+    },
+    {
+      "asset_id": "ZHC-008",
+      "display_name": "山峰剧场",
+      "root": "ZHC-008 · 山峰剧场",
+      "candidate_entry_m": [
+        39.984,
+        -146.701
+      ],
+      "collision": "candidate_exterior_shell"
+    },
+    {
+      "asset_id": "ZHC-009",
+      "display_name": "操场",
+      "root": "ZHC-009 · 操场",
+      "candidate_entry_m": null,
+      "collision": "ground_only"
+    },
+    {
+      "asset_id": "ZHC-P15",
+      "display_name": "西段公寓乙（楼名待核）",
+      "root": "ZHC-P15 · 西段公寓乙（楼名待核）",
+      "candidate_entry_m": null,
+      "collision": "candidate_exterior_shell"
+    }
+  ]
+}

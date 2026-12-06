@@ -1,0 +1,164 @@
+{
+ "P2 教学楼砂色端墙": {
+  "srgb": "#B6A690",
+  "roughness": 0.72,
+  "metalness": 0.03,
+  "observations": "元培砂骨料"
+ },
+ "P2 暖砂色露骨料": {
+  "srgb": "#A89989",
+  "roughness": 0.77,
+  "metalness": 0.02,
+  "observations": "公寓暖骨料"
+ },
+ "P2 清水混凝土": {
+  "srgb": "#CBC9C1",
+  "roughness": 0.78,
+  "metalness": 0,
+  "observations": "厥文混凝土"
+ },
+ "T3 哑光混凝土": {
+  "srgb": "#C5C4BC",
+  "roughness": 0.76,
+  "metalness": 0,
+  "observations": "厥文混凝土"
+ },
+ "P2 餐厅绿窗框": {
+  "srgb": "#37735A",
+  "roughness": 0.46,
+  "metalness": 0.11,
+  "observations": "起孟绿钢"
+ },
+ "07 餐桌绿脚": {
+  "srgb": "#49846D",
+  "roughness": 0.53,
+  "metalness": 0.12,
+  "observations": "起孟绿钢"
+ },
+ "04 · 活动厅深灰钢材": {
+  "srgb": "#637076",
+  "roughness": 0.44,
+  "metalness": 0.55,
+  "observations": "思危灰铝"
+ },
+ "P2 阳极氧化铝": {
+  "srgb": "#A2AAB0",
+  "roughness": 0.38,
+  "metalness": 0.72,
+  "observations": "思危灰铝"
+ },
+ "P2 深灰窗框": {
+  "srgb": "#515B63",
+  "roughness": 0.48,
+  "metalness": 0.52,
+  "observations": "思危灰铝"
+ },
+ "P2 浅灰矿物墙面": {
+  "srgb": "#D4D1CB",
+  "roughness": 0.79,
+  "metalness": 0.01,
+  "observations": "炎培矿物墙"
+ },
+ "T3 横纹浅米灰石板": {
+  "srgb": "#C6C1B7",
+  "roughness": 0.66,
+  "metalness": 0.01,
+  "observations": "剧场石材"
+ },
+ "P2 浅米灰水平石材": {
+  "srgb": "#C2BDB3",
+  "roughness": 0.71,
+  "metalness": 0,
+  "observations": "剧场石材"
+ },
+ "T3 蓝绿色跑道": {
+  "srgb": "#637778",
+  "roughness": 0.91,
+  "metalness": 0,
+  "observations": "操场跑道"
+ },
+ "P2 浅灰板铺步道": {
+  "srgb": "#BAB9B0",
+  "roughness": 0.77,
+  "metalness": 0,
+  "observations": "步道石板"
+ },
+ "04 · 公寓门前细缝灰石板": {
+  "srgb": "#AEAFA7",
+  "roughness": 0.78,
+  "metalness": 0.01,
+  "observations": "步道石板"
+ },
+ "P2 广场灰砖": {
+  "srgb": "#A9A9A3",
+  "roughness": 0.82,
+  "metalness": 0,
+  "observations": "步道石板"
+ },
+ "04 · 道路沥青": {
+  "srgb": "#777A79",
+  "roughness": 0.88,
+  "metalness": 0,
+  "observations": "路面及门前沥青"
+ },
+ "P2 草坪": {
+  "srgb": "#838E5C",
+  "roughness": 0.94,
+  "metalness": 0,
+  "observations": "生长季草坪"
+ },
+ "04 · 秋草与裸土": {
+  "srgb": "#A39766",
+  "roughness": 0.97,
+  "metalness": 0,
+  "observations": "休眠草坪"
+ },
+ "04 · 朱雀河浅波": {
+  "srgb": "#64756B",
+  "roughness": 0.2,
+  "metalness": 0.16,
+  "observations": "朱雀河水"
+ },
+ "P2 浅灰屋面": {
+  "srgb": "#BEBFB8",
+  "roughness": 0.82,
+  "metalness": 0.03,
+  "observations": "炎培矿物墙"
+ },
+ "04 · 灰褐树皮": {
+  "srgb": "#716B5D",
+  "roughness": 0.94,
+  "metalness": 0,
+  "observations": "公寓暖骨料"
+ },
+ "04 · 香槟色阳台护栏": {
+  "srgb": "#AC9B7D",
+  "roughness": 0.46,
+  "metalness": 0.55,
+  "observations": "公寓暖骨料"
+ },
+ "T3 炭灰座椅软包 · 方案色": {
+  "srgb": "#4A5255",
+  "roughness": 0.96,
+  "metalness": 0,
+  "observations": "思危灰铝"
+ },
+ "07 白蜡木层压板": {
+  "srgb": "#CCB68A",
+  "roughness": 0.57,
+  "metalness": 0.01,
+  "observations": "教室与馆内木面"
+ },
+ "04 · 餐厅抛光水磨石": {
+  "srgb": "#B7B4AB",
+  "roughness": 0.34,
+  "metalness": 0.02,
+  "observations": "步道石板"
+ },
+ "04 · 思危厅抛光石地坪": {
+  "srgb": "#AFB0AA",
+  "roughness": 0.42,
+  "metalness": 0.01,
+  "observations": "步道石板"
+ }
+}

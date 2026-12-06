@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" content="#193d34"><title>来自未来的一封邀请函 · 校园参访</title><link rel="stylesheet" href="visitor.css"></head><body class="letterPage"><header class="masthead"><a href="./">上海中华职业技术学院</a><a href="lite.html">轻量导览</a></header><main>
+<section class="paper" id="invitation"><img class="stamp" src="guide-etching.png" alt="小知"><small class="eyeline">A LETTER FROM THE FUTURE</small><h1>来自未来的一封邀请函</h1><img class="etch" src="theatre-etching.svg" alt="山峰剧场建筑线稿"><div class="letterBody" id="letterCopy"></div><div class="sign">你的AI校园向导<br>小知 · ZHI-01</div><div class="actions"><button id="apply">我想实地参观学校</button><button class="ghost" id="later">下次再来参观</button></div></section>
+<section class="paper" id="application" hidden><small class="eyeline">CAMPUS VISIT</small><h1>校园参访申请</h1><p class="notice" id="availability" role="status"></p>
+<form id="visitForm" hidden autocomplete="off">
+<fieldset id="inputs"><div class="formGrid">
+<label>学生姓名<input name="name" maxlength="60" required></label>
+<label>联系电话<input name="phone" type="tel" inputmode="tel" maxlength="32" required></label>
+<label>参访人数（含本人）<select name="count" required>
+<option value="">请选择</option><option value="1">1人</option><option value="2">2人</option><option value="3">3人</option><option value="4">4人</option><option value="5">5人</option><option value="6">6人及以上</option></select></label>
+<label id="extra" hidden>具体人数<input name="actual" type="number" min="6" max="2147483647" inputmode="numeric" step="1" disabled></label>
+</div><fieldset><legend>意向参访时间（北京时间）</legend><div class="formGrid">
+<label>日期<input type="date" name="visit_date" required></label><label>时间<input type="time" name="slot" required></label>
+</div><p class="note">以上为您的意向参访时间，具体参访安排由招生办老师联系确认。</p></fieldset>
+<label class="hintBox" aria-hidden="true">留空<input name="website" tabindex="-1"></label>
+<details><summary>个人信息保护说明</summary><div id="policy"></div></details>
+<p class="note" id="guardian"></p>
+<label class="check"><input name="consent" type="checkbox" required><span id="consentCopy"></span></label>
+<button id="submit">提交意向申请</button></fieldset></form><p class="error" id="error" role="alert"></p><button class="ghost" id="retry" hidden>重试连接</button><div><a class="back" href="visit.html">返回邀请函</a></div></section>
+<section id="success" class="paper success" hidden><img class="stamp" src="guide-etching.png" alt="小知"><small class="eyeline">CAMPUS VISIT</small><h1>参访申请提交成功！</h1><p id="promise"></p><p>期待与你，在中华相见。</p><p class="note" id="receipt"></p><img class="etch" src="theatre-etching.svg" alt=""><div class="actions"><a class="btn" href="./">返回校园</a><a class="ghost" id="explore" href="lite.html">继续探索</a></div></section>
+</main><script src="visit-form.js" defer></script></body></html>

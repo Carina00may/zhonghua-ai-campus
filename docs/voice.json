@@ -1,0 +1,498 @@
+{
+  "arrival": {
+    "file": "voice/arrival.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "你好，我是小知。",
+        "start": 0.0,
+        "end": 1.439
+      },
+      {
+        "text": "这里是上海中华职业技术学院。我读过这个名字，今天才第一次看见它刻在石壁上。",
+        "start": 1.899,
+        "end": 8.659
+      },
+      {
+        "text": "沿着门前这条路，陪我进去看看吧。",
+        "start": 9.119,
+        "end": 12.01
+      }
+    ]
+  },
+  "learning": {
+    "file": "voice/learning.m4a",
+    "dictionary": "d867ffc192f0",
+    "cues": [
+      {
+        "text": "我们来到元培楼。草坪把两翼的入口连在了一起。",
+        "start": 0.0,
+        "end": 3.82
+      },
+      {
+        "text": "学校的人工智能应用学院设有人工智能技术应用、智能机器人技术等专业。",
+        "start": 4.28,
+        "end": 9.704
+      },
+      {
+        "text": "如果由你设计一台机器人，你会先教它解决什么问题？",
+        "start": 10.164,
+        "end": 14.181
+      }
+    ]
+  },
+  "reading": {
+    "file": "voice/reading.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "这一站，是厥文楼的图书馆。",
+        "start": 0.0,
+        "end": 2.577
+      },
+      {
+        "text": "二层的窗边留着阅读席。你可以在参观点里选一个座位。",
+        "start": 3.037,
+        "end": 7.414
+      },
+      {
+        "text": "我读文字，总想快一些。可坐在这里，好像值得为一行字慢一点。",
+        "start": 7.874,
+        "end": 13.039
+      }
+    ]
+  },
+  "discovery": {
+    "file": "voice/discovery.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "这里是思危楼，学生活动中心。你看，公共活动厅外的连桥，像不像一条空中的走廊？",
+        "start": 0.0,
+        "end": 7.082
+      },
+      {
+        "text": "现在来到厥文楼。长长的屋檐下面，斜柱一对一对排开。",
+        "start": 7.542,
+        "end": 12.325
+      },
+      {
+        "text": "这里是操场。我的视线沿着弯道，绕过了草地。",
+        "start": 12.785,
+        "end": 16.707
+      },
+      {
+        "text": "再去厥文楼三层看看。球场就在这里，楼下是图书馆。",
+        "start": 17.167,
+        "end": 21.595
+      },
+      {
+        "text": "这里是朱雀河。学校依托河道开设赛艇课，我们也可以从码头出发。",
+        "start": 22.055,
+        "end": 27.477
+      }
+    ]
+  },
+  "everyday": {
+    "file": "voice/everyday.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "我们来到起孟楼。绿色桁架跨过玻璃立面，餐厅和游泳馆都在这栋楼里。",
+        "start": 0.0,
+        "end": 5.778
+      },
+      {
+        "text": "坐到餐厅窗边，你会选靠近朋友的位子，还是留给风景的位子？",
+        "start": 6.238,
+        "end": 11.44
+      },
+      {
+        "text": "从桥边看朱雀河，岸上的树没有动，水里的倒影怎么一直在摇？",
+        "start": 11.9,
+        "end": 17.031
+      },
+      {
+        "text": "这一站是厥文楼的一层。老师和同学可以在这些桌椅间歇歇脚。",
+        "start": 17.491,
+        "end": 22.483
+      }
+    ]
+  },
+  "theatre": {
+    "file": "voice/theatre.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "这里是山峰剧场。你看，前厅在悬挑下展开。",
+        "start": 0.0,
+        "end": 4.04
+      },
+      {
+        "text": "穿过前厅，我把脚步放慢。接下来，我们就要走进观众厅了。",
+        "start": 4.5,
+        "end": 9.412
+      },
+      {
+        "text": "站在观众席，视线一起落向台口。如果灯光交给你，你想让观众先看见什么？",
+        "start": 9.872,
+        "end": 16.037
+      }
+    ]
+  },
+  "farewell": {
+    "file": "voice/farewell.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "今天，我们一起认识了上海中华职业技术学院。",
+        "start": 0.0,
+        "end": 3.61
+      },
+      {
+        "text": "人工智能可以带你提前看见这里，却无法替代你亲自感受校园的每一处细节。",
+        "start": 4.07,
+        "end": 9.991
+      },
+      {
+        "text": "如果你愿意，下一次，让我们在现实中相见。",
+        "start": 10.451,
+        "end": 14.062
+      },
+      {
+        "text": "期待与你，在中华相见。",
+        "start": 14.522,
+        "end": 16.585
+      }
+    ]
+  },
+  "place-ZHC-001": {
+    "file": "voice/place-ZHC-001.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "这里是元培楼。",
+        "start": 0.0,
+        "end": 1.393
+      },
+      {
+        "text": "草坪两侧的柱廊把两个入口连在一起。我们可以沿着长廊，看看庭院怎样展开。",
+        "start": 1.853,
+        "end": 8.065
+      }
+    ]
+  },
+  "place-ZHC-002": {
+    "file": "voice/place-ZHC-002.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "这里是思危楼，学校的学生活动中心。",
+        "start": 0.0,
+        "end": 3.158
+      },
+      {
+        "text": "站在公共活动厅里，你能透过玻璃看到外梯和连桥。",
+        "start": 3.618,
+        "end": 7.612
+      }
+    ]
+  },
+  "place-ZHC-003": {
+    "file": "voice/place-ZHC-003.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "这里是起孟楼。",
+        "start": 0.0,
+        "end": 1.179
+      },
+      {
+        "text": "起孟楼的墨绿色桁架跨过玻璃立面。透过窗，你能看到餐桌和柱列。",
+        "start": 1.639,
+        "end": 7.351
+      }
+    ]
+  },
+  "place-ZHC-004": {
+    "file": "voice/place-ZHC-004.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "这里是厥文楼，学校的学生文体中心。",
+        "start": 0.0,
+        "end": 3.146
+      },
+      {
+        "text": "一层是摆着桌椅的公共休闲空间，二层是图书馆，三层是篮球场。",
+        "start": 3.606,
+        "end": 9.028
+      }
+    ]
+  },
+  "place-ZHC-005": {
+    "file": "voice/place-ZHC-005.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "抬头看，这一栋是炎培楼。",
+        "start": 0.0,
+        "end": 2.403
+      },
+      {
+        "text": "沿着楼前的路往南走，就能看到餐厅和剧场。",
+        "start": 2.863,
+        "end": 6.599
+      }
+    ]
+  },
+  "place-ZHC-006": {
+    "file": "voice/place-ZHC-006.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "这里是芒种楼。",
+        "start": 0.0,
+        "end": 1.358
+      },
+      {
+        "text": "你看，芒种楼的入口前有一段沿墙展开的铺地。从这里可以读出阳台栏杆的节奏。",
+        "start": 1.818,
+        "end": 8.157
+      }
+    ]
+  },
+  "place-ZHC-007": {
+    "file": "voice/place-ZHC-007.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "这里是谷雨楼。",
+        "start": 0.0,
+        "end": 1.099
+      },
+      {
+        "text": "谷雨楼外的楼梯和阳台在步道旁转折。从这条路还可以望向餐厅。",
+        "start": 1.559,
+        "end": 6.829
+      }
+    ]
+  },
+  "place-ZHC-008": {
+    "file": "voice/place-ZHC-008.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "这里是山峰剧场。",
+        "start": 0.0,
+        "end": 1.637
+      },
+      {
+        "text": "从广场看，山峰剧场的前厅向外悬挑。进入观众厅，我们再一起看看舞台的方向。",
+        "start": 2.097,
+        "end": 8.817
+      }
+    ]
+  },
+  "place-ZHC-009": {
+    "file": "voice/place-ZHC-009.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "这里是操场。",
+        "start": 0.0,
+        "end": 1.133
+      },
+      {
+        "text": "跑道围着足球场展开。站在西侧，弯道和厥文楼的长檐可以同时收入眼底。",
+        "start": 1.593,
+        "end": 7.549
+      }
+    ]
+  },
+  "place-gate": {
+    "file": "voice/place-gate.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "这里是上海中华职业技术学院。",
+        "start": 0.0,
+        "end": 2.566
+      },
+      {
+        "text": "沿着石壁可以读到学校的中英文名称。你也可以切换到人眼高度，再看一遍。",
+        "start": 3.026,
+        "end": 8.947
+      }
+    ]
+  },
+  "place-river": {
+    "file": "voice/place-river.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "这里是朱雀河。",
+        "start": 0.0,
+        "end": 1.324
+      },
+      {
+        "text": "学校依托河道开设赛艇课。在数字校园里，可以从码头进入水面巡游。",
+        "start": 1.784,
+        "end": 7.414
+      }
+    ]
+  },
+  "boot": {
+    "file": "voice/boot.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "你好，我是小知。",
+        "start": 0.0,
+        "end": 1.435
+      },
+      {
+        "text": "我正在学习如何认识这座校园。",
+        "start": 1.895,
+        "end": 4.368
+      },
+      {
+        "text": "如果你愿意，我们可以一起完成这段探索。",
+        "start": 4.828,
+        "end": 8.218
+      }
+    ]
+  },
+  "discovery-1": {
+    "file": "voice/discovery-1.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "这里是思危楼，学生活动中心。你看，公共活动厅外的连桥，像不像一条空中的走廊？",
+        "start": 0.0,
+        "end": 7.082
+      }
+    ]
+  },
+  "discovery-2": {
+    "file": "voice/discovery-2.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "现在来到厥文楼。长长的屋檐下面，斜柱一对一对排开。",
+        "start": 0.0,
+        "end": 4.783
+      }
+    ]
+  },
+  "discovery-3": {
+    "file": "voice/discovery-3.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "这里是操场。我的视线沿着弯道，绕过了草地。",
+        "start": 0.0,
+        "end": 3.914
+      }
+    ]
+  },
+  "discovery-4": {
+    "file": "voice/discovery-4.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "再去厥文楼三层看看。球场就在这里，楼下是图书馆。",
+        "start": 0.0,
+        "end": 4.598
+      }
+    ]
+  },
+  "discovery-5": {
+    "file": "voice/discovery-5.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "这里是朱雀河。学校依托河道开设赛艇课，我们也可以从码头出发。",
+        "start": 0.0,
+        "end": 5.422
+      }
+    ]
+  },
+  "everyday-1": {
+    "file": "voice/everyday-1.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "我们来到起孟楼。绿色桁架跨过玻璃立面，餐厅和游泳馆都在这栋楼里。",
+        "start": 0.0,
+        "end": 5.956
+      }
+    ]
+  },
+  "everyday-2": {
+    "file": "voice/everyday-2.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "坐到餐厅窗边，你会选靠近朋友的位子，还是留给风景的位子？",
+        "start": 0.0,
+        "end": 5.201
+      }
+    ]
+  },
+  "everyday-3": {
+    "file": "voice/everyday-3.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "从桥边看朱雀河，岸上的树没有动，水里的倒影怎么一直在摇？",
+        "start": 0.0,
+        "end": 5.132
+      }
+    ]
+  },
+  "everyday-4": {
+    "file": "voice/everyday-4.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "这一站是厥文楼的一层。老师和同学可以在这些桌椅间歇歇脚。",
+        "start": 0.0,
+        "end": 4.992
+      }
+    ]
+  },
+  "theatre-1": {
+    "file": "voice/theatre-1.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "这里是山峰剧场。你看，前厅在悬挑下展开。",
+        "start": 0.0,
+        "end": 3.88
+      }
+    ]
+  },
+  "theatre-2": {
+    "file": "voice/theatre-2.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "穿过前厅，我把脚步放慢。接下来，我们就要走进观众厅了。",
+        "start": 0.0,
+        "end": 4.911
+      }
+    ]
+  },
+  "theatre-3": {
+    "file": "voice/theatre-3.m4a",
+    "dictionary": "130b99667a34",
+    "cues": [
+      {
+        "text": "站在观众席，视线一起落向台口。如果灯光交给你，你想让观众先看见什么？",
+        "start": 0.0,
+        "end": 6.165
+      }
+    ]
+  }
+}

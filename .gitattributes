@@ -1,3 +1,6 @@
-docs/viewer.bundle.js whitespace=-blank-at-eol
 *.cmd text eol=crlf
 **/preview.js -diff
+*.glb binary
+*.blend binary
+*.bin binary
+*.m4a binary

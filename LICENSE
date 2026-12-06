@@ -20,15 +20,16 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-Asset permissions
+Asset licenses
 
-The MIT license above applies to original software in this project.
-The original robot model (实时/ZHI-01.glb and 资产/ZHI-01.blend) and the
-newly modeled joint geometry (实时/joints.glb) are licensed under the
-Creative Commons Attribution 4.0 International License.
-Credit: Zhonghua AI Campus contributors. Identify modifications.
+The original campus models, furniture, vegetation, robot, editable Blender
+projects, procedural materials, project-authored narration audio, story text,
+illustrations and renders distributed here are licensed under Creative Commons
+Attribution 4.0 International (CC BY 4.0).
+Credit Zhonghua AI Campus contributors, link to the license, and identify changes.
 License terms: https://creativecommons.org/licenses/by/4.0/legalcode
 
-School names, logos, other campus models, reference photographs, building
-plans, audio and third-party components are outside these grants.
-Third-party components retain their own notices.
+No trademark rights in school names or emblems and no endorsement are granted.
+The font subset follows the SIL Open Font License in 资产/字形许可.txt.
+Three.js, three-mesh-bvh and Meshoptimizer retain the notices in 实时/.
+The voice generation tooling retains the notice in 资料/MeloTTS-LICENSE.txt.
