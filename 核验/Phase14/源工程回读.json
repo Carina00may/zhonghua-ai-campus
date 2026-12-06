@@ -1,0 +1,87 @@
+{
+  "objects": 7181,
+  "view": "AgX",
+  "look": "AgX - Base Contrast",
+  "camera": "10 校门整体",
+  "glassOverlaps": {
+    "ZHC-003 | 通高幕墙 · 玻璃": 0,
+    "ZHC-003 | 端跨转角玻璃 · 玻璃": 0,
+    "ZHC-003 | 独立中空玻璃外片": 0,
+    "ZHC-003 | 独立中空玻璃外片.001": 0
+  },
+  "images": [
+    {
+      "name": "11 草坪长势",
+      "packed": true
+    },
+    {
+      "name": "修剪草坪.jpg",
+      "packed": true
+    },
+    {
+      "name": "扇形花岗岩 · 原创色图",
+      "packed": true
+    },
+    {
+      "name": "木纹_Albedo.png",
+      "packed": true
+    },
+    {
+      "name": "木纹_Height.png",
+      "packed": true
+    },
+    {
+      "name": "木纹_Roughness.png",
+      "packed": true
+    },
+    {
+      "name": "枫木球场.jpg",
+      "packed": true
+    },
+    {
+      "name": "树皮_Albedo.png",
+      "packed": true
+    },
+    {
+      "name": "树皮_Height.png",
+      "packed": true
+    },
+    {
+      "name": "树皮_Roughness.png",
+      "packed": true
+    },
+    {
+      "name": "清水模板.jpg",
+      "packed": true
+    },
+    {
+      "name": "矿物_Albedo.png",
+      "packed": true
+    },
+    {
+      "name": "矿物_Height.png",
+      "packed": true
+    },
+    {
+      "name": "矿物_Roughness.png",
+      "packed": true
+    },
+    {
+      "name": "细粒石地面.jpg",
+      "packed": true
+    },
+    {
+      "name": "织纹_Albedo.png",
+      "packed": true
+    },
+    {
+      "name": "织纹_Height.png",
+      "packed": true
+    },
+    {
+      "name": "织纹_Roughness.png",
+      "packed": true
+    }
+  ],
+  "linkedLibraries": 0
+}

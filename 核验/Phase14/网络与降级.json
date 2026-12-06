@@ -1,0 +1,29 @@
+{
+  "latencyMs": 300,
+  "downloadBytesSec": 160000,
+  "firstMs": 807,
+  "tourMs": 2564,
+  "firstResources": [
+    {
+      "path": "/visitor.css",
+      "transfer": 5866
+    },
+    {
+      "path": "/entry.js",
+      "transfer": 764
+    },
+    {
+      "path": "/guide-etching.png",
+      "transfer": 12214
+    }
+  ],
+  "brokenModel": "recovered",
+  "contextLoss": "recovered",
+  "noWebGL": "recovered",
+  "runtime": {
+    "readyMs": 3920.100000023842,
+    "jsHeap": 318038543,
+    "geometries": 425,
+    "textures": 31
+  }
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "concurrent": 10,
+    "saved": 10,
+    "success": 10,
+    "landingP95ms": 16.74,
+    "submitP50ms": 13.17,
+    "submitP95ms": 48.34,
+    "submitMaxMs": 48.34
+  },
+  {
+    "concurrent": 50,
+    "saved": 50,
+    "success": 50,
+    "landingP95ms": 106.53,
+    "submitP50ms": 41.38,
+    "submitP95ms": 152.73,
+    "submitMaxMs": 182.38
+  },
+  {
+    "concurrent": 100,
+    "saved": 100,
+    "success": 100,
+    "landingP95ms": 124.47,
+    "submitP50ms": 58.94,
+    "submitP95ms": 117.01,
+    "submitMaxMs": 166.25
+  }
+]

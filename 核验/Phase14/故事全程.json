@@ -1,0 +1,69 @@
+{
+  "audit": [
+    "首页与初始化",
+    "自然开场结束",
+    "中文配音、重听暂停、传感器移动、视角切换、建筑辨认、知识库、记录、环境与续章",
+    "七章自然播放、教学草坪、三层参观、就座、巡游、餐厅、剧场、蓝调告别、邀请函保存、返回重入和刷新恢复"
+  ],
+  "voices": [
+    {
+      "id": "arrival",
+      "currentTime": 2.12186,
+      "src": "arrival.m4a",
+      "caption": "这里是上海中华职业技术学院。我读过这个名字，今天才第一次看见它刻在石壁上。"
+    },
+    {
+      "id": "learning",
+      "currentTime": 2.004503,
+      "src": "learning.m4a",
+      "caption": "我们来到元培楼。草坪把两翼的入口连在了一起。"
+    },
+    {
+      "id": "reading",
+      "currentTime": 2.003403,
+      "src": "reading.m4a",
+      "caption": "这一站，是厥文楼的图书馆。"
+    },
+    {
+      "id": "discovery",
+      "currentTime": 2.014268,
+      "src": "discovery-1.m4a",
+      "caption": "这里是思危楼，学生活动中心。你看，公共活动厅外的连桥，像不像一条空中的走廊？"
+    },
+    {
+      "id": "everyday",
+      "currentTime": 2.017999,
+      "src": "everyday-1.m4a",
+      "caption": "我们来到起孟楼。绿色桁架跨过玻璃立面，餐厅和游泳馆都在这栋楼里。"
+    },
+    {
+      "id": "theatre",
+      "currentTime": 2.022311,
+      "src": "theatre-1.m4a",
+      "caption": "这里是山峰剧场。你看，前厅在悬挑下展开。"
+    },
+    {
+      "id": "farewell",
+      "currentTime": 2.037651,
+      "src": "farewell.m4a",
+      "caption": "今天，我们一起认识了上海中华职业技术学院。"
+    }
+  ],
+  "marks": [
+    "arrival",
+    "ai",
+    "learning",
+    "ZHC-004",
+    "reading",
+    "RIVER",
+    "discovery",
+    "ZHC-003",
+    "everyday",
+    "ZHC-008",
+    "theatre",
+    "farewell"
+  ],
+  "errors": [],
+  "browser": "158.0.8127.108",
+  "recording": "1280 × 720 桌面 Chrome，连续界面实录，无系统声音"
+}

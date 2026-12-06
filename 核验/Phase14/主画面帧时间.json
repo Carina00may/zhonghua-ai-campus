@@ -1,0 +1,619 @@
+{
+  "chrome": "158.0.8127.108",
+  "cpu": "Apple M2",
+  "ramGiB": 16,
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+  "depth": "反向深度",
+  "loadMs": 3272.699999988079,
+  "size": [
+    1280,
+    720
+  ],
+  "samples": [
+    {
+      "scenario": "校名近景",
+      "quality": "low",
+      "duration": 3.0166000000238418,
+      "frames": 181,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 17.3,
+      "p99": 17.6,
+      "max": 18.1,
+      "draws": 622,
+      "triangles": 1831954,
+      "geometries": 427,
+      "textures": 32,
+      "contextLost": false,
+      "heapMiB": 194
+    },
+    {
+      "scenario": "校名近景",
+      "quality": "mid",
+      "duration": 3,
+      "frames": 180,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 17.2,
+      "p99": 17.4,
+      "max": 17.5,
+      "draws": 622,
+      "triangles": 1831954,
+      "geometries": 427,
+      "textures": 32,
+      "contextLost": false,
+      "heapMiB": 180
+    },
+    {
+      "scenario": "校名近景",
+      "quality": "high",
+      "duration": 3.016800000011921,
+      "frames": 181,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 17.2,
+      "p99": 17.4,
+      "max": 17.9,
+      "draws": 622,
+      "triangles": 1831954,
+      "geometries": 427,
+      "textures": 32,
+      "contextLost": false,
+      "heapMiB": 191
+    },
+    {
+      "scenario": "元培楼与草坪",
+      "quality": "low",
+      "duration": 3.0002000000476836,
+      "frames": 180,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 17.2,
+      "p99": 17.4,
+      "max": 17.7,
+      "draws": 459,
+      "triangles": 1120086,
+      "geometries": 432,
+      "textures": 32,
+      "contextLost": false,
+      "heapMiB": 195
+    },
+    {
+      "scenario": "元培楼与草坪",
+      "quality": "mid",
+      "duration": 3.000300000011921,
+      "frames": 180,
+      "fps": 59.99,
+      "p50": 16.7,
+      "p95": 23.1,
+      "p99": 23.6,
+      "max": 23.7,
+      "draws": 465,
+      "triangles": 1218096,
+      "geometries": 434,
+      "textures": 33,
+      "contextLost": false,
+      "heapMiB": 200
+    },
+    {
+      "scenario": "元培楼与草坪",
+      "quality": "high",
+      "duration": 3.0001999999880793,
+      "frames": 180,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 22.7,
+      "p99": 23,
+      "max": 23.3,
+      "draws": 480,
+      "triangles": 1520244,
+      "geometries": 434,
+      "textures": 33,
+      "contextLost": false,
+      "heapMiB": 188
+    },
+    {
+      "scenario": "二层图书馆",
+      "quality": "low",
+      "duration": 3.0006000000238418,
+      "frames": 180,
+      "fps": 59.99,
+      "p50": 16.6,
+      "p95": 19.2,
+      "p99": 19.6,
+      "max": 19.7,
+      "draws": 188,
+      "triangles": 768135,
+      "geometries": 505,
+      "textures": 36,
+      "contextLost": false,
+      "heapMiB": 195
+    },
+    {
+      "scenario": "二层图书馆",
+      "quality": "mid",
+      "duration": 3.0001999999880793,
+      "frames": 180,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 22.1,
+      "p99": 25,
+      "max": 25.3,
+      "draws": 188,
+      "triangles": 768135,
+      "geometries": 505,
+      "textures": 36,
+      "contextLost": false,
+      "heapMiB": 204
+    },
+    {
+      "scenario": "二层图书馆",
+      "quality": "high",
+      "duration": 3.0005,
+      "frames": 180,
+      "fps": 59.99,
+      "p50": 16.7,
+      "p95": 22,
+      "p99": 23.9,
+      "max": 24.4,
+      "draws": 188,
+      "triangles": 768135,
+      "geometries": 505,
+      "textures": 36,
+      "contextLost": false,
+      "heapMiB": 203
+    },
+    {
+      "scenario": "三层篮球场",
+      "quality": "low",
+      "duration": 3.0155,
+      "frames": 181,
+      "fps": 60.02,
+      "p50": 16.6,
+      "p95": 19.3,
+      "p99": 19.7,
+      "max": 21.2,
+      "draws": 175,
+      "triangles": 731391,
+      "geometries": 505,
+      "textures": 36,
+      "contextLost": false,
+      "heapMiB": 203
+    },
+    {
+      "scenario": "三层篮球场",
+      "quality": "mid",
+      "duration": 3.0165,
+      "frames": 181,
+      "fps": 60,
+      "p50": 16.9,
+      "p95": 23.6,
+      "p99": 25,
+      "max": 25.5,
+      "draws": 175,
+      "triangles": 731391,
+      "geometries": 505,
+      "textures": 36,
+      "contextLost": false,
+      "heapMiB": 204
+    },
+    {
+      "scenario": "三层篮球场",
+      "quality": "high",
+      "duration": 3.000100000023842,
+      "frames": 180,
+      "fps": 60,
+      "p50": 16.8,
+      "p95": 22.3,
+      "p99": 23.5,
+      "max": 24.2,
+      "draws": 175,
+      "triangles": 731391,
+      "geometries": 505,
+      "textures": 36,
+      "contextLost": false,
+      "heapMiB": 193
+    },
+    {
+      "scenario": "水上巡游",
+      "quality": "low",
+      "duration": 3.0158000000119207,
+      "frames": 181,
+      "fps": 60.02,
+      "p50": 16.7,
+      "p95": 24.3,
+      "p99": 25,
+      "max": 25.2,
+      "draws": 943,
+      "triangles": 2461510,
+      "geometries": 510,
+      "textures": 37,
+      "contextLost": false,
+      "heapMiB": 206
+    },
+    {
+      "scenario": "水上巡游",
+      "quality": "mid",
+      "duration": 3,
+      "frames": 180,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 24.5,
+      "p99": 25.2,
+      "max": 25.3,
+      "draws": 932,
+      "triangles": 2400952,
+      "geometries": 510,
+      "textures": 37,
+      "contextLost": false,
+      "heapMiB": 212
+    },
+    {
+      "scenario": "水上巡游",
+      "quality": "high",
+      "duration": 3.0055,
+      "frames": 173,
+      "fps": 57.56,
+      "p50": 17.1,
+      "p95": 23.8,
+      "p99": 24.9,
+      "max": 25.1,
+      "draws": 961,
+      "triangles": 2410612,
+      "geometries": 510,
+      "textures": 37,
+      "contextLost": false,
+      "heapMiB": 200
+    },
+    {
+      "scenario": "纵剖面",
+      "quality": "low",
+      "duration": 3.015899999976158,
+      "frames": 181,
+      "fps": 60.02,
+      "p50": 16.7,
+      "p95": 17.1,
+      "p99": 17.4,
+      "max": 17.4,
+      "draws": 419,
+      "triangles": 1081469,
+      "geometries": 515,
+      "textures": 37,
+      "contextLost": false,
+      "heapMiB": 212
+    },
+    {
+      "scenario": "纵剖面",
+      "quality": "mid",
+      "duration": 3.000400000035763,
+      "frames": 180,
+      "fps": 59.99,
+      "p50": 16.7,
+      "p95": 17.1,
+      "p99": 17.4,
+      "max": 20.6,
+      "draws": 419,
+      "triangles": 1081469,
+      "geometries": 515,
+      "textures": 37,
+      "contextLost": false,
+      "heapMiB": 204
+    },
+    {
+      "scenario": "纵剖面",
+      "quality": "high",
+      "duration": 3,
+      "frames": 180,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 17.1,
+      "p99": 17.4,
+      "max": 17.5,
+      "draws": 419,
+      "triangles": 1081469,
+      "geometries": 515,
+      "textures": 37,
+      "contextLost": false,
+      "heapMiB": 196
+    },
+    {
+      "scenario": "校园鸟瞰",
+      "quality": "low",
+      "duration": 3.015300000011921,
+      "frames": 181,
+      "fps": 60.03,
+      "p50": 16.7,
+      "p95": 17.7,
+      "p99": 18,
+      "max": 18.2,
+      "draws": 1000,
+      "triangles": 2559372,
+      "geometries": 515,
+      "textures": 37,
+      "contextLost": false,
+      "heapMiB": 216
+    },
+    {
+      "scenario": "校园鸟瞰",
+      "quality": "mid",
+      "duration": 3.002300000011921,
+      "frames": 180,
+      "fps": 59.95,
+      "p50": 16.7,
+      "p95": 17.1,
+      "p99": 18.9,
+      "max": 27.3,
+      "draws": 1000,
+      "triangles": 2559372,
+      "geometries": 515,
+      "textures": 37,
+      "contextLost": false,
+      "heapMiB": 207
+    },
+    {
+      "scenario": "校园鸟瞰",
+      "quality": "high",
+      "duration": 3.0005,
+      "frames": 180,
+      "fps": 59.99,
+      "p50": 16.6,
+      "p95": 18.2,
+      "p99": 18.9,
+      "max": 23.4,
+      "draws": 1000,
+      "triangles": 2559372,
+      "geometries": 515,
+      "textures": 37,
+      "contextLost": false,
+      "heapMiB": 199
+    }
+  ],
+  "gpuSamples": [
+    {
+      "time": 1796546275212,
+      "systemDevicePercent": 49,
+      "systemGPUBytes": 1012318208
+    },
+    {
+      "time": 1796546276916,
+      "systemDevicePercent": 86,
+      "systemGPUBytes": 1036288000
+    },
+    {
+      "time": 1796546278612,
+      "systemDevicePercent": 84,
+      "systemGPUBytes": 1061339136
+    },
+    {
+      "time": 1796546280309,
+      "systemDevicePercent": 86,
+      "systemGPUBytes": 1061339136
+    },
+    {
+      "time": 1796546282014,
+      "systemDevicePercent": 86,
+      "systemGPUBytes": 1729298432
+    },
+    {
+      "time": 1796546283717,
+      "systemDevicePercent": 87,
+      "systemGPUBytes": 1258536960
+    },
+    {
+      "time": 1796546285410,
+      "systemDevicePercent": 88,
+      "systemGPUBytes": 1548058624
+    },
+    {
+      "time": 1796546287122,
+      "systemDevicePercent": 83,
+      "systemGPUBytes": 1057095680
+    },
+    {
+      "time": 1796546288825,
+      "systemDevicePercent": 84,
+      "systemGPUBytes": 1442021376
+    },
+    {
+      "time": 1796546290522,
+      "systemDevicePercent": 76,
+      "systemGPUBytes": 1527349248
+    },
+    {
+      "time": 1796546292224,
+      "systemDevicePercent": 79,
+      "systemGPUBytes": 1520582656
+    },
+    {
+      "time": 1796546293926,
+      "systemDevicePercent": 89,
+      "systemGPUBytes": 1709604864
+    },
+    {
+      "time": 1796546295627,
+      "systemDevicePercent": 99,
+      "systemGPUBytes": 1632124928
+    },
+    {
+      "time": 1796546297317,
+      "systemDevicePercent": 99,
+      "systemGPUBytes": 1740685312
+    },
+    {
+      "time": 1796546299018,
+      "systemDevicePercent": 72,
+      "systemGPUBytes": 1487929344
+    },
+    {
+      "time": 1796546300733,
+      "systemDevicePercent": 74,
+      "systemGPUBytes": 1487945728
+    },
+    {
+      "time": 1796546302436,
+      "systemDevicePercent": 77,
+      "systemGPUBytes": 1561280512
+    },
+    {
+      "time": 1796546304133,
+      "systemDevicePercent": 76,
+      "systemGPUBytes": 1513324544
+    },
+    {
+      "time": 1796546305837,
+      "systemDevicePercent": 80,
+      "systemGPUBytes": 1753497600
+    },
+    {
+      "time": 1796546307534,
+      "systemDevicePercent": 88,
+      "systemGPUBytes": 1646936064
+    },
+    {
+      "time": 1796546309237,
+      "systemDevicePercent": 88,
+      "systemGPUBytes": 1646936064
+    },
+    {
+      "time": 1796546310940,
+      "systemDevicePercent": 74,
+      "systemGPUBytes": 1515307008
+    },
+    {
+      "time": 1796546312641,
+      "systemDevicePercent": 77,
+      "systemGPUBytes": 1515307008
+    },
+    {
+      "time": 1796546314341,
+      "systemDevicePercent": 78,
+      "systemGPUBytes": 1589460992
+    },
+    {
+      "time": 1796546316042,
+      "systemDevicePercent": 76,
+      "systemGPUBytes": 1540423680
+    },
+    {
+      "time": 1796546317743,
+      "systemDevicePercent": 82,
+      "systemGPUBytes": 1755299840
+    },
+    {
+      "time": 1796546319443,
+      "systemDevicePercent": 92,
+      "systemGPUBytes": 1656946688
+    },
+    {
+      "time": 1796546321145,
+      "systemDevicePercent": 92,
+      "systemGPUBytes": 1656946688
+    },
+    {
+      "time": 1796546322839,
+      "systemDevicePercent": 83,
+      "systemGPUBytes": 1631109120
+    },
+    {
+      "time": 1796546324539,
+      "systemDevicePercent": 84,
+      "systemGPUBytes": 1632206848
+    },
+    {
+      "time": 1796546326239,
+      "systemDevicePercent": 86,
+      "systemGPUBytes": 1704624128
+    },
+    {
+      "time": 1796546327941,
+      "systemDevicePercent": 89,
+      "systemGPUBytes": 1678983168
+    },
+    {
+      "time": 1796546329638,
+      "systemDevicePercent": 91,
+      "systemGPUBytes": 2046541824
+    },
+    {
+      "time": 1796546331339,
+      "systemDevicePercent": 100,
+      "systemGPUBytes": 1814413312
+    },
+    {
+      "time": 1796546333041,
+      "systemDevicePercent": 100,
+      "systemGPUBytes": 1846771712
+    },
+    {
+      "time": 1796546334752,
+      "systemDevicePercent": 80,
+      "systemGPUBytes": 1180205056
+    },
+    {
+      "time": 1796546336445,
+      "systemDevicePercent": 87,
+      "systemGPUBytes": 1172586496
+    },
+    {
+      "time": 1796546338154,
+      "systemDevicePercent": 82,
+      "systemGPUBytes": 1634844672
+    },
+    {
+      "time": 1796546339852,
+      "systemDevicePercent": 82,
+      "systemGPUBytes": 1599012864
+    },
+    {
+      "time": 1796546341553,
+      "systemDevicePercent": 88,
+      "systemGPUBytes": 1793048576
+    },
+    {
+      "time": 1796546343255,
+      "systemDevicePercent": 88,
+      "systemGPUBytes": 1734901760
+    },
+    {
+      "time": 1796546344957,
+      "systemDevicePercent": 88,
+      "systemGPUBytes": 1341669376
+    },
+    {
+      "time": 1796546346650,
+      "systemDevicePercent": 83,
+      "systemGPUBytes": 1671299072
+    },
+    {
+      "time": 1796546348352,
+      "systemDevicePercent": 84,
+      "systemGPUBytes": 1253736448
+    },
+    {
+      "time": 1796546350049,
+      "systemDevicePercent": 87,
+      "systemGPUBytes": 1713438720
+    },
+    {
+      "time": 1796546351755,
+      "systemDevicePercent": 89,
+      "systemGPUBytes": 1684013056
+    },
+    {
+      "time": 1796546353455,
+      "systemDevicePercent": 90,
+      "systemGPUBytes": 1819525120
+    },
+    {
+      "time": 1796546355157,
+      "systemDevicePercent": 100,
+      "systemGPUBytes": 1459470336
+    },
+    {
+      "time": 1796546356863,
+      "systemDevicePercent": 99,
+      "systemGPUBytes": 1600110592
+    }
+  ],
+  "errors": []
+}

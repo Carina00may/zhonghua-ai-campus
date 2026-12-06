@@ -1,0 +1,68 @@
+{
+  "grid": [
+    16,
+    9
+  ],
+  "samplesPerCell": 256,
+  "excursion": 44,
+  "recovery": 12,
+  "results": [
+    {
+      "name": "校名近景",
+      "samples": 35,
+      "durationMs": 4189,
+      "minimum": 129,
+      "maximum": 219,
+      "candidates": []
+    },
+    {
+      "name": "起孟楼绿色桁架",
+      "samples": 85,
+      "durationMs": 4211,
+      "minimum": 116,
+      "maximum": 213,
+      "candidates": []
+    },
+    {
+      "name": "元培楼与草坪",
+      "samples": 85,
+      "durationMs": 4205,
+      "minimum": 123,
+      "maximum": 216,
+      "candidates": []
+    },
+    {
+      "name": "厥文楼外观",
+      "samples": 65,
+      "durationMs": 4229,
+      "minimum": 118,
+      "maximum": 223,
+      "candidates": []
+    },
+    {
+      "name": "剧场观众厅",
+      "samples": 67,
+      "durationMs": 4278,
+      "minimum": 26,
+      "maximum": 155,
+      "candidates": []
+    },
+    {
+      "name": "小雨河岸",
+      "samples": 73,
+      "durationMs": 4203,
+      "minimum": 130,
+      "maximum": 216,
+      "candidates": []
+    },
+    {
+      "name": "夜间校园",
+      "samples": 77,
+      "durationMs": 4194,
+      "minimum": 39,
+      "maximum": 93,
+      "candidates": []
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,13 @@
+{
+  "sha256": "94d31b2c2ea6f1146916713dc7a4587f212371aec3df8304029649d9dd56bb2c",
+  "bytes": 41858102,
+  "checkedFiles": 177,
+  "publicFiles": 159,
+  "productionModeApprovalOff": {
+    "/health": 200,
+    "/": 403,
+    "/api/config": 200,
+    "/admin": 200,
+    "/.env": 403
+  }
+}
