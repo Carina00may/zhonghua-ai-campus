@@ -1,0 +1,18 @@
+[Unit]
+Description=Campus visit web service
+After=network.target
+[Service]
+User=campus
+Group=campus
+UMask=0077
+EnvironmentFile=/etc/campus/service.env
+WorkingDirectory=/opt/campus/current
+ExecStart=/opt/campus/current/venv/bin/python server/run.py serve --port 59413
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/campus
+PrivateTmp=yes
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,21 @@
+const {chromium}=require('playwright-core'),path=require('node:path'),assert=require('node:assert/strict')
+;(async()=>{
+ const root=path.resolve(__dirname,'..'),browser=await chromium.launch({channel:'chrome',headless:false,args:['--enable-gpu','--ignore-gpu-blocklist']})
+ try{
+  const p=await browser.newPage({viewport:{width:1280,height:860}})
+  await p.goto((process.argv[2]||'http://127.0.0.1:59523')+'/campus.html')
+  await p.waitForFunction(()=>window.campusTest,null,{timeout:120000})
+  await p.evaluate(()=>campusTest.story.go(6))
+  await p.locator('#nextStory').click();await p.waitForFunction(()=>document.body.dataset.journey==='letter')
+  assert.equal(await p.getByText('我想实地参观学校',{exact:true}).isVisible(),true)
+  await p.waitForTimeout(1200)
+  await p.screenshot({path:path.join(root,'核验/Phase14/故事终章邀请函.jpg'),quality:88})
+  const download=p.waitForEvent('download');await p.locator('#saveLetter').click();await (await download).saveAs(path.join(root,'来自未来的一封邀请函.png'))
+  await p.locator('#letterFree').click();await p.waitForFunction(()=>document.body.dataset.journey==='free')
+  await p.evaluate(()=>campusTest.story.go(6));await p.locator('#nextStory').click()
+  await p.waitForFunction(()=>document.body.dataset.journey==='free')
+  await p.locator('header .visitLink').click();await p.locator('#apply').click()
+  await p.waitForFunction(()=>document.querySelector('#availability').textContent.includes('尚未开放'))
+  console.log('Passed final letter, PNG, decline without repeat, manual reopen')
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exit(1)})

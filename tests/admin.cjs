@@ -1,0 +1,23 @@
+const {chromium}=require('playwright-core')
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
+const origin=process.argv[2],out=path.resolve(__dirname,'../核验/Phase14')
+if(new URL(origin).hostname!=='127.0.0.1'||!process.env.CAMPUS_QA_PASSWORD)throw Error('仅供回环测试服务使用')
+;(async()=>{
+ const browser=await chromium.launch({channel:'chrome'})
+ try{
+  const p=await browser.newPage({viewport:{width:1360,height:900}})
+  const errors=[];p.on('pageerror',e=>errors.push(e.message))
+  await p.goto(origin+'/admin');await p.locator('[name=username]').fill('qa-operator');await p.locator('[name=password]').fill(process.env.CAMPUS_QA_PASSWORD);await p.locator('#login button').click()
+  await p.locator('#rows button').first().click();await p.waitForSelector('#detail:not([hidden])')
+  assert.equal(await p.locator('#edit [name=phone]').inputValue(),'13800000000')
+  await p.locator('#edit [name=status]').selectOption('已确认参访');await p.locator('#edit [name=notes]').fill('虚构浏览器回归');await p.locator('#edit button').first().click();await p.waitForSelector('#detail[hidden]',{state:'attached'})
+  await p.locator('#config summary').click();await p.locator('input[name=retention_days]').fill('16');await p.locator('#rules button').click()
+  await p.waitForFunction(()=>document.querySelector('#msg').textContent==='设置已保存')
+  await p.locator('#config summary').click()
+  await p.screenshot({path:path.join(out,'招生后台-虚构演练.jpg'),type:'jpeg',quality:80})
+  const download=p.waitForEvent('download');await p.click('#export');assert.equal((await download).suggestedFilename(),'参访申请.csv')
+  await p.click('#logout');await p.locator('#login').waitFor()
+  assert.deepEqual(errors,[])
+  console.log('Passed personal login, masked list, detail, status update, settings, export, logout')
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exit(1)})

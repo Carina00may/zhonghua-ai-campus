@@ -1,0 +1,20 @@
+[Unit]
+Description=Campus Feishu worker
+After=campus.service network-online.target
+Requires=campus.service
+[Service]
+User=campus
+Group=campus
+UMask=0077
+EnvironmentFile=/etc/campus/service.env
+WorkingDirectory=/opt/campus/current
+ExecStart=/opt/campus/current/venv/bin/python server/sync.py --db ${DATABASE_PATH}
+Restart=on-failure
+RestartSec=20
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/campus
+PrivateTmp=yes
+[Install]
+WantedBy=multi-user.target

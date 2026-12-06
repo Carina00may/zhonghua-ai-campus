@@ -1,0 +1,14 @@
+[Unit]
+Description=Expire campus reservations, sessions and obsolete backups
+[Service]
+Type=oneshot
+User=campus
+Group=campus
+EnvironmentFile=/etc/campus/service.env
+WorkingDirectory=/opt/campus/current
+ExecStart=/opt/campus/current/venv/bin/python deploy/maintenance.py
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/campus
+PrivateTmp=yes
