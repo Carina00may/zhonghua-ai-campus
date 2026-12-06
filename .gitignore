@@ -1,0 +1,13 @@
+.DS_Store
+node_modules/
+__pycache__/
+.venv/
+.env
+.env.*
+!.env.example
+*.db*
+*.sqlite*
+*.erasures
+*.key
+*.pem
+private/

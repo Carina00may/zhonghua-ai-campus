@@ -1,0 +1,17 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "esbuild guide.js --bundle --minify --format=esm --target=es2021 --outfile=../\u5b9e\u65f6/preview.js"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "three-mesh-bvh": "0.9.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright-core": "1.62.1",
+    "meshoptimizer": "0.22.0"
+  },
+  "name": "zhonghua-campus",
+  "version": "14.0.0"
+}
