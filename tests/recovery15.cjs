@@ -1,0 +1,38 @@
+const {chromium}=require('../脚本/node_modules/playwright-core')
+const assert=require('node:assert/strict'),fs=require('node:fs')
+
+async function run(){
+ const browser=await chromium.launch({channel:'chrome',headless:false})
+ try{
+  const context=await browser.newContext({viewport:{width:844,height:390},hasTouch:true,isMobile:true})
+  const page=await context.newPage(),errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  await page.goto(new URL('campus.html#free',process.argv[2]).href)
+  await page.waitForFunction(()=>window.campusTest,null,{timeout:120000})
+  await page.evaluate(async()=>{await campusTest.story.go(1)})
+  const index=await page.evaluate(()=>campusTest.story.model.index)
+  const other=await context.newPage()
+  await other.goto('about:blank');await other.bringToFront()
+  const hidden=await page.evaluate(()=>document.hidden)
+  const frame=()=>page.evaluate(()=>campusTest.renderer.info.render.frame)
+  const before=await frame();await other.waitForTimeout(1200);const after=await frame()
+  if(hidden)assert.equal(after,before)
+  await page.bringToFront();await page.waitForFunction(n=>campusTest.renderer.info.render.frame>n,after)
+  await page.evaluate(()=>{window.loss=campusTest.renderer.getContext().getExtension('WEBGL_lose_context');window.loss.loseContext()})
+  await page.locator('#gpuRecovery').waitFor({state:'visible'})
+  await page.waitForTimeout(350);await page.evaluate(()=>window.loss.restoreContext())
+  await page.waitForFunction(()=>document.getElementById('gpuRecovery').hidden&&!campusTest.renderer.getContext().isContextLost())
+  assert.equal(await page.evaluate(()=>campusTest.story.model.index),index)
+  const restored=await frame();await page.waitForFunction(n=>campusTest.renderer.info.render.frame>n,restored)
+  const ratio=await page.evaluate(()=>campusTest.renderer.getPixelRatio())
+  await page.evaluate(()=>campusTest.renderer.forceContextLoss())
+  await page.waitForURL('**/lite.html?reason=gpu');await page.locator('audio[src]').waitFor()
+  const chapter=await page.locator('#chapters').inputValue()
+  assert.equal(Number(chapter),index)
+  await page.getByRole('link',{name:'校园参访'}).click();await page.locator('#apply').click()
+  await page.waitForFunction(()=>document.querySelector('#availability').textContent.includes('尚未开放'))
+  assert.deepEqual(errors,[])
+  fs.writeFileSync(process.argv[3],JSON.stringify({browser:browser.version(),hidden,backgroundFrameDelta:after-before,restored:true,restoredPixelRatio:ratio,chapter,secondLoss:'lite',visit:'available',errors},null,2))
+ }finally{await browser.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1})

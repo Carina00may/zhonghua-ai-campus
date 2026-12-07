@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {createTurf} from './turf.js'
-import {GLTFLoader} from './campus-loader.js'
+import {GLTFLoader,compactDevice,ownedRegion} from './campus-loader.js'
 import {environmentSystem} from './environment.js'
 import {createRooms} from './rooms.js'
 import {Sky} from 'three/addons/objects/Sky.js'
@@ -10,23 +10,33 @@ export function applyFinish(m,finishes){
  const finish=finishes[m.name];if(!finish)return
  m.color.multiply(new T.Color(...finish.slice(0,3)));m.roughness=finish[3]
 }
-export async function createCampus(onLoad,onRegion=()=>{},validBuildingIds=new Set()){
- const surface=document.createElement('canvas'),ctx=surface.getContext('webgl2',{antialias:true,alpha:false,depth:true,powerPreference:'high-performance'})
- const reverse=!!ctx?.getExtension('EXT_clip_control')
- const renderer=new T.WebGLRenderer({canvas:surface,context:ctx,antialias:true,reversedDepthBuffer:reverse,logarithmicDepthBuffer:!reverse,powerPreference:'high-performance'})
- document.querySelector('main').prepend(renderer.domElement);renderer.localClippingEnabled=true
+export function createRenderer(){
+ const surface=document.createElement('canvas')
+ const options={antialias:!compactDevice,alpha:false,depth:true,powerPreference:'default'}
+ const ctx=surface.getContext('webgl2',options)
+ if(!ctx)throw Error('WebGL2')
+ const reverse=!!ctx.getExtension('EXT_clip_control')
+ return new T.WebGLRenderer({...options,canvas:surface,context:ctx,reversedDepthBuffer:reverse,logarithmicDepthBuffer:!reverse})
+}
+export async function createCampus(renderer,overview,onRegion,validBuildingIds){
+ const reverse=renderer.capabilities.reversedDepthBuffer
+ renderer.localClippingEnabled=true
  renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.AgXToneMapping;renderer.toneMappingExposure=1.12
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(43,1,.22,1500),sky=new Sky()
  sky.scale.setScalar(1400);sky.material.depthWrite=false;sky.material.depthTest=false;sky.renderOrder=-10000
  const u=sky.material.uniforms;u.turbidity.value=3.6;u.rayleigh.value=1.3;u.mieCoefficient.value=.004;u.mieDirectionalG.value=.8;u.sunPosition.value.set(-.65,.78,.55)
  const pm=new T.PMREMGenerator(renderer),skyScene=new T.Scene();skyScene.add(sky)
- const env=pm.fromScene(skyScene,.01,.1,2200);scene.environment=env.texture;scene.add(sky)
+ let env=pm.fromScene(skyScene,.01,.1,2200,{size:compactDevice?64:128});scene.environment=env.texture;scene.add(sky)
+ function restoreSky(){
+  skyScene.add(sky);env.dispose()
+  env=pm.fromScene(skyScene,.01,.1,2200,{size:64});scene.environment=env.texture;scene.add(sky)
+ }
  scene.environmentIntensity=.24;scene.fog=new T.FogExp2(0xd7e0e6,.00046);scene.background=new T.Color(0xd9e1e1)
  const hemi=new T.HemisphereLight(0xf2f6ff,0xa39a81,.77),sun=new T.DirectionalLight(0xffebcd,2.2)
  sun.position.set(-180,330,120);sun.castShadow=true;scene.add(hemi,sun,sun.target)
  sun.shadow.camera._reversedDepth=reverse;Object.assign(sun.shadow.camera,{left:-246,right:246,top:218,bottom:-218,near:25,far:700});sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.022;sun.shadow.bias=reverse?.00012:-.00012
- const loader=new GLTFLoader(),districts=new Map(),sections=[],loads=[],materials=new Set()
+ const loader=new GLTFLoader(),districts=new Map(),sections=[],loads=[],materials=new WeakSet()
  const juewenPlane=new T.Plane(new T.Vector3(0,1,0),2000),juewenRoof=juewenPlane.clone(),juewenBottom=juewenPlane.clone()
  const [rig,rooms7,finishes]=await Promise.all([json('机位与室内照明.json'),createRooms(scene,loader),json('surface-finish.json')])
  const stageLights=[],restPlane=new T.Plane(new T.Vector3(0,1,0),2000)
@@ -36,16 +46,17 @@ export async function createCampus(onLoad,onRegion=()=>{},validBuildingIds=new S
   const lamp=new T.PointLight(stage?0xffcf93:0xffeed7,stage?46:Math.max(120,fixture.power)*.81,stage?19:30,2)
   lamp.position.fromArray(fixture.pos);scene.add(lamp);if(stage)stageLights.push(lamp)
  }
- let level='mid',theatrePromise
+ let level=compactDevice?'low':'mid',theatrePromise
  function size(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
  function quality(value){
   level=value;const d=Math.min(2,devicePixelRatio)
-  renderer.setPixelRatio(value==='high'?Math.min(1.8,Math.max(1.45,d)):value==='mid'?Math.min(1.4,Math.max(1.03,d)):Math.min(.92,d))
-  const s=value==='high'?4096:value==='mid'?2048:1024
+  const ratio=(value==='high'?Math.min(1.6,d):value==='mid'?Math.min(1.25,d):Math.min(.92,d))
+  renderer.setPixelRatio(Math.min(ratio,Math.sqrt(({high:3500000,mid:1900000,low:850000})[value]/Math.max(1,innerWidth*innerHeight))))
+  const s=value==='high'?2048:value==='mid'?1024:512
   if(s!==sun.shadow.mapSize.x){sun.shadow.mapSize.set(s,s);sun.shadow.map?.dispose();sun.shadow.map=null}
   renderer.shadowMap.needsUpdate=true;size()
  }
- addEventListener('resize',size);quality(level)
+ addEventListener('resize',()=>quality(level));quality(level)
  const climate=await environmentSystem({scene,camera,renderer,sky,sun,hemi,rooms7})
  rooms7.setEnvironmentShader(climate.bind)
  const skyState=climate.st,environmentControl=climate.api
@@ -103,7 +114,7 @@ export async function createCampus(onLoad,onRegion=()=>{},validBuildingIds=new S
    const key=id+'|'+m.uuid+'|'+Object.keys(o.geometry.attributes).sort().join(',')
    if(!batches.has(key))batches.set(key,[]);batches.get(key).push(o)
   })
-  onRegion(root,k)
+  const removeCollision=onRegion(root,k)
   for(const objects of batches.values()){
    if(objects.length<2)continue
    const first=objects[0],geos=objects.map(o=>o.geometry.clone().applyMatrix4(o.matrixWorld)),geom=mergeGeometries(geos)
@@ -111,43 +122,98 @@ export async function createCampus(onLoad,onRegion=()=>{},validBuildingIds=new S
    geos.forEach(g=>g.dispose())
   }
   districts.set(k,root);scene.add(root);renderer.shadowMap.needsUpdate=true
+  const ownedSections=new Set([...theatreMats.values()])
+  return ()=>{removeCollision?.();for(let i=sections.length-1;i>=0;i--)if(ownedSections.has(sections[i].material))sections.splice(i,1)}
  }
+ let theatreRelease=null,lastTheatre=0
  async function loadTheatre(){
-  if(!theatrePromise)theatrePromise=Promise.all([loader.loadAsync('theatre.glb'),loader.loadAsync('剧场灯面.glb')]).then(async ([g,fixtures])=>{
+  lastTheatre=performance.now()
+  if(!theatrePromise)theatrePromise=Promise.all([loader.loadAsync('theatre.glb'),loader.loadAsync('剧场灯面.glb')]).then(([g,fixtures])=>{
    g.scene.add(fixtures.scene)
-   prepare(g.scene,'theatre')
-   await renderer.compileAsync(g.scene,camera,scene)
+   const clear=prepare(g.scene,'theatre'),release=ownedRegion(g.scene)
+   theatreRelease=()=>{clear();g.scene.removeFromParent();districts.delete('theatre');release();theatrePromise=null;theatreRelease=null}
    return g.scene
   }).catch(e=>{theatrePromise=null;throw e})
   return theatrePromise
  }
- // Keep at most three decoded districts in flight, and preserve the original
- // preparation order for collision geometry, materials and building picking.
- const measuredDistricts=new Set(['site','teaching','west','plaza','field','planting'])
- const groups=[
-  [['entrance','entrance'],['site','site'],['teaching','teaching']],
-  [['west','west'],['plaza','plaza'],['field','field']],
-  [['planting','planting'],['近景安装件','fixings'],['细部12','details12']],
-  [['joints','joints'],['avenue','avenue'],['forecourt','forecourt']]
- ]
- for(const group of groups){
-  const started=performance.now()
-  const models=await Promise.all(group.map(([file])=>loader.loadAsync(file+'.glb')))
-  for(const [index,[,key]] of group.entries()){
-   prepare(models[index].scene,key)
-   if(measuredDistricts.has(key)){
-    loads.push({group:key,milliseconds:performance.now()-started})
-    onLoad(key,loads.length)
-   }
+ const proxyGroups=new Map(), entries=new Map()
+ const proxyMaterial=new T.MeshStandardMaterial({vertexColors:true,roughness:.87,side:T.DoubleSide})
+ const regionalKeys=['west','teaching','plaza','planting']
+ const overviewMesh=(await overview).scene
+ overviewMesh.traverse(o=>{
+  const k=o.userData.district
+  if(!o.isMesh||!regionalKeys.includes(k))return
+  if(!proxyGroups.has(k))proxyGroups.set(k,new T.Group())
+  const mesh=new T.Mesh(o.geometry,proxyMaterial)
+  mesh.userData={...o.userData};mesh.geometry.computeVertexNormals()
+  mesh.receiveShadow=true;mesh.castShadow=k!=='planting'
+  proxyGroups.get(k).add(mesh)
+ })
+ for(const [k,g] of proxyGroups){districts.set(k,g);scene.add(g)}
+ const files={fixings:'近景安装件',details12:'细部12',interiors:'室内结构'}
+ const bounds={
+  west:[-303,-131,-39,138],teaching:[-113,-112,87,104],plaza:[-55,88,65,211],
+  planting:[-298,-124,231,196],avenue:[46,113,145,210],interiors:[-125,-106,100,192],
+  details12:[-118,-105,103,185],joints:[-121,50,-37,136],fixings:[-121,-103,95,194]
+ }
+ function distance(k,p){
+  const [x,z,X,Z]=bounds[k]
+  return Math.hypot(Math.max(0,x-p.x,p.x-X),Math.max(0,z-p.z,p.z-Z),Math.max(0,p.y-18))
+ }
+ const radius=k=>k==='planting'?95:k==='interiors'?23:k==='west'||k==='teaching'||k==='plaza'?105:53
+ function ensure(k){
+  const item=entries.get(k)
+  if(item?.task)return item.task
+  const record={last:performance.now()}
+  entries.set(k,record)
+  record.task=loader.loadAsync((files[k]||k)+'.glb').then(({scene:root})=>{
+   const proxy=proxyGroups.get(k)
+   record.clear=prepare(root,k)
+   record.release=ownedRegion(root)
+   record.root=root
+   if(proxy)scene.remove(proxy)
+   return root
+  }).catch(error=>{record.task=null;record.retry=performance.now()+20000;throw error})
+  return record.task
+ }
+ function evict(k,item){
+  const root=item.root
+  if(!root)return
+  item.clear?.()
+  scene.remove(root);districts.delete(k)
+  item.release()
+  const proxy=proxyGroups.get(k)
+  if(proxy){proxy.visible=true;scene.add(proxy);districts.set(k,proxy)}
+  entries.delete(k);renderer.shadowMap.needsUpdate=true
+ }
+ function stream(p, sealed){
+  const now=performance.now()
+  if(Math.hypot(p.x-4,p.z-154,p.y-7)<115)lastTheatre=now
+  else if(theatreRelease && now-lastTheatre>90000)theatreRelease()
+  for(const k of Object.keys(bounds)){
+   const d=distance(k,p),item=entries.get(k)
+   if(!sealed && (d<radius(k) || (level==='high'&&regionalKeys.includes(k)))){
+    if(item)item.last=now
+    if(!item?.task && !(now<item?.retry))ensure(k).catch(()=>{})
+   }else if(item?.root && d>radius(k)+45 && now-item.last>(compactDevice?22000:45000))evict(k,item)
   }
  }
- const [turfFrame,interior]=await Promise.all([createTurf(scene,loader,climate.uniforms),loader.loadAsync('室内结构.glb')])
- prepare(interior.scene,'interiors')
- onLoad('interiors',7)
- for(const [point,groups] of [[[-42,5,46],['plaza']],[[3,4,-48],['teaching']],[[-131,4,0],['west']],[[170,2,-115],['site']]]){
-  const rt=new T.WebGLCubeRenderTarget(128,{type:T.HalfFloatType}),cam=new T.CubeCamera(.35,1400,rt);cam.position.set(...point);cam.update(renderer,scene)
-  const probe=pm.fromCubemap(rt.texture);for(const k of groups)districts.get(k).traverse(o=>{if(o.isMesh&&/玻璃|朱雀河/.test(o.material.name)){o.material.envMap=probe.texture;o.material.needsUpdate=true}})
-  rt.dispose()
+ async function ensureWalk(p){
+  await Promise.all(Object.keys(bounds).filter(k=>distance(k,p)<radius(k)).map(ensure))
  }
- onLoad('interiors',8);pm.dispose();return {finishes,turfFrame,juewenPlane,juewenRoof,juewenBottom,stageLights,restPlane,climate,rooms7,sun,hemi,sky,scene,camera,renderer,rig,loads,districts,sections,quality,environment,environmentControl,skyState,loadTheatre,depthMode:reverse?'反向深度':'对数深度',clipNear:.22,get level(){return level}}
+ const wallBars=[]
+ for(const k of ['site','entrance','field','forecourt','perimeter']){
+  const {scene:root}=await loader.loadAsync(k+'.glb')
+  prepare(root,k)
+  if(k==='perimeter')root.traverse(o=>{
+   if(o.isInstancedMesh && (/近景竖栏/.test(o.name+' '+o.geometry.name+' '+o.parent?.name)||o.material.name.startsWith('15 绿缘叶片'))){
+    o.computeBoundingSphere();wallBars.push(o)
+   }
+  })
+ }
+ function perimeterFrame(p){
+  for(const o of wallBars)o.visible=o.boundingSphere.distanceToPoint(p)<(o.visible?140:125)
+ }
+ const turfFrame=await createTurf(scene,loader,climate.uniforms)
+ return {finishes,turfFrame,restoreSky,stream,ensureWalk,perimeterFrame,juewenPlane,juewenRoof,juewenBottom,stageLights,restPlane,climate,rooms7,sun,hemi,sky,scene,camera,renderer,rig,loads,districts,sections,quality,environment,environmentControl,skyState,loadTheatre,depthMode:reverse?'反向深度':'对数深度',clipNear:.22,get level(){return level}}
 }

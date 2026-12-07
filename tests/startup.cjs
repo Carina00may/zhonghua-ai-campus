@@ -11,7 +11,7 @@ const {chromium} = require('../脚本/node_modules/playwright-core')
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
   let release
   const gate=new Promise(r=>{release=r})
-  await page.route('**/west.glb',async route=>{await gate;await route.continue()})
+  await page.route('**/site.glb',async route=>{await gate;await route.continue()})
   await page.goto(url.href,{waitUntil:'domcontentloaded'})
   await page.waitForFunction(()=>performance.getEntriesByName('campus-overview-ready').length!==0)
   assert.equal(await page.evaluate(()=>!!window.campusTest),false)

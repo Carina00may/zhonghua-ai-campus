@@ -1,7 +1,7 @@
 import {applyFinish} from './scene.js'
 import {riverReflection} from './water-reflections.js'
 import * as T from 'three'
-import {GLTFLoader} from './campus-loader.js'
+import {GLTFLoader,ownedRegion} from './campus-loader.js'
 const $=id=>document.getElementById(id)
 const levels=['一层休闲厅','二层图书馆','三层篮球场']
 export async function createFeatures(ctx) {
@@ -72,8 +72,9 @@ export async function createFeatures(ctx) {
   return u>=0&&u<=74&&v>=2&&v<=40&&obstacles.some(([cx,cy,base,w,d,height])=>h+.2<base+height&&h+1.72>base&&Math.abs(u-cx)<w/2+.24&&Math.abs(v-cy)<d/2+.24)
  }
  // Preload the detail tier once. Batch actual shared meshes per floor and asset.
- let furniture,pending
+ let furniture,pending,releaseIndoor,lastIndoor=0
  const shelfTiers=[]
+ const shellMaterials=new Set(cutMaterials.values())
  function ensure(){
   if(pending)return pending
   pending=Promise.all([model('juewen.glb'),model('reading.glb')]).then(async ([detail,src])=>{
@@ -107,7 +108,16 @@ export async function createFeatures(ctx) {
    surfaces(g,true);surfaces(detail,true)
    await Promise.all([renderer.compileAsync(g,camera,scene),renderer.compileAsync(detail,camera,scene)])
    shelfTiers.push(...shelves);chairMeshes.push(...chairs)
-   furniture=g;base.add(detail);space.add(detail,'juewen');scene.add(g,contact);renderer.shadowMap.needsUpdate=true
+   furniture=g;base.add(detail)
+   const clear=space.add(detail,'juewen'),releaseGeometry=ownedRegion(detail),releaseFurniture=ownedRegion(g)
+   scene.add(g,contact);lastIndoor=performance.now();renderer.shadowMap.needsUpdate=true
+   releaseIndoor=()=>{
+    g.removeFromParent();detail.removeFromParent();contact.removeFromParent();clear?.()
+    releaseGeometry();releaseFurniture();chairMeshes.length=0;shelfTiers.length=0
+    for(const key of ['reading.glb','juewen.glb'])models.delete(key)
+    for(const [key,mat] of cutMaterials)if(!shellMaterials.has(mat))cutMaterials.delete(key)
+    furniture=null;pending=null;releaseIndoor=null;renderer.shadowMap.needsUpdate=true
+   }
   }).catch(e=>{pending=null;throw e})
   return pending
  }
@@ -210,6 +220,10 @@ export async function createFeatures(ctx) {
   // The gate overlooks Juewen. Distance to the rotated footprint keeps its high
   // detail off the arrival screen and warms it before walking through a doorway.
   const p=camera.position,now=performance.now()
+  if(furniture){
+   if((current&&!isRiver(current))||Math.hypot(p.x-67,p.z-90,p.y-7)<100)lastIndoor=now
+   else if(now-lastIndoor>60000)releaseIndoor()
+  }
   if(p.y<24&&!pending&&now>=nextIndoorAttempt){
    const dx=p.x-origin[0],dy=-p.z-origin[1],u=c*dx+s*dy,v=-s*dx+c*dy
    if(Math.hypot(Math.max(0,-u,u-74),Math.max(0,2-v,v-40))<9){

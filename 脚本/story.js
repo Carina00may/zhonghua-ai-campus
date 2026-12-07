@@ -147,7 +147,7 @@ export function createStory({config,profile,tracks,records,letter,registration,b
   environment.update(ch.environment);audio();music(ch.audio);records.save(ch.id);voice.start(shotVoice(ch,ch.shots[0]));voice.prime(chapters[index+1]&&shotVoice(chapters[index+1],chapters[index+1].shots[0]))
   fractions=ch.shots.map(s=>s.voiceId?Math.max(s.seconds,(tracks[s.voiceId]?.cues.at(-1)?.end||0)+.7):s.seconds);pins();sync();pose(ch.shots[0],0)
   if(!reduced)$('chapterCopy').animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:900})
-  preload(chapters[index+1]).catch(console.error)
+
  }
  function invite(){
   if(['sessionStorage','localStorage'].some(area=>{try{return window[area].getItem('campusVisitLater')==='1'}catch{return false}})){free();return}

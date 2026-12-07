@@ -9,7 +9,7 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),path=require('
   const sizes=await p.evaluate(()=>performance.getEntriesByType('resource').map(r=>({path:new URL(r.name).pathname,transfer:r.transferSize})))
   await p.getByRole('link',{name:'轻量导览'}).click();await p.locator('audio[src]').waitFor();await p.locator('#view').evaluate(img=>img.decode());const tourMs=Date.now()-start
   await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1})
-  await p.route('**/teaching.glb',r=>r.abort('failed'),{times:1})
+  await p.route('**/site.glb',r=>r.abort('failed'),{times:1})
   await p.goto(origin+'/campus.html');await p.waitForURL('**/lite.html?reason=load',{timeout:90000})
   await p.getByRole('link',{name:'校园参访'}).click();await p.locator('#apply').click();await p.waitForFunction(()=>document.querySelector('#availability').textContent.includes('尚未开放'))
   await p.goto(origin+'/campus.html')

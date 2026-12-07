@@ -5,6 +5,10 @@ async function start(){
  const [story,places,tracks,voice]=await Promise.all(['story.json','buildings.json','voice.json','building-voice.json'].map(get))
  const chapters=story.chapters
  let chapter=0,point=0,building=null
+ if(location.search){
+  try{const saved=JSON.parse(localStorage.getItem('zhc.phase12.archive.1')||'{}')
+   chapter=Math.max(0,chapters.findIndex(c=>c.id===saved.last))}catch{}
+ }
  const a=$('audio')
  const opt=(id,t,v)=>$(id).add(new Option(t,v))
  opt('chapters','选择章节','');chapters.forEach((c,i)=>opt('chapters',c.number+' · '+c.name,i))

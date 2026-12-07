@@ -7,7 +7,8 @@ import {loadCompanion} from './companion.js'
 import {createStory} from './story.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
-import {createCampus,json} from './scene.js'
+import {GLTFLoader,pauseLoads,compactDevice} from './campus-loader.js'
+import {createCampus,createRenderer,json} from './scene.js'
 import {WalkingSpace} from './walking.js'
 import {bindEnvironment} from './environment-ui.js'
 import {Network} from './routes.js'
@@ -17,8 +18,10 @@ const status=s=>{$('feedback').textContent=s}
 const btn=(parent,text,fn)=>{const b=document.createElement('button');b.textContent=text;b.onclick=fn;parent.append(b);return b}
 const el=(tag,content,parent,cls)=>{const n=document.createElement(tag);n.textContent=content;if(cls)n.className=cls;parent.append(n);return n}
 async function start(){
- const finishOpening=startOpeningOverview()
- const startupModels=new Set(['site','teaching','west','plaza','field','planting','entrance','近景安装件','细部12','joints','avenue','forecourt','turf','室内结构','家具轮廓','juewen-shell','river-ends','ZHI-01'].map(n=>n+'.glb'))
+ const renderer=createRenderer()
+ const overviewModel=new GLTFLoader().loadAsync(document.querySelector('link[as=fetch]').href)
+ const finishOpening=startOpeningOverview(renderer,overviewModel)
+ const startupModels=new Set(['site','entrance','field','forecourt','perimeter','turf','river-ends','juewen-shell','ZHI-01'].map(n=>n+'.glb'))
  const loadedModels=new Set()
  $('loadBar').max=startupModels.size
  T.DefaultLoadingManager.onProgress=url=>{
@@ -35,10 +38,10 @@ async function start(){
  for(const ch of config.chapters)ch.lines=ch.lines.map(format)
  letter.signature=format(letter.signature)
  for(const b of buildings)if(b.routeStop)data.stops[b.name]=b.routeStop
- const space=new WalkingSpace(data),net=new Network(data)
- const campus=await createCampus(()=>{},(root,k)=>space.add(root,k),new Set(buildings.map(b=>b.id)))
+ const space=new WalkingSpace(data,await json('perimeter.json')),net=new Network(data)
+ const campus=await createCampus(renderer,overviewModel,(root,k)=>space.add(root,k),new Set(buildings.map(b=>b.id)))
  space.furniture=campus.rooms7.blocked
- const {renderer,camera,scene,rig,districts}=campus,canvas=renderer.domElement
+ const {camera,scene,rig,districts}=campus,canvas=renderer.domElement
  const floorPass=floorReflection(campus),facadePass=facadeReflection(campus)
  const polish=dt=>{floorPass(dt);facadePass(dt)}
  const orbit=new OrbitControls(camera,canvas);orbit.enableDamping=true;orbit.dampingFactor=.12;orbit.minDistance=.65;orbit.maxDistance=720;orbit.maxPolarAngle=Math.PI*.79;orbit.panSpeed=.8;orbit.zoomSpeed=.80
@@ -46,7 +49,7 @@ async function start(){
  const state={mode:'orbit',selected:null,feet:null,flight:null,track:null,d:0,paused:false,revision:0,section:'完整外观',heading:0,pitch:0,room:null,chapter:0,filmTime:0}
  let features=null,story=null
  const keys=new Set(),poses={...publicViews,...rooms},home=campusHome,initial=rig.facades['ZHC-003']
- const direction=new T.Vector3(),ray=new T.Raycaster();let sealed=false;const plazaPeers=[];districts.get('plaza').traverse(o=>{if(o.isMesh&&o.userData.building!=='ZHC-008')plazaPeers.push(o)});let previous=0,drag=null,down=null,fade=null,cut=null,lastMap=0,clock=0
+ const direction=new T.Vector3(),ray=new T.Raycaster();let sealed=false;let previous=0,drag=null,down=null,fade=null,cut=null,lastMap=0,clock=0
  const freshIds=['arrival','ZHC-001','ZHC-002','ZHC-003','ZHC-009','ZHC-008','residences']
  const fresh=freshIds.map(id=>get(id)?.name||({arrival:'校门',residences:'宿舍区'})[id])
  const films=['校园低空','教学街','元培楼长翼','起孟楼绿色桁架','朱雀河与桥','剧场前场','观众厅','河岸回望']
@@ -151,6 +154,8 @@ async function start(){
   const chosen=pair|| (state.room?poses[state.room]:groundPose());setMode('walk');hidePanel()
   const token=state.revision
   if(Math.hypot(chosen[0][0]-4,chosen[0][2]-150)<79)await campus.loadTheatre()
+  if(token!==state.revision)return
+  try{await campus.ensureWalk(v(chosen[0]))}catch{status('步行区域尚未载入，请再次进入');return}
   if(token!==state.revision)return
   const target=space.place(v(chosen[0]))
   if(!target){setMode('orbit');status('此机位没有可站立的支承面');if(state.selected)buildingCard(state.selected);return}
@@ -320,22 +325,29 @@ async function start(){
  }
  let automatic=true,lastSample=0,slow=0,fast=0,samples=0,sampleStart=0
  function resetTiming(){slow=0;fast=0;samples=0;sampleStart=0;lastSample=0}
+ let lastAdjustment=0
  function adapt(time){
   if(!automatic || document.hidden){resetTiming();return}
   if(!sampleStart)sampleStart=time
   if(lastSample && time-lastSample>42)slow++
   if(lastSample && time-lastSample<19)fast++
   lastSample=time;samples++
-  if(time-sampleStart<12000)return
+  if(time-sampleStart<12000 || time-lastAdjustment<24000)return
   const levels=['low','mid','high'],i=levels.indexOf(campus.level)
   if(slow/samples>.24 && i>0)campus.quality(levels[i-1])
-  else if(fast/samples>.98 && i===0)campus.quality('mid')
+  else if(fast/samples>.98 && i===0 && !compactDevice)campus.quality('mid')
   else if(fast/samples>.995 && i===1 && !matchMedia('(pointer:coarse)').matches)campus.quality('high')
-  else if(campus.level==='low' && slow/samples>.7){location.replace('lite.html?reason=performance');return}
+  else if(campus.level==='low' && slow/samples>.7){status('当前设备帧率较低，可切换轻量导览');$('lightTourLink').hidden=false}
+  if(levels[i]!==campus.level)lastAdjustment=time
   resetTiming()
  }
+ let streamAt=0,letterFrame=0,theatreRetry=0
  function frame(time){
-  adapt(time)
+  if(document.hidden || renderer.getContext().isContextLost())return
+  if(document.body.dataset.journey==='letter'){
+   if(time-letterFrame<350)return
+   letterFrame=time;resetTiming()
+  }else adapt(time)
   const dt=Math.min(.085,Math.max(0,(time-(previous||time))/1000));previous=time;clock+=dt
   if(state.flight){const f=state.flight;f.elapsed+=dt;let t=Math.min(1,f.elapsed/f.duration);t=t*t*(3-2*t);const p=f.old.clone().lerp(f.p,t);p.y+=4*t*(1-t)*f.lift
    setPose(p,f.fromAt.clone().lerp(f.q,t));if(t>=1){state.flight=null;f.done?.()}
@@ -357,14 +369,15 @@ async function start(){
   const inside=districts.has('theatre')&&state.mode!=='section'&&roomX>12.4+margin&&roomX<62-margin&&roomY>3+margin&&roomY<27-margin&&camera.position.y<10&&camera.position.y>-.4&&(.743145*forward.x+.669131*forward.z<.52||roomX<41)
   if(inside!==sealed){
    sealed=inside;for(const [k,root] of districts)if(k!=='plaza'&&k!=='theatre')root.visible=!sealed
-   for(const o of plazaPeers)o.visible=!sealed
+   districts.get('plaza')?.traverse(o=>{if(o.isMesh&&o.userData.building!=='ZHC-008')o.visible=!sealed})
    renderer.shadowMap.needsUpdate=true
   }
   const room=districts.get('theatre'),near=Math.hypot(camera.position.x-4,camera.position.z-154)
   if(room){
    const active=state.mode==='section'||near<(room.visible?105:92)
    if(room.visible!==active){room.visible=active;renderer.shadowMap.needsUpdate=true}
-  }else if(state.mode==='walk'&&near<83)campus.loadTheatre().catch(()=>status('剧场室内加载失败'))
+  }else if(state.mode==='walk'&&near<83&&time>=theatreRetry){theatreRetry=time+20000;campus.loadTheatre().catch(()=>status('剧场室内加载失败'))}
+  if(time>=streamAt){campus.stream(camera.position,sealed);campus.perimeterFrame(camera.position);streamAt=time+300}
   campus.rooms7.stream(camera,sealed)
   campus.climate.draw(dt,campus.level);campus.turfFrame(dt,camera,campus.level,sealed);features.reflect(dt);polish(dt)
   renderer.render(scene,camera)
@@ -430,12 +443,34 @@ async function start(){
  renderer.render(scene,camera)
  await new Promise(resolve=>requestAnimationFrame(resolve))
  const openingPose=finishOpening()
+ const openingScene=(await overviewModel).scene
+ openingScene.traverse(o=>{
+  if(!o.isMesh)return
+  if(!['west','teaching','plaza','planting'].includes(o.userData.district))o.geometry.dispose()
+  o.material.dispose()
+ })
+ openingScene.clear()
  document.body.dataset.journey='home'
  T.DefaultLoadingManager.onProgress=undefined
  performance.mark('campus-ready')
  window.campusEnvironment=campus.environmentControl
  window.campusTest={...campus,polish,features,story,records,state,space,net,buildings,overview,selectBuilding,enterWalk,openRoom,sectionView,orbit,facade,artView}
- renderer.setAnimationLoop(frame)
+ let hiddenVoice=false
+ function syncLoop(){
+  const suspended=document.hidden||renderer.getContext().isContextLost()||document.body.dataset.gpu==='lost'
+  previous=0;resetTiming()
+  renderer.setAnimationLoop(suspended?null:frame)
+  if(suspended){if(story.voice.speaking){hiddenVoice=true;story.voice.pause()}campus.climate.sound.sleep()}
+  else{campus.climate.sound.wake();if(hiddenVoice){hiddenVoice=false;story.voice.resume()}}
+ }
+ document.addEventListener('visibilitychange',syncLoop)
+ canvas.addEventListener('webglcontextlost',()=>{pauseLoads(true);syncLoop()})
+ canvas.addEventListener('webglcontextrestored',()=>{
+  try{campus.quality('low');campus.restoreSky();renderer.shadowMap.needsUpdate=true
+   document.body.removeAttribute('data-gpu');$('gpuRecovery').hidden=true;pauseLoads(false);syncLoop()
+  }catch{location.replace('lite.html?reason=gpu')}
+ })
+ syncLoop()
  if(location.hash==='#free'||openingPose){
   story.free({immediate:true})
   const [eye,at]=openingPose||home

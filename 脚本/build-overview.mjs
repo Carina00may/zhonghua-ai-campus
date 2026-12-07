@@ -13,7 +13,11 @@ loader.register(parser => {
   parser.loadTexture = async () => new T.Texture()
   return { name: 'overview-material-colours' }
 })
-const positions = [], colours = [], indices = [], vertices = new Map()
+let positions, colours, indices, vertices
+const overview = new T.Group()
+const palette = new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})
+const groups = new Map()
+let faceCount = 0
 const a = new T.Vector3(), b = a.clone(), c = a.clone(), edge = a.clone(), normal = a.clone()
 const sun = new T.Vector3(-.65,.85,.5).normalize()
 function face(p, q, r, colour, minArea) {
@@ -49,33 +53,52 @@ function tree(mesh) {
     }
   }
 }
-for (const district of ['site','teaching','west','plaza','field','juewen-shell','entrance','planting']) {
+for (const district of ['site','teaching','west','plaza','field','juewen-shell','entrance','planting','perimeter']) {
   const buffer = await readFile(new URL(district+'.glb',web))
   const {scene} = await loader.parseAsync(buffer.buffer.slice(buffer.byteOffset,buffer.byteOffset+buffer.byteLength),'')
   scene.updateMatrixWorld(true)
   scene.traverse(mesh => {
     if (!mesh.isMesh) return
+    let id = mesh.userData.buildingId
+    for(let n=mesh; n && !id; n=n.parent) id=n.userData.buildingId || n.name.match(/^ZHC-[0-9A-Z]+/)?.[0]
+    if (!id && district==='plaza' && !/草缘|广场扇形|低位灯/.test(mesh.name)) id='ZHC-008'
+    const key = [district,id||''].join('/')
+    if(!groups.has(key)) groups.set(key,{positions:[], colours:[], indices:[], vertices:new Map()})
+    ;({positions,colours,indices,vertices}=groups.get(key))
     const mat = mesh.material
     if (district === 'planting') {
       if (/植被叶色/.test(mat.name) && /落叶乔木/.test(mesh.name+' '+mesh.parent.name)) tree(mesh)
       return
     }
+    if(district==='perimeter'&&!/细骨料清水基座/.test(mat.name))return
     const pos = mesh.geometry.getAttribute('position'), idx = mesh.geometry.index
     const colour = mat.color.clone()
     if (/玻璃/.test(mat.name)) colour.set('#91afb2')
     else if (/朱雀河|池水/.test(mat.name)) colour.set('#68a3aa')
     const threshold = district === 'field' || /地面|步道|铺装|小径/.test(mesh.name) ? .002 : .45
-    for (let j=0; j<(idx?.count ?? pos.count); j+=3) {
-      for(const [k,v] of [a,b,c].entries()) v.fromBufferAttribute(pos,idx ? idx.getX(j+k) : j+k).applyMatrix4(mesh.matrixWorld)
-      face(a,b,c,colour,threshold)
+    const copies=district==='perimeter'&&mesh.isInstancedMesh?mesh.count:1
+    for(let i=0;i<copies;i++){
+      if(district==='perimeter'&&mesh.isInstancedMesh){mesh.getMatrixAt(i,matrix);matrix.premultiply(mesh.matrixWorld)}
+      else matrix.copy(mesh.matrixWorld)
+      for(let j=0;j<(idx?.count??pos.count);j+=3){
+        for(const [k,v] of [a,b,c].entries())v.fromBufferAttribute(pos,idx?idx.getX(j+k):j+k).applyMatrix4(matrix)
+        face(a,b,c,colour,threshold)
+      }
     }
   })
 }
-const geo = new T.BufferGeometry()
-geo.setAttribute('position',new T.Float32BufferAttribute(positions,3))
-geo.setAttribute('color',new T.Uint8BufferAttribute(colours,4,true))
-geo.setIndex(indices)
-const overview = new T.Mesh(geo,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}))
+for(const [key,{positions,colours,indices}] of groups){
+  if(!indices.length)continue
+  const geo=new T.BufferGeometry()
+  geo.setAttribute('position',new T.Float32BufferAttribute(positions,3))
+  geo.setAttribute('color',new T.Uint8BufferAttribute(colours,4,true))
+  geo.setIndex(indices)
+  const mesh=new T.Mesh(geo,palette)
+  const [district,id]=key.split('/')
+  mesh.userData={district,building:id}
+  overview.add(mesh)
+  faceCount+=indices.length/3
+}
 // The exporter uses FileReader for Blob conversion in browsers.
 globalThis.FileReader = class {
   readAsArrayBuffer(blob) { blob.arrayBuffer().then(data=>{this.result=data;this.onloadend()}) }
@@ -83,4 +106,4 @@ globalThis.FileReader = class {
 const raw = await new GLTFExporter().parseAsync(overview,{binary:true})
 const packed = packer.encode(Buffer.from(raw),'overview.glb').file
 await writeFile(new URL('overview.glb',web),packed)
-console.log(indices.length/3,'triangles,',packed.length,'bytes')
+console.log(faceCount,'triangles,',packed.length,'bytes')

@@ -1,5 +1,6 @@
 const {chromium}=require('playwright-core'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
-const out=path.resolve(__dirname,'..'),pack=(name,data)=>fs.writeFileSync(path.join(out,'核验',name),JSON.stringify(data,null,2))
+const out=process.env.CAMPUS_TEST_OUTPUT||path.resolve(__dirname,'../核验/Phase15');fs.mkdirSync(out,{recursive:true})
+const pack=(name,data)=>fs.writeFileSync(path.join(out,name),JSON.stringify(data,null,2))
 ;(async()=>{
  const b=await chromium.launch({channel:'chrome',headless:false,args:['--enable-gpu','--ignore-gpu-blocklist']})
  try{
@@ -50,14 +51,16 @@ const out=path.resolve(__dirname,'..'),pack=(name,data)=>fs.writeFileSync(path.j
   assert.equal(await p.locator('[data-visit-endpoint]').count(),0)
   const dl=p.waitForEvent('download');await p.click('#saveLetter');await (await dl).saveAs(path.join(out,'来自未来的一封邀请函.png'))
   assert.equal(await p.evaluate(()=>campusEnvironment.getState().audio),false)
-  await p.click('#replay');await p.waitForFunction(()=>campusTest.story.model.index===0&&campusTest.story.model.screen==='story')
-  checks.push('四个旧称仅用于检索','建筑艺术、路线、电影回故事','邀请函静音及重播')
-  await p.click('#quitStory');await p.setViewportSize({width:390,height:844});await p.click('#journeyHome');if(await p.locator('#skipBoot').isVisible())await p.click('#skipBoot');await p.click('#startStory')
+  await p.click('#letterFree');await p.waitForFunction(()=>document.body.dataset.journey==='free')
+  checks.push('四个旧称检索','建筑艺术、路线和电影入口','邀请函静音、保存与下次再来')
+  await p.setViewportSize({width:390,height:844});await p.click('#journeyHome');if(await p.locator('#skipBoot').isVisible())await p.click('#skipBoot');await p.click('#startStory')
   assert(await p.locator('#nextStory').isVisible());await p.click('#contents');await p.locator('#chapterList button').last().click();await p.waitForFunction(()=>campusTest.story.model.index===6);await p.click('#nextStory')
-  await p.click('#returnHome');checks.push('桌面 Chrome 窄视口下目录与邀请函返回')
-  assert(!requests.some(s=>!s.startsWith(process.argv[2].replace(/\/$/,'')+'/')&&!s.startsWith('data:')&&!s.startsWith('blob:')))
-  const campusFiles=requests.filter(s=>/\/(site|plaza|west|field|teaching|planting)\.glb$/.test(s));assert.equal(campusFiles.length,6)
-  pack('交互回归.json',{checks,coreModelFetches:campusFiles.length,errors});assert.equal(errors.length,0)
-  console.log('PASS',checks.length,'clearance',clearance.filter(x=>x.hits.length||x.blockedByRoomOrFurniture.length))
+  await p.waitForFunction(()=>document.body.dataset.journey==='free');checks.push('窄视口章节切换与邀请函免重复提醒')
+  const origin=new URL(process.argv[2]).origin
+  assert(requests.every(url=>url.startsWith(origin+'/')||url.startsWith('data:')||url.startsWith('blob:')))
+  const campusFiles=requests.filter(s=>/\/(site|plaza|west|field|teaching|planting)\.glb$/.test(s))
+  assert(campusFiles.some(s=>s.endsWith('/site.glb')))
+  pack('交互回归.json',{checks,regionalRequests:campusFiles.map(s=>s.split('/').pop()),errors});assert.equal(errors.length,0)
+  console.log('PASS',checks.length,'interaction checks')
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exit(1)})

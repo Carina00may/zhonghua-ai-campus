@@ -76,7 +76,7 @@ export async function createRooms(scene,loader){
    const [kind,x,y,z,a]=row,k=[kind,Math.floor(x/14),Math.floor(z/14)].join('/')
    if(!tiles.has(k))tiles.set(k,[]);tiles.get(k).push(row)
    const cell=[Math.floor(x/4),Math.floor(z/4)].join('/')
-   if(!obstacles.has(cell))obstacles.set(cell,[]);obstacles.get(cell).push({x,y,z,c:Math.cos(a),s:Math.sin(a),w:size[kind][0]/2,d:size[kind][1]/2})
+   if(!obstacles.has(cell))obstacles.set(cell,[]);obstacles.get(cell).push({id,x,y,z,c:Math.cos(a),s:Math.sin(a),w:size[kind][0]/2,d:size[kind][1]/2})
   }
   for(const rows of tiles.values()){
    const tile=new T.Group();tile.userData={id,rows,center:new T.Vector3(),near:null,far:null}
@@ -113,12 +113,29 @@ export async function createRooms(scene,loader){
    }
   return false
  }
+ const lastNear=new Map(),retryAfter=new Map()
  let high,loading=false
+ function discard(id,group){
+  // Tiles borrow prototypes, the contact plane and their materials. Only
+  // instance buffers and this district's obstacle entries belong to the tiles.
+  group.traverse(o=>{if(o.isInstancedMesh)o.dispose()})
+  scene.remove(group);zones.delete(id);cached.delete(id);lastNear.delete(id)
+  for(const [cell,rows] of obstacles){
+   const kept=rows.filter(row=>row.id!==id)
+   if(kept.length)obstacles.set(cell,kept);else obstacles.delete(cell)
+  }
+ }
  function stream(camera,sealed){
   for(const [id,[x1,z1,x2,z2]] of Object.entries(bounds)){
    const p=camera.position,d=Math.hypot(Math.max(0,x1-p.x,p.x-x2),Math.max(0,z1-p.z,p.z-z2),Math.max(0,p.y-18))
-   if(d<96&&!cached.has(id)&&(!sealed||id==='ZHC-008'))ensure(id).catch(console.error)
+   const now=performance.now()
+   if(d<42&&(!sealed||id==='ZHC-008')){
+    lastNear.set(id,now)
+    if(!cached.has(id)&&now>=(retryAfter.get(id)||0))ensure(id).catch(()=>retryAfter.set(id,now+20000))
+   }
    const group=zones.get(id);if(!group)continue
+   if(!lastNear.has(id))lastNear.set(id,now)
+   if(d>105&&now-lastNear.get(id)>45000){discard(id,group);continue}
    group.visible=(!sealed||id==='ZHC-008')&&d<(group.visible?166:150)
    if(!group.visible)continue
    for(const tile of group.children){

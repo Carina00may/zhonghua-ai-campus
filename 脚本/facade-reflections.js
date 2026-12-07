@@ -7,17 +7,19 @@ const fronts=[
 ]
 export function facadeReflection(campus){
  const {renderer,scene,camera,climate}=campus,u=climate.uniforms
+ let targetAllocated=false
  const target=new T.WebGLRenderTarget(640,360,{type:T.HalfFloatType,minFilter:T.LinearMipmapLinearFilter,generateMipmaps:true})
  const mirror=new T.PerspectiveCamera(),look=new T.Vector3(),up=new T.Vector3(),oldPlane=new T.Plane()
  let remaining=0,last=null
  return dt=>{
+  if(targetAllocated && campus.level==='low'){target.dispose();targetAllocated=false}
   camera.getWorldDirection(look)
   const front=campus.level==='low'?null:fronts.find(f=>camera.position.distanceTo(f.center)<f.reach&&f.normal.dot(camera.position)>f.offset+.6&&look.dot(f.normal)<-.14)
   if(!front){u.facadeMix.value=0;last=null;return}
   remaining-=dt
   if(last===front&&remaining>0)return
   remaining=campus.level==='high'?.085:.15;last=front
-  const width=campus.level==='high'?768:512,height=Math.round(width/camera.aspect)
+  const width=campus.level==='high'?768:512,height=Math.max(1,Math.min(896,Math.round(width/camera.aspect)))
   if(target.width!==width||target.height!==height)target.setSize(width,height)
   const {normal,offset}=front
   mirror.position.copy(camera.position).addScaledVector(normal,-2*(normal.dot(camera.position)-offset))
@@ -29,7 +31,7 @@ export function facadeReflection(campus){
   oldPlane.copy(clip);clip.set(normal,-offset-.05)
   u.facadeMix.value=0;u.facadeMap.value=null;renderer.shadowMap.needsUpdate=false
   try{
-   renderer.setRenderTarget(target);renderer.render(scene,mirror)
+   targetAllocated=true;renderer.setRenderTarget(target);renderer.render(scene,mirror)
    u.facadeMatrix.value.multiplyMatrices(mirror.projectionMatrix,mirror.matrixWorldInverse)
    u.facadePlane.value.set(normal.x,0,normal.z,-offset)
   }finally{

@@ -41,5 +41,6 @@ export function makeSound(){
    nextBird=t+3.2+Math.random()*4.4}
   if(t>nextNote){if(st.bgm>0){const midi=theme?.notes||[50,57,62,64,69,66,57,62],f=440*2**((midi[step++%midi.length]-69)/12);tone(music,t,f,f,3.9,.11,.22*Math.sin(step));tone(music,t+.29,f*1.5,f*1.5,2.8,.03,-.2);if(theme)tone(music,t+.04,f*.5,f*.5,4.2,.033,-.16,'triangle')}nextNote=t+(theme?.interval??2.55)}
  }
- return {unlock,update,duck(on){voiceDuck=on?.32:1},setTheme(value){theme=value;step=0;nextNote=Math.min(nextNote,(ctx?.currentTime||0)+.6)},get state(){return ctx?.state||'idle'}}
+ let wasRunning=false
+ return {sleep(){if(ctx?.state==='running'){wasRunning=true;ctx.suspend().catch(()=>{})}},wake(){if(wasRunning){wasRunning=false;ctx?.resume().catch(()=>{})}},unlock,update,duck(on){voiceDuck=on?.32:1},setTheme(value){theme=value;step=0;nextNote=Math.min(nextNote,(ctx?.currentTime||0)+.6)},get state(){return ctx?.state||'idle'}}
 }

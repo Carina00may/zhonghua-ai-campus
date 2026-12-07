@@ -20,8 +20,10 @@ function inRing(x,z,r){
  }return inside
 }
 export class WalkingSpace{
- constructor(map){this.floor=[];this.wall=[];this.water=[];this.map=map;this.blocks=0}
+ constructor(map,perimeter=[]){this.perimeter=perimeter;this.floor=[];this.wall=[];this.water=[];this.map=map;this.blocks=0}
  add(root,k){
+  if(k==='perimeter')return
+  const handles=[]
   const solids=[],floorsHere=[],wet=[];const matrix=new T.Matrix4(),instance=new T.Matrix4(),bounds=new T.Box3()
   root.traverse(o=>{
    if(!o.isMesh||o.material?.name==='11 河岸草叶'||(k==='avenue'&&!/灰褐树皮|护干布|阳极氧化铝/.test(o.name)))return
@@ -43,7 +45,8 @@ export class WalkingSpace{
    // All solid geometry, including glass, furniture, balcony rails and floor undersides.
    solids.push(g)
   })
-  for(const [list,store] of [[solids,this.wall],[floorsHere,this.floor],[wet,this.water]]){const b=pack(list);if(b)store.push(b)}
+  for(const [list,store] of [[solids,this.wall],[floorsHere,this.floor],[wet,this.water]]){const b=pack(list);if(b){store.push(b);handles.push([store,b])}}
+  return ()=>{for(const [store,b] of handles){store.splice(store.indexOf(b),1);b.geometry.dispose()}}
  }
  surface(x,z,foot,reach=.32){
   ray.origin.set(x,foot+reach+.015,z);ray.direction.copy(down)
@@ -59,6 +62,12 @@ export class WalkingSpace{
   return true
  }
  clear(x,z,h){
+  for(const {a,b,edge} of this.perimeter){
+   if(h>=(edge===0?1.32:1.77))continue
+   const dx=b[0]-a[0],dy=b[1]-a[1]
+   const t=Math.min(1,Math.max(0,((x-a[0])*dx+(-z-a[1])*dy)/(dx*dx+dy*dy)))
+   if(Math.hypot(x-a[0]-t*dx,-z-a[1]-t*dy)<bodyRadius+.14)return false
+  }
   if(this.furniture?.(x,z,h))return false
   segment.start.set(x,h+.32+bodyRadius,z);segment.end.set(x,h+1.72-bodyRadius,z)
   box.makeEmpty().expandByPoint(segment.start).expandByPoint(segment.end).expandByScalar(bodyRadius)

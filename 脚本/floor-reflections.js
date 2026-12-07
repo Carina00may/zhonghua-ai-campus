@@ -3,11 +3,13 @@ import * as T from 'three'
 // Filtered projection for polished public floors. Sampling runs only inside the corresponding building.
 export function floorReflection(campus){
  const {renderer,camera,scene,climate}=campus,u=climate.uniforms
+ let targetAllocated=false
  const target=new T.WebGLRenderTarget(448,252,{type:T.HalfFloatType,minFilter:T.LinearFilter,magFilter:T.LinearFilter})
  const mirror=new T.PerspectiveCamera(),dir=new T.Vector3(),up=new T.Vector3(),normal=new T.Vector3(0,1,0)
  const clip=new T.Plane(normal.clone(),3000);renderer.clippingPlanes=[clip];u.floorImage.value=target.texture
  let left=0,previous=-1000
  return dt=>{
+  if(targetAllocated && campus.level==='low'){target.dispose();targetAllocated=false}
   const {x,y,z}=camera.position;let floor=null
   if(x>-122&&x< -37&&z>54&&z<130&&y<3.45)floor=.205
   if(x>-108&&x< -46&&z>-31&&z<2&&y<3.45)floor=.18
@@ -16,7 +18,7 @@ export function floorReflection(campus){
   if(floor===null||y<floor+.12||campus.level==='low'){u.floorAmount.value=0;left=0;return}
   left-=dt;if(left>0&&previous===floor)return
   left=campus.level==='high'?.082:.13;previous=floor
-  const width=campus.level==='high'?640:448,height=Math.round(width/camera.aspect)
+  const width=campus.level==='high'?640:448,height=Math.max(1,Math.min(896,Math.round(width/camera.aspect)))
   if(target.width!==width||target.height!==height)target.setSize(width,height)
   camera.updateMatrixWorld();mirror.position.copy(camera.position);mirror.position.y=2*floor-y
   mirror.up.copy(up.set(0,1,0).applyQuaternion(camera.quaternion).reflect(normal))
@@ -26,7 +28,7 @@ export function floorReflection(campus){
   const last=renderer.getRenderTarget();clip.constant=-floor-.027;u.floorAmount.value=0;u.floorImage.value=null
   const dirty=renderer.shadowMap.needsUpdate;renderer.shadowMap.needsUpdate=false
   try{
-   renderer.setRenderTarget(target);renderer.render(scene,mirror)
+   targetAllocated=true;renderer.setRenderTarget(target);renderer.render(scene,mirror)
    u.floorProjection.value.multiplyMatrices(mirror.projectionMatrix,mirror.matrixWorldInverse)
    u.floorHeight.value=floor
   }finally{renderer.shadowMap.needsUpdate=dirty;clip.constant=3000;renderer.setRenderTarget(last);u.floorImage.value=target.texture}

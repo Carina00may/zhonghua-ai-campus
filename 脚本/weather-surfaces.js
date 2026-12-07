@@ -31,7 +31,11 @@ export function surfaceWeather(uniforms){
   const decid=avenueLeaf||plant&&/落叶乔木/.test(meshName),twig=k==='planting'&&/树皮/.test(mname)
   if(plant){
    const key=original.uuid+(decid?'decid':'ground')
-   if(!plantMats.has(key))plantMats.set(key,original.clone())
+   if(!plantMats.has(key)){
+    const clone=original.clone()
+    clone.addEventListener('dispose',()=>plantMats.delete(key))
+    plantMats.set(key,clone)
+   }
    o.material=plantMats.get(key);if(decid)leafAnchors(o.geometry)
   }
   const m=o.material;if(seen.has(m))return;seen.add(m)
@@ -40,13 +44,17 @@ export function surfaceWeather(uniforms){
   const pavement=/沥青|板铺步道|扇弧小料石|广场灰砖|门前细缝灰石板|扇形石铺/.test(mname)
   const stone=/混凝土|矿物墙面|水平石材|屋面|教学楼砂色|暖砂色露骨料|墙体/.test(mname)
   const polished=/公共空间地坪|抛光|前厅浅石面|餐厅楼板|公共地面细粒石|枫木拼板/.test(mname)
-  const aggregate=/抛光水磨石|公共地面细粒石|公共空间地坪|餐厅楼板|暖砂色露骨料|粗磨花岗石|教学楼砂色|校门 · 浅灰清水/.test(mname)
+  const aggregate=/抛光水磨石|公共地面细粒石|公共空间地坪|餐厅楼板|暖砂色露骨料|粗磨花岗石|教学楼砂色|校门 · 浅灰清水|15 细骨料/.test(mname)
   const auditorium=/炭灰座椅软包|反声顶浅色面|厅壁哑光灰|舞台与阶梯木面|舞台深色/.test(mname)
   const court=/枫木拼板/.test(mname)
   const panel=/校门 · 浅灰清水/.test(mname),asphalt=/道路沥青/.test(mname)
   const wood=/枫木拼板|白蜡木|阶梯木面|体育木地板/.test(mname),fabric=/软包|织物/.test(mname),metal=/窗框|阳极铝|喷粉金属/.test(mname)
   const lamp=/灯具乳白|乳白漫射|07 线灯/.test(mname)
-  if(glass||water||lamp)materials.push({m,glass,water,lamp,original:m.envMapIntensity})
+  if(glass||water||lamp){
+   const row={m,glass,water,lamp,original:m.envMapIntensity}
+   materials.push(row)
+   m.addEventListener('dispose',()=>{const i=materials.indexOf(row);if(i>=0)materials.splice(i,1)})
+  }
   // The baked visibility field also reaches soffits, reveals and untextured room surfaces.
   const prior=m.onBeforeCompile.bind(m),key=m.customProgramCacheKey()
   m.onBeforeCompile=(shader,r)=>{

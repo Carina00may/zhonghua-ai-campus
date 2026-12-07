@@ -47,7 +47,7 @@ export async function environmentSystem({scene,camera,renderer,sky,sun,hemi,room
  const texture=new T.TextureLoader()
  const [bytes,groundBytes,aoBytes,localBytes,turfMap,...tiles]=await Promise.all([
   field('遮雨高度.bin',640*640),field('树冠与灯位.bin',320*320*2),field('建筑遮蔽.bin',192*152*14),
-  field('厥文分层遮蔽.bin',112*64*20*2),...['修剪草坪.jpg','草坪长势.png','矿物颗粒.png'].map(f=>texture.loadAsync(f))
+  field('厥文分层遮蔽.bin',112*64*20*2),...['修剪草坪.jpg','sward-512.png','aggregate-512.png'].map(f=>texture.loadAsync(f))
  ])
  const roof=new T.DataTexture(bytes,640,640,T.RedFormat);roof.needsUpdate=true
  const ground=new T.DataTexture(groundBytes,320,320,T.RGFormat);ground.minFilter=ground.magFilter=T.LinearFilter;ground.needsUpdate=true
