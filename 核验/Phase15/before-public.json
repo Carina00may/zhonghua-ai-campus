@@ -1,0 +1,43 @@
+{
+  "chrome": "158.0.8127.108",
+  "url": "https://carina00may.github.io/zhonghua-ai-campus/campus.html#free",
+  "result": {
+    "overviewMs": 2036.3999999761581,
+    "readyMs": 14685.800000011921,
+    "initialResourceBytes": 21035254,
+    "modelBytes": 13344482,
+    "modelFiles": [
+      "overview.glb",
+      "entrance.glb",
+      "site.glb",
+      "teaching.glb",
+      "plaza.glb",
+      "west.glb",
+      "field.glb",
+      "planting.glb",
+      "近景安装件.glb",
+      "细部12.glb",
+      "joints.glb",
+      "forecourt.glb",
+      "avenue.glb",
+      "turf.glb",
+      "室内结构.glb",
+      "juewen-shell.glb",
+      "river-ends.glb",
+      "ZHI-01.glb"
+    ],
+    "fps": 60.03101602518489,
+    "p95ms": 17.100000023841858,
+    "heap": 190596786,
+    "geometries": 425,
+    "textures": 31,
+    "frame": 498,
+    "calls": 930,
+    "triangles": 2436584,
+    "points": 0,
+    "lines": 0,
+    "ratio": 1.03
+  },
+  "errors": [],
+  "failed": []
+}

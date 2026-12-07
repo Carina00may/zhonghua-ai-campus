@@ -1,0 +1,68 @@
+{
+  "browser": "macOS Safari 18.1",
+  "method": "原生标签切换，页面仅添加可见性与渲染帧观察器",
+  "hiddenMs": 10412,
+  "events": [
+    {
+      "type": "visibility",
+      "frame": 353,
+      "hidden": true,
+      "ms": 11509
+    },
+    {
+      "type": "tick",
+      "frame": 353,
+      "hidden": true,
+      "ms": 11973
+    },
+    {
+      "type": "tick",
+      "frame": 353,
+      "hidden": true,
+      "ms": 13838.000000000002
+    },
+    {
+      "type": "tick",
+      "frame": 353,
+      "hidden": true,
+      "ms": 14853
+    },
+    {
+      "type": "tick",
+      "frame": 353,
+      "hidden": true,
+      "ms": 16857
+    },
+    {
+      "type": "tick",
+      "frame": 353,
+      "hidden": true,
+      "ms": 19932.000000000004
+    },
+    {
+      "type": "tick",
+      "frame": 353,
+      "hidden": false,
+      "ms": 21921
+    },
+    {
+      "type": "visibility",
+      "frame": 353,
+      "hidden": false,
+      "ms": 21921
+    },
+    {
+      "type": "tick",
+      "frame": 397,
+      "hidden": false,
+      "ms": 22721
+    },
+    {
+      "type": "tick",
+      "frame": 445,
+      "hidden": false,
+      "ms": 23521
+    }
+  ],
+  "returnedFeatureMenu": true
+}

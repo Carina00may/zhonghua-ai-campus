@@ -1,0 +1,17 @@
+{
+  "browser": "158.0.8127.108",
+  "events": [
+    {
+      "type": "offline",
+      "hidden": false,
+      "frame": 357
+    },
+    {
+      "type": "online",
+      "hidden": false,
+      "frame": 379
+    }
+  ],
+  "afterOnline": "二层图书馆",
+  "method": "Chrome DevTools offline / online"
+}

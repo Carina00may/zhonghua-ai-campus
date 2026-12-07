@@ -1,0 +1,22 @@
+{
+  "master": {
+    "file": "Zhonghua_Campus_Phase15.blend",
+    "objects": 9355,
+    "wallMeshes": 2152,
+    "uniqueWallMeshes": 8,
+    "externalUnpacked": 0,
+    "fileImages": 18,
+    "referencedLibraries": 0,
+    "ungrounded": 0
+  },
+  "component": {
+    "file": "地块边界与街沿.blend",
+    "objects": 2194,
+    "wallMeshes": 2152,
+    "uniqueWallMeshes": 8,
+    "externalUnpacked": 0,
+    "fileImages": 0,
+    "referencedLibraries": 0,
+    "ungrounded": 0
+  }
+}

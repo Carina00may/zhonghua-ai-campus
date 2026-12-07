@@ -1,0 +1,44 @@
+{
+  "chrome": "158.0.8127.108",
+  "url": "http://127.0.0.1:8638/campus.html#free",
+  "result": {
+    "overviewMs": 108.10000002384186,
+    "firstContentfulPaintMs": 84,
+    "overviewCompletedBytes": 2632798,
+    "overviewCompletedRequests": 22,
+    "readyRequests": 49,
+    "readyMs": 9198,
+    "initialResourceBytes": 13063543,
+    "modelBytes": 5189804,
+    "modelFiles": [
+      "overview.glb",
+      "site.glb",
+      "entrance.glb",
+      "field.glb",
+      "forecourt.glb",
+      "perimeter.glb",
+      "turf.glb",
+      "juewen-shell.glb",
+      "river-ends.glb",
+      "ZHI-01.glb"
+    ],
+    "fps": 59.680592137928365,
+    "p95ms": 17.299999952316284,
+    "heap": 35072715,
+    "geometries": 181,
+    "textures": 19,
+    "frame": 393,
+    "calls": 184,
+    "triangles": 165679,
+    "points": 0,
+    "lines": 0,
+    "ratio": 0.92,
+    "canvas": [
+      358,
+      776
+    ],
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)"
+  },
+  "errors": [],
+  "failed": []
+}

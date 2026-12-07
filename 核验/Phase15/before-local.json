@@ -1,0 +1,43 @@
+{
+  "chrome": "158.0.8127.108",
+  "url": "http://127.0.0.1:8635/campus.html#free",
+  "result": {
+    "overviewMs": 81.40000003576279,
+    "readyMs": 3497,
+    "initialResourceBytes": 44736266,
+    "modelBytes": 34642560,
+    "modelFiles": [
+      "overview.glb",
+      "entrance.glb",
+      "site.glb",
+      "teaching.glb",
+      "west.glb",
+      "plaza.glb",
+      "field.glb",
+      "planting.glb",
+      "近景安装件.glb",
+      "细部12.glb",
+      "joints.glb",
+      "forecourt.glb",
+      "avenue.glb",
+      "turf.glb",
+      "室内结构.glb",
+      "river-ends.glb",
+      "juewen-shell.glb",
+      "ZHI-01.glb"
+    ],
+    "fps": 60.047036846006584,
+    "p95ms": 17.19999998807907,
+    "heap": 188178876,
+    "geometries": 425,
+    "textures": 31,
+    "frame": 498,
+    "calls": 930,
+    "triangles": 2436584,
+    "points": 0,
+    "lines": 0,
+    "ratio": 1.03
+  },
+  "errors": [],
+  "failed": []
+}

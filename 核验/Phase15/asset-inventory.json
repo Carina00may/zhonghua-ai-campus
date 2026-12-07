@@ -1,0 +1,478 @@
+{
+  "before": {
+    "files": 161,
+    "staticBytes": 60224983,
+    "modelBytes": 43543564,
+    "models": 26,
+    "allModelTriangles": 3221926,
+    "standaloneImages": 47,
+    "distinctImagePayloads": 56,
+    "largestImage": 4096,
+    "dimensions": {
+      "512×512": 8,
+      "1024×1024": 6,
+      "4096×2048": 1,
+      "760×810": 1,
+      "1000×562": 1,
+      "167×230": 1,
+      "420×236": 7,
+      "420×262": 1,
+      "960×600": 27,
+      "960×540": 2,
+      "1600×900": 1
+    },
+    "bundleBytes": 815483,
+    "detail": [
+      {
+        "file": "ZHI-01.glb",
+        "bytes": 799572,
+        "instancedTriangles": 28364,
+        "uniqueMeshTriangles": 28364,
+        "nodeInstances": 45,
+        "materials": 7
+      },
+      {
+        "file": "avenue.glb",
+        "bytes": 3740848,
+        "instancedTriangles": 156187,
+        "uniqueMeshTriangles": 156187,
+        "nodeInstances": 10,
+        "materials": 10
+      },
+      {
+        "file": "dock.glb",
+        "bytes": 3856340,
+        "instancedTriangles": 91456,
+        "uniqueMeshTriangles": 91456,
+        "nodeInstances": 3,
+        "materials": 3
+      },
+      {
+        "file": "eight.glb",
+        "bytes": 508828,
+        "instancedTriangles": 21264,
+        "uniqueMeshTriangles": 21264,
+        "nodeInstances": 2,
+        "materials": 2
+      },
+      {
+        "file": "entrance.glb",
+        "bytes": 454672,
+        "instancedTriangles": 14530,
+        "uniqueMeshTriangles": 14530,
+        "nodeInstances": 20,
+        "materials": 9
+      },
+      {
+        "file": "field.glb",
+        "bytes": 718044,
+        "instancedTriangles": 19752,
+        "uniqueMeshTriangles": 19752,
+        "nodeInstances": 18,
+        "materials": 8
+      },
+      {
+        "file": "forecourt.glb",
+        "bytes": 7356,
+        "instancedTriangles": 82,
+        "uniqueMeshTriangles": 82,
+        "nodeInstances": 5,
+        "materials": 5
+      },
+      {
+        "file": "joints.glb",
+        "bytes": 59316,
+        "instancedTriangles": 1104,
+        "uniqueMeshTriangles": 1104,
+        "nodeInstances": 1,
+        "materials": 1
+      },
+      {
+        "file": "juewen-shell.glb",
+        "bytes": 615872,
+        "instancedTriangles": 3312,
+        "uniqueMeshTriangles": 3312,
+        "nodeInstances": 13,
+        "materials": 4
+      },
+      {
+        "file": "juewen.glb",
+        "bytes": 1588524,
+        "instancedTriangles": 9534,
+        "uniqueMeshTriangles": 9534,
+        "nodeInstances": 62,
+        "materials": 5
+      },
+      {
+        "file": "overview.glb",
+        "bytes": 1492900,
+        "instancedTriangles": 80711,
+        "uniqueMeshTriangles": 80711,
+        "nodeInstances": 1,
+        "materials": 1
+      },
+      {
+        "file": "planting.glb",
+        "bytes": 1811396,
+        "instancedTriangles": 1187455,
+        "uniqueMeshTriangles": 27753,
+        "nodeInstances": 1506,
+        "materials": 20
+      },
+      {
+        "file": "plaza.glb",
+        "bytes": 6467560,
+        "instancedTriangles": 348720,
+        "uniqueMeshTriangles": 352016,
+        "nodeInstances": 162,
+        "materials": 28
+      },
+      {
+        "file": "reading.glb",
+        "bytes": 1848936,
+        "instancedTriangles": 325080,
+        "uniqueMeshTriangles": 66664,
+        "nodeInstances": 255,
+        "materials": 1
+      },
+      {
+        "file": "river-ends.glb",
+        "bytes": 1716,
+        "instancedTriangles": 4,
+        "uniqueMeshTriangles": 4,
+        "nodeInstances": 1,
+        "materials": 1
+      },
+      {
+        "file": "site.glb",
+        "bytes": 850104,
+        "instancedTriangles": 31671,
+        "uniqueMeshTriangles": 31673,
+        "nodeInstances": 100,
+        "materials": 22
+      },
+      {
+        "file": "teaching.glb",
+        "bytes": 4796196,
+        "instancedTriangles": 229076,
+        "uniqueMeshTriangles": 229076,
+        "nodeInstances": 181,
+        "materials": 17
+      },
+      {
+        "file": "theatre.glb",
+        "bytes": 888192,
+        "instancedTriangles": 145260,
+        "uniqueMeshTriangles": 2860,
+        "nodeInstances": 927,
+        "materials": 11
+      },
+      {
+        "file": "turf.glb",
+        "bytes": 13116,
+        "instancedTriangles": 198,
+        "uniqueMeshTriangles": 198,
+        "nodeInstances": 3,
+        "materials": 3
+      },
+      {
+        "file": "west.glb",
+        "bytes": 9388384,
+        "instancedTriangles": 420444,
+        "uniqueMeshTriangles": 420444,
+        "nodeInstances": 118,
+        "materials": 23
+      },
+      {
+        "file": "公共家具.glb",
+        "bytes": 165632,
+        "instancedTriangles": 4908,
+        "uniqueMeshTriangles": 4908,
+        "nodeInstances": 8,
+        "materials": 7
+      },
+      {
+        "file": "剧场灯面.glb",
+        "bytes": 7672,
+        "instancedTriangles": 160,
+        "uniqueMeshTriangles": 160,
+        "nodeInstances": 1,
+        "materials": 1
+      },
+      {
+        "file": "室内结构.glb",
+        "bytes": 2080284,
+        "instancedTriangles": 64632,
+        "uniqueMeshTriangles": 65400,
+        "nodeInstances": 69,
+        "materials": 12
+      },
+      {
+        "file": "家具轮廓.glb",
+        "bytes": 36880,
+        "instancedTriangles": 872,
+        "uniqueMeshTriangles": 872,
+        "nodeInstances": 8,
+        "materials": 3
+      },
+      {
+        "file": "细部12.glb",
+        "bytes": 664292,
+        "instancedTriangles": 14518,
+        "uniqueMeshTriangles": 14518,
+        "nodeInstances": 13,
+        "materials": 8
+      },
+      {
+        "file": "近景安装件.glb",
+        "bytes": 680932,
+        "instancedTriangles": 22632,
+        "uniqueMeshTriangles": 22632,
+        "nodeInstances": 6,
+        "materials": 3
+      }
+    ]
+  },
+  "after": {
+    "files": 163,
+    "staticBytes": 58477942,
+    "modelBytes": 43780016,
+    "models": 27,
+    "allModelTriangles": 3432898,
+    "standaloneImages": 47,
+    "distinctImagePayloads": 56,
+    "largestImage": 4096,
+    "dimensions": {
+      "512×512": 10,
+      "1024×1024": 4,
+      "4096×2048": 1,
+      "760×810": 1,
+      "1000×562": 1,
+      "167×230": 1,
+      "420×236": 7,
+      "420×262": 1,
+      "960×600": 27,
+      "960×540": 2,
+      "1600×900": 1
+    },
+    "bundleBytes": 820679,
+    "detail": [
+      {
+        "file": "ZHI-01.glb",
+        "bytes": 799572,
+        "instancedTriangles": 28364,
+        "uniqueMeshTriangles": 28364,
+        "nodeInstances": 45,
+        "materials": 7
+      },
+      {
+        "file": "avenue.glb",
+        "bytes": 3740848,
+        "instancedTriangles": 156187,
+        "uniqueMeshTriangles": 156187,
+        "nodeInstances": 10,
+        "materials": 10
+      },
+      {
+        "file": "dock.glb",
+        "bytes": 3856340,
+        "instancedTriangles": 91456,
+        "uniqueMeshTriangles": 91456,
+        "nodeInstances": 3,
+        "materials": 3
+      },
+      {
+        "file": "eight.glb",
+        "bytes": 508828,
+        "instancedTriangles": 21264,
+        "uniqueMeshTriangles": 21264,
+        "nodeInstances": 2,
+        "materials": 2
+      },
+      {
+        "file": "entrance.glb",
+        "bytes": 454672,
+        "instancedTriangles": 14530,
+        "uniqueMeshTriangles": 14530,
+        "nodeInstances": 20,
+        "materials": 9
+      },
+      {
+        "file": "field.glb",
+        "bytes": 718044,
+        "instancedTriangles": 19752,
+        "uniqueMeshTriangles": 19752,
+        "nodeInstances": 18,
+        "materials": 8
+      },
+      {
+        "file": "forecourt.glb",
+        "bytes": 7356,
+        "instancedTriangles": 82,
+        "uniqueMeshTriangles": 82,
+        "nodeInstances": 5,
+        "materials": 5
+      },
+      {
+        "file": "joints.glb",
+        "bytes": 59316,
+        "instancedTriangles": 1104,
+        "uniqueMeshTriangles": 1104,
+        "nodeInstances": 1,
+        "materials": 1
+      },
+      {
+        "file": "juewen-shell.glb",
+        "bytes": 615872,
+        "instancedTriangles": 3312,
+        "uniqueMeshTriangles": 3312,
+        "nodeInstances": 13,
+        "materials": 4
+      },
+      {
+        "file": "juewen.glb",
+        "bytes": 1588524,
+        "instancedTriangles": 9534,
+        "uniqueMeshTriangles": 9534,
+        "nodeInstances": 62,
+        "materials": 5
+      },
+      {
+        "file": "overview.glb",
+        "bytes": 1590808,
+        "instancedTriangles": 82727,
+        "uniqueMeshTriangles": 82727,
+        "nodeInstances": 16,
+        "materials": 1
+      },
+      {
+        "file": "perimeter.glb",
+        "bytes": 138544,
+        "instancedTriangles": 208956,
+        "uniqueMeshTriangles": 732,
+        "nodeInstances": 2152,
+        "materials": 7
+      },
+      {
+        "file": "planting.glb",
+        "bytes": 1811396,
+        "instancedTriangles": 1187455,
+        "uniqueMeshTriangles": 27753,
+        "nodeInstances": 1506,
+        "materials": 20
+      },
+      {
+        "file": "plaza.glb",
+        "bytes": 6467560,
+        "instancedTriangles": 348720,
+        "uniqueMeshTriangles": 352016,
+        "nodeInstances": 162,
+        "materials": 28
+      },
+      {
+        "file": "reading.glb",
+        "bytes": 1848936,
+        "instancedTriangles": 325080,
+        "uniqueMeshTriangles": 66664,
+        "nodeInstances": 255,
+        "materials": 1
+      },
+      {
+        "file": "river-ends.glb",
+        "bytes": 1716,
+        "instancedTriangles": 4,
+        "uniqueMeshTriangles": 4,
+        "nodeInstances": 1,
+        "materials": 1
+      },
+      {
+        "file": "site.glb",
+        "bytes": 850104,
+        "instancedTriangles": 31671,
+        "uniqueMeshTriangles": 31673,
+        "nodeInstances": 100,
+        "materials": 22
+      },
+      {
+        "file": "teaching.glb",
+        "bytes": 4796196,
+        "instancedTriangles": 229076,
+        "uniqueMeshTriangles": 229076,
+        "nodeInstances": 181,
+        "materials": 17
+      },
+      {
+        "file": "theatre.glb",
+        "bytes": 888192,
+        "instancedTriangles": 145260,
+        "uniqueMeshTriangles": 2860,
+        "nodeInstances": 927,
+        "materials": 11
+      },
+      {
+        "file": "turf.glb",
+        "bytes": 13116,
+        "instancedTriangles": 198,
+        "uniqueMeshTriangles": 198,
+        "nodeInstances": 3,
+        "materials": 3
+      },
+      {
+        "file": "west.glb",
+        "bytes": 9388384,
+        "instancedTriangles": 420444,
+        "uniqueMeshTriangles": 420444,
+        "nodeInstances": 118,
+        "materials": 23
+      },
+      {
+        "file": "公共家具.glb",
+        "bytes": 165632,
+        "instancedTriangles": 4908,
+        "uniqueMeshTriangles": 4908,
+        "nodeInstances": 8,
+        "materials": 7
+      },
+      {
+        "file": "剧场灯面.glb",
+        "bytes": 7672,
+        "instancedTriangles": 160,
+        "uniqueMeshTriangles": 160,
+        "nodeInstances": 1,
+        "materials": 1
+      },
+      {
+        "file": "室内结构.glb",
+        "bytes": 2080284,
+        "instancedTriangles": 64632,
+        "uniqueMeshTriangles": 65400,
+        "nodeInstances": 69,
+        "materials": 12
+      },
+      {
+        "file": "家具轮廓.glb",
+        "bytes": 36880,
+        "instancedTriangles": 872,
+        "uniqueMeshTriangles": 872,
+        "nodeInstances": 8,
+        "materials": 3
+      },
+      {
+        "file": "细部12.glb",
+        "bytes": 664292,
+        "instancedTriangles": 14518,
+        "uniqueMeshTriangles": 14518,
+        "nodeInstances": 13,
+        "materials": 8
+      },
+      {
+        "file": "近景安装件.glb",
+        "bytes": 680932,
+        "instancedTriangles": 22632,
+        "uniqueMeshTriangles": 22632,
+        "nodeInstances": 6,
+        "materials": 3
+      }
+    ]
+  }
+}

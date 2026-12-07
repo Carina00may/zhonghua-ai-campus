@@ -1,0 +1,14 @@
+{
+  "model": "macOS Chrome 触控模拟",
+  "subpath": "/zhonghua-ai-campus/",
+  "rotation": true,
+  "pinch": true,
+  "orientation": true,
+  "staticCollectionClosed": true,
+  "sharedTextures": [
+    "texture-abd75fab448ea765.png",
+    "texture-1978f83d3e7649fd.jpg",
+    "texture-2db542842ecf8089.png"
+  ],
+  "errors": []
+}

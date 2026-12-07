@@ -1,0 +1,1770 @@
+{
+  "chrome": "158.0.8127.108",
+  "samples": [
+    {
+      "sec": 10.911,
+      "view": "二层图书馆",
+      "heap": 183415550,
+      "geometries": 496,
+      "textures": 34,
+      "calls": 187,
+      "frame": 839,
+      "lost": false
+    },
+    {
+      "sec": 21.098,
+      "view": "三层篮球场",
+      "heap": 199143385,
+      "geometries": 497,
+      "textures": 34,
+      "calls": 163,
+      "frame": 1451,
+      "lost": false
+    },
+    {
+      "sec": 31.768,
+      "view": "水上巡游",
+      "heap": 235253426,
+      "geometries": 506,
+      "textures": 36,
+      "calls": 856,
+      "frame": 2122,
+      "lost": false
+    },
+    {
+      "sec": 42.196,
+      "view": "观众厅",
+      "heap": 253747272,
+      "geometries": 527,
+      "textures": 42,
+      "calls": 32,
+      "frame": 2741,
+      "lost": false
+    },
+    {
+      "sec": 52.413,
+      "view": "起孟楼",
+      "heap": 239558250,
+      "geometries": 532,
+      "textures": 42,
+      "calls": 221,
+      "frame": 3353,
+      "lost": false
+    },
+    {
+      "sec": 62.628,
+      "view": "自由探索",
+      "heap": 198433175,
+      "geometries": 532,
+      "textures": 42,
+      "calls": 970,
+      "frame": 3966,
+      "lost": false
+    },
+    {
+      "sec": 72.994,
+      "view": "故事",
+      "heap": 223676317,
+      "geometries": 532,
+      "textures": 42,
+      "calls": 714,
+      "frame": 4580,
+      "lost": false,
+      "postGC": 26446176
+    },
+    {
+      "sec": 83.194,
+      "view": "二层图书馆",
+      "heap": 195670594,
+      "geometries": 532,
+      "textures": 42,
+      "calls": 188,
+      "frame": 5193,
+      "lost": false
+    },
+    {
+      "sec": 93.394,
+      "view": "三层篮球场",
+      "heap": 197253798,
+      "geometries": 532,
+      "textures": 42,
+      "calls": 162,
+      "frame": 5928,
+      "lost": false
+    },
+    {
+      "sec": 103.592,
+      "view": "水上巡游",
+      "heap": 207611509,
+      "geometries": 532,
+      "textures": 42,
+      "calls": 856,
+      "frame": 6597,
+      "lost": false
+    },
+    {
+      "sec": 113.777,
+      "view": "观众厅",
+      "heap": 204279571,
+      "geometries": 532,
+      "textures": 42,
+      "calls": 33,
+      "frame": 7209,
+      "lost": false
+    },
+    {
+      "sec": 123.998,
+      "view": "起孟楼",
+      "heap": 200552185,
+      "geometries": 534,
+      "textures": 43,
+      "calls": 230,
+      "frame": 7924,
+      "lost": false
+    },
+    {
+      "sec": 134.208,
+      "view": "自由探索",
+      "heap": 208201889,
+      "geometries": 534,
+      "textures": 43,
+      "calls": 949,
+      "frame": 8537,
+      "lost": false
+    },
+    {
+      "sec": 144.408,
+      "view": "故事",
+      "heap": 209913441,
+      "geometries": 537,
+      "textures": 43,
+      "calls": 451,
+      "frame": 9150,
+      "lost": false,
+      "postGC": 26378500
+    },
+    {
+      "sec": 154.626,
+      "view": "二层图书馆",
+      "heap": 198431914,
+      "geometries": 537,
+      "textures": 43,
+      "calls": 187,
+      "frame": 9885,
+      "lost": false
+    },
+    {
+      "sec": 164.823,
+      "view": "三层篮球场",
+      "heap": 199325551,
+      "geometries": 537,
+      "textures": 43,
+      "calls": 162,
+      "frame": 10574,
+      "lost": false
+    },
+    {
+      "sec": 175.024,
+      "view": "水上巡游",
+      "heap": 202611065,
+      "geometries": 537,
+      "textures": 43,
+      "calls": 116,
+      "frame": 11224,
+      "lost": false
+    },
+    {
+      "sec": 185.206,
+      "view": "观众厅",
+      "heap": 200608173,
+      "geometries": 537,
+      "textures": 43,
+      "calls": 32,
+      "frame": 11836,
+      "lost": false
+    },
+    {
+      "sec": 195.405,
+      "view": "起孟楼",
+      "heap": 199240605,
+      "geometries": 537,
+      "textures": 43,
+      "calls": 220,
+      "frame": 12513,
+      "lost": false
+    },
+    {
+      "sec": 205.588,
+      "view": "自由探索",
+      "heap": 202804128,
+      "geometries": 537,
+      "textures": 43,
+      "calls": 971,
+      "frame": 13125,
+      "lost": false
+    },
+    {
+      "sec": 215.776,
+      "view": "故事",
+      "heap": 211352098,
+      "geometries": 537,
+      "textures": 43,
+      "calls": 197,
+      "frame": 13861,
+      "lost": false,
+      "postGC": 26245984
+    },
+    {
+      "sec": 225.986,
+      "view": "二层图书馆",
+      "heap": 198417123,
+      "geometries": 537,
+      "textures": 43,
+      "calls": 187,
+      "frame": 14552,
+      "lost": false
+    },
+    {
+      "sec": 236.17,
+      "view": "三层篮球场",
+      "heap": 199614410,
+      "geometries": 537,
+      "textures": 43,
+      "calls": 163,
+      "frame": 15164,
+      "lost": false
+    },
+    {
+      "sec": 246.366,
+      "view": "水上巡游",
+      "heap": 208451926,
+      "geometries": 537,
+      "textures": 43,
+      "calls": 856,
+      "frame": 15833,
+      "lost": false
+    },
+    {
+      "sec": 256.561,
+      "view": "观众厅",
+      "heap": 195411389,
+      "geometries": 537,
+      "textures": 43,
+      "calls": 32,
+      "frame": 16445,
+      "lost": false
+    },
+    {
+      "sec": 266.755,
+      "view": "起孟楼",
+      "heap": 195757685,
+      "geometries": 537,
+      "textures": 43,
+      "calls": 231,
+      "frame": 17058,
+      "lost": false
+    },
+    {
+      "sec": 276.951,
+      "view": "自由探索",
+      "heap": 200949609,
+      "geometries": 537,
+      "textures": 43,
+      "calls": 949,
+      "frame": 17671,
+      "lost": false
+    },
+    {
+      "sec": 287.216,
+      "view": "故事",
+      "heap": 204278780,
+      "geometries": 541,
+      "textures": 43,
+      "calls": 607,
+      "frame": 18362,
+      "lost": false,
+      "postGC": 27833196
+    },
+    {
+      "sec": 297.433,
+      "view": "二层图书馆",
+      "heap": 196536136,
+      "geometries": 541,
+      "textures": 43,
+      "calls": 188,
+      "frame": 18977,
+      "lost": false
+    },
+    {
+      "sec": 307.616,
+      "view": "三层篮球场",
+      "heap": 200145256,
+      "geometries": 541,
+      "textures": 43,
+      "calls": 162,
+      "frame": 19709,
+      "lost": false
+    },
+    {
+      "sec": 317.843,
+      "view": "水上巡游",
+      "heap": 201297875,
+      "geometries": 541,
+      "textures": 43,
+      "calls": 856,
+      "frame": 20378,
+      "lost": false
+    },
+    {
+      "sec": 328.026,
+      "view": "观众厅",
+      "heap": 202870437,
+      "geometries": 541,
+      "textures": 43,
+      "calls": 33,
+      "frame": 20990,
+      "lost": false
+    },
+    {
+      "sec": 338.209,
+      "view": "起孟楼",
+      "heap": 203832763,
+      "geometries": 541,
+      "textures": 43,
+      "calls": 220,
+      "frame": 21701,
+      "lost": false
+    },
+    {
+      "sec": 348.426,
+      "view": "自由探索",
+      "heap": 204457155,
+      "geometries": 541,
+      "textures": 43,
+      "calls": 970,
+      "frame": 22314,
+      "lost": false
+    },
+    {
+      "sec": 358.625,
+      "view": "故事",
+      "heap": 209133890,
+      "geometries": 541,
+      "textures": 43,
+      "calls": 256,
+      "frame": 22928,
+      "lost": false,
+      "postGC": 26426104
+    },
+    {
+      "sec": 368.842,
+      "view": "二层图书馆",
+      "heap": 196579692,
+      "geometries": 541,
+      "textures": 43,
+      "calls": 187,
+      "frame": 23665,
+      "lost": false
+    },
+    {
+      "sec": 379.042,
+      "view": "三层篮球场",
+      "heap": 200885912,
+      "geometries": 541,
+      "textures": 43,
+      "calls": 162,
+      "frame": 24355,
+      "lost": false
+    },
+    {
+      "sec": 389.242,
+      "view": "水上巡游",
+      "heap": 200305326,
+      "geometries": 541,
+      "textures": 43,
+      "calls": 116,
+      "frame": 25006,
+      "lost": false
+    },
+    {
+      "sec": 399.433,
+      "view": "观众厅",
+      "heap": 201554009,
+      "geometries": 541,
+      "textures": 43,
+      "calls": 32,
+      "frame": 25618,
+      "lost": false
+    },
+    {
+      "sec": 409.608,
+      "view": "起孟楼",
+      "heap": 197110645,
+      "geometries": 541,
+      "textures": 43,
+      "calls": 230,
+      "frame": 26296,
+      "lost": false
+    },
+    {
+      "sec": 419.793,
+      "view": "自由探索",
+      "heap": 203684037,
+      "geometries": 541,
+      "textures": 43,
+      "calls": 950,
+      "frame": 26908,
+      "lost": false
+    },
+    {
+      "sec": 430.026,
+      "view": "故事",
+      "heap": 204695418,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 554,
+      "frame": 27518,
+      "lost": false,
+      "postGC": 26688504
+    },
+    {
+      "sec": 440.258,
+      "view": "二层图书馆",
+      "heap": 197049438,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 187,
+      "frame": 28209,
+      "lost": false
+    },
+    {
+      "sec": 450.444,
+      "view": "三层篮球场",
+      "heap": 196936381,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 163,
+      "frame": 28821,
+      "lost": false
+    },
+    {
+      "sec": 460.735,
+      "view": "水上巡游",
+      "heap": 201511813,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 856,
+      "frame": 29353,
+      "lost": false
+    },
+    {
+      "sec": 471.093,
+      "view": "观众厅",
+      "heap": 202553823,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 32,
+      "frame": 29964,
+      "lost": false
+    },
+    {
+      "sec": 481.29,
+      "view": "起孟楼",
+      "heap": 204458280,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 221,
+      "frame": 30576,
+      "lost": false
+    },
+    {
+      "sec": 491.571,
+      "view": "自由探索",
+      "heap": 204801321,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 970,
+      "frame": 31004,
+      "lost": false
+    },
+    {
+      "sec": 501.874,
+      "view": "故事",
+      "heap": 209327555,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 714,
+      "frame": 31566,
+      "lost": false,
+      "postGC": 26908140
+    },
+    {
+      "sec": 512.158,
+      "view": "二层图书馆",
+      "heap": 196976994,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 188,
+      "frame": 32179,
+      "lost": false
+    },
+    {
+      "sec": 522.343,
+      "view": "三层篮球场",
+      "heap": 198729886,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 162,
+      "frame": 32913,
+      "lost": false
+    },
+    {
+      "sec": 532.557,
+      "view": "水上巡游",
+      "heap": 206965877,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 856,
+      "frame": 33543,
+      "lost": false
+    },
+    {
+      "sec": 542.823,
+      "view": "观众厅",
+      "heap": 208048755,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 33,
+      "frame": 34155,
+      "lost": false
+    },
+    {
+      "sec": 553.025,
+      "view": "起孟楼",
+      "heap": 196639185,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 230,
+      "frame": 34637,
+      "lost": false
+    },
+    {
+      "sec": 563.339,
+      "view": "自由探索",
+      "heap": 201094502,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 949,
+      "frame": 35182,
+      "lost": false
+    },
+    {
+      "sec": 573.607,
+      "view": "故事",
+      "heap": 201478937,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 451,
+      "frame": 35795,
+      "lost": false,
+      "postGC": 26590224
+    },
+    {
+      "sec": 583.86,
+      "view": "二层图书馆",
+      "heap": 198073245,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 187,
+      "frame": 36510,
+      "lost": false
+    },
+    {
+      "sec": 594.073,
+      "view": "三层篮球场",
+      "heap": 199065737,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 162,
+      "frame": 37200,
+      "lost": false
+    },
+    {
+      "sec": 604.274,
+      "view": "水上巡游",
+      "heap": 200465859,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 116,
+      "frame": 37851,
+      "lost": false
+    },
+    {
+      "sec": 614.458,
+      "view": "观众厅",
+      "heap": 201226354,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 32,
+      "frame": 38463,
+      "lost": false
+    },
+    {
+      "sec": 624.659,
+      "view": "起孟楼",
+      "heap": 201523713,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 220,
+      "frame": 39134,
+      "lost": false
+    },
+    {
+      "sec": 634.941,
+      "view": "自由探索",
+      "heap": 198339737,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 971,
+      "frame": 39711,
+      "lost": false
+    },
+    {
+      "sec": 645.276,
+      "view": "故事",
+      "heap": 205666748,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 197,
+      "frame": 40406,
+      "lost": false,
+      "postGC": 26453136
+    },
+    {
+      "sec": 655.589,
+      "view": "二层图书馆",
+      "heap": 199913702,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 187,
+      "frame": 41096,
+      "lost": false
+    },
+    {
+      "sec": 665.773,
+      "view": "三层篮球场",
+      "heap": 200174317,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 163,
+      "frame": 41708,
+      "lost": false
+    },
+    {
+      "sec": 676.061,
+      "view": "水上巡游",
+      "heap": 209048897,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 856,
+      "frame": 42188,
+      "lost": false
+    },
+    {
+      "sec": 686.437,
+      "view": "观众厅",
+      "heap": 204031431,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 32,
+      "frame": 42802,
+      "lost": false
+    },
+    {
+      "sec": 696.622,
+      "view": "起孟楼",
+      "heap": 205330652,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 231,
+      "frame": 43409,
+      "lost": false
+    },
+    {
+      "sec": 706.917,
+      "view": "自由探索",
+      "heap": 201342850,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 949,
+      "frame": 43713,
+      "lost": false
+    },
+    {
+      "sec": 717.403,
+      "view": "故事",
+      "heap": 212243147,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 607,
+      "frame": 44201,
+      "lost": false,
+      "postGC": 26686384
+    },
+    {
+      "sec": 727.739,
+      "view": "二层图书馆",
+      "heap": 196845294,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 188,
+      "frame": 44815,
+      "lost": false
+    },
+    {
+      "sec": 737.937,
+      "view": "三层篮球场",
+      "heap": 199043421,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 162,
+      "frame": 45378,
+      "lost": false
+    },
+    {
+      "sec": 748.255,
+      "view": "水上巡游",
+      "heap": 203080561,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 856,
+      "frame": 45825,
+      "lost": false
+    },
+    {
+      "sec": 758.574,
+      "view": "观众厅",
+      "heap": 204376747,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 33,
+      "frame": 46437,
+      "lost": false
+    },
+    {
+      "sec": 768.777,
+      "view": "起孟楼",
+      "heap": 206389805,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 220,
+      "frame": 46877,
+      "lost": false
+    },
+    {
+      "sec": 779.169,
+      "view": "自由探索",
+      "heap": 207752014,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 970,
+      "frame": 47290,
+      "lost": false
+    },
+    {
+      "sec": 789.517,
+      "view": "故事",
+      "heap": 204667804,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 256,
+      "frame": 47782,
+      "lost": false,
+      "postGC": 26521704
+    },
+    {
+      "sec": 799.994,
+      "view": "二层图书馆",
+      "heap": 197184649,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 187,
+      "frame": 48396,
+      "lost": false
+    },
+    {
+      "sec": 810.187,
+      "view": "三层篮球场",
+      "heap": 197041209,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 162,
+      "frame": 49085,
+      "lost": false
+    },
+    {
+      "sec": 820.388,
+      "view": "水上巡游",
+      "heap": 200273859,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 116,
+      "frame": 49735,
+      "lost": false
+    },
+    {
+      "sec": 830.574,
+      "view": "观众厅",
+      "heap": 200095544,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 32,
+      "frame": 50138,
+      "lost": false
+    },
+    {
+      "sec": 840.852,
+      "view": "起孟楼",
+      "heap": 199251142,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 230,
+      "frame": 50798,
+      "lost": false
+    },
+    {
+      "sec": 851.036,
+      "view": "自由探索",
+      "heap": 199639597,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 950,
+      "frame": 51399,
+      "lost": false
+    },
+    {
+      "sec": 861.423,
+      "view": "故事",
+      "heap": 201151534,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 554,
+      "frame": 51784,
+      "lost": false,
+      "postGC": 26725716
+    },
+    {
+      "sec": 871.737,
+      "view": "二层图书馆",
+      "heap": 199979062,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 187,
+      "frame": 52475,
+      "lost": false
+    },
+    {
+      "sec": 881.954,
+      "view": "三层篮球场",
+      "heap": 197428737,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 163,
+      "frame": 53087,
+      "lost": false
+    },
+    {
+      "sec": 892.242,
+      "view": "水上巡游",
+      "heap": 200332765,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 856,
+      "frame": 53448,
+      "lost": false
+    },
+    {
+      "sec": 902.7,
+      "view": "观众厅",
+      "heap": 207797830,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 32,
+      "frame": 54049,
+      "lost": false
+    },
+    {
+      "sec": 913.368,
+      "view": "起孟楼",
+      "heap": 204420513,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 221,
+      "frame": 54551,
+      "lost": false
+    },
+    {
+      "sec": 924.899,
+      "view": "自由探索",
+      "heap": 210632045,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 970,
+      "frame": 54855,
+      "lost": false
+    },
+    {
+      "sec": 935.493,
+      "view": "故事",
+      "heap": 207415147,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 714,
+      "frame": 55240,
+      "lost": false,
+      "postGC": 26581780
+    },
+    {
+      "sec": 946.153,
+      "view": "二层图书馆",
+      "heap": 196284434,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 188,
+      "frame": 55870,
+      "lost": false
+    },
+    {
+      "sec": 956.495,
+      "view": "三层篮球场",
+      "heap": 198416257,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 162,
+      "frame": 56228,
+      "lost": false
+    },
+    {
+      "sec": 967.136,
+      "view": "水上巡游",
+      "heap": 206152117,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 856,
+      "frame": 56578,
+      "lost": false
+    },
+    {
+      "sec": 977.535,
+      "view": "观众厅",
+      "heap": 198274547,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 33,
+      "frame": 57162,
+      "lost": false
+    },
+    {
+      "sec": 988.052,
+      "view": "起孟楼",
+      "heap": 202246998,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 230,
+      "frame": 57494,
+      "lost": false
+    },
+    {
+      "sec": 998.595,
+      "view": "自由探索",
+      "heap": 204769293,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 949,
+      "frame": 57882,
+      "lost": false
+    },
+    {
+      "sec": 1008.901,
+      "view": "故事",
+      "heap": 203543978,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 451,
+      "frame": 58496,
+      "lost": false,
+      "postGC": 26678888
+    },
+    {
+      "sec": 1019.102,
+      "view": "二层图书馆",
+      "heap": 196719025,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 187,
+      "frame": 59165,
+      "lost": false
+    },
+    {
+      "sec": 1029.404,
+      "view": "三层篮球场",
+      "heap": 197053101,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 162,
+      "frame": 59850,
+      "lost": false
+    },
+    {
+      "sec": 1040.645,
+      "view": "水上巡游",
+      "heap": 202857771,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 116,
+      "frame": 60554,
+      "lost": false
+    },
+    {
+      "sec": 1051.212,
+      "view": "观众厅",
+      "heap": 199578932,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 32,
+      "frame": 60921,
+      "lost": false
+    },
+    {
+      "sec": 1062.069,
+      "view": "起孟楼",
+      "heap": 201089226,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 220,
+      "frame": 61388,
+      "lost": false
+    },
+    {
+      "sec": 1072.439,
+      "view": "自由探索",
+      "heap": 200303329,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 971,
+      "frame": 61794,
+      "lost": false
+    },
+    {
+      "sec": 1083.001,
+      "view": "故事",
+      "heap": 202622149,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 197,
+      "frame": 62258,
+      "lost": false,
+      "postGC": 26507684
+    },
+    {
+      "sec": 1093.551,
+      "view": "二层图书馆",
+      "heap": 197335038,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 187,
+      "frame": 62920,
+      "lost": false
+    },
+    {
+      "sec": 1103.768,
+      "view": "三层篮球场",
+      "heap": 198296101,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 163,
+      "frame": 63534,
+      "lost": false
+    },
+    {
+      "sec": 1114.017,
+      "view": "水上巡游",
+      "heap": 200450433,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 856,
+      "frame": 63885,
+      "lost": false
+    },
+    {
+      "sec": 1124.386,
+      "view": "观众厅",
+      "heap": 198177531,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 32,
+      "frame": 64408,
+      "lost": false
+    },
+    {
+      "sec": 1134.928,
+      "view": "起孟楼",
+      "heap": 200776700,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 231,
+      "frame": 64734,
+      "lost": false
+    },
+    {
+      "sec": 1145.564,
+      "view": "自由探索",
+      "heap": 198345304,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 949,
+      "frame": 65014,
+      "lost": false
+    },
+    {
+      "sec": 1155.958,
+      "view": "故事",
+      "heap": 210381075,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 607,
+      "frame": 65485,
+      "lost": false,
+      "postGC": 26739696
+    },
+    {
+      "sec": 1166.285,
+      "view": "二层图书馆",
+      "heap": 196384158,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 188,
+      "frame": 66097,
+      "lost": false
+    },
+    {
+      "sec": 1176.512,
+      "view": "三层篮球场",
+      "heap": 198096349,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 162,
+      "frame": 66580,
+      "lost": false
+    },
+    {
+      "sec": 1186.846,
+      "view": "水上巡游",
+      "heap": 200075709,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 856,
+      "frame": 67006,
+      "lost": false
+    },
+    {
+      "sec": 1197.19,
+      "view": "观众厅",
+      "heap": 201283523,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 33,
+      "frame": 67615,
+      "lost": false
+    },
+    {
+      "sec": 1207.465,
+      "view": "起孟楼",
+      "heap": 209199193,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 220,
+      "frame": 67997,
+      "lost": false
+    },
+    {
+      "sec": 1217.854,
+      "view": "自由探索",
+      "heap": 200111149,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 970,
+      "frame": 68370,
+      "lost": false
+    },
+    {
+      "sec": 1228.185,
+      "view": "故事",
+      "heap": 202354976,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 256,
+      "frame": 68977,
+      "lost": false,
+      "postGC": 26542504
+    },
+    {
+      "sec": 1238.411,
+      "view": "二层图书馆",
+      "heap": 199285557,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 187,
+      "frame": 69456,
+      "lost": false
+    },
+    {
+      "sec": 1248.83,
+      "view": "三层篮球场",
+      "heap": 197150193,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 162,
+      "frame": 70065,
+      "lost": false
+    },
+    {
+      "sec": 1259.059,
+      "view": "水上巡游",
+      "heap": 203042003,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 116,
+      "frame": 70715,
+      "lost": false
+    },
+    {
+      "sec": 1269.322,
+      "view": "观众厅",
+      "heap": 198437404,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 32,
+      "frame": 71092,
+      "lost": false
+    },
+    {
+      "sec": 1279.542,
+      "view": "起孟楼",
+      "heap": 197325690,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 230,
+      "frame": 71703,
+      "lost": false
+    },
+    {
+      "sec": 1289.809,
+      "view": "自由探索",
+      "heap": 199787713,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 950,
+      "frame": 72129,
+      "lost": false
+    },
+    {
+      "sec": 1300.285,
+      "view": "故事",
+      "heap": 208282717,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 554,
+      "frame": 72458,
+      "lost": false,
+      "postGC": 26408960
+    },
+    {
+      "sec": 1310.799,
+      "view": "二层图书馆",
+      "heap": 198998394,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 187,
+      "frame": 73010,
+      "lost": false
+    },
+    {
+      "sec": 1320.992,
+      "view": "三层篮球场",
+      "heap": 198296665,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 163,
+      "frame": 73577,
+      "lost": false
+    },
+    {
+      "sec": 1331.494,
+      "view": "水上巡游",
+      "heap": 205238409,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 856,
+      "frame": 73833,
+      "lost": false
+    },
+    {
+      "sec": 1342.175,
+      "view": "观众厅",
+      "heap": 196532745,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 32,
+      "frame": 74257,
+      "lost": false
+    },
+    {
+      "sec": 1352.492,
+      "view": "起孟楼",
+      "heap": 196066961,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 221,
+      "frame": 74710,
+      "lost": false
+    },
+    {
+      "sec": 1362.832,
+      "view": "自由探索",
+      "heap": 201144569,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 970,
+      "frame": 75023,
+      "lost": false
+    },
+    {
+      "sec": 1373.296,
+      "view": "故事",
+      "heap": 202948549,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 714,
+      "frame": 75369,
+      "lost": false,
+      "postGC": 27033668
+    },
+    {
+      "sec": 1383.702,
+      "view": "二层图书馆",
+      "heap": 196501070,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 188,
+      "frame": 75963,
+      "lost": false
+    },
+    {
+      "sec": 1393.91,
+      "view": "三层篮球场",
+      "heap": 198231781,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 162,
+      "frame": 76468,
+      "lost": false
+    },
+    {
+      "sec": 1404.459,
+      "view": "水上巡游",
+      "heap": 200834061,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 856,
+      "frame": 76814,
+      "lost": false
+    },
+    {
+      "sec": 1415.01,
+      "view": "观众厅",
+      "heap": 198063631,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 33,
+      "frame": 77326,
+      "lost": false
+    },
+    {
+      "sec": 1425.517,
+      "view": "起孟楼",
+      "heap": 207651773,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 230,
+      "frame": 77649,
+      "lost": false
+    },
+    {
+      "sec": 1436.497,
+      "view": "自由探索",
+      "heap": 200298814,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 949,
+      "frame": 77989,
+      "lost": false
+    },
+    {
+      "sec": 1447.998,
+      "view": "故事",
+      "heap": 205771346,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 450,
+      "frame": 78605,
+      "lost": false,
+      "postGC": 26709244
+    },
+    {
+      "sec": 1458.258,
+      "view": "二层图书馆",
+      "heap": 197781793,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 187,
+      "frame": 79102,
+      "lost": false
+    },
+    {
+      "sec": 1468.641,
+      "view": "三层篮球场",
+      "heap": 197093865,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 162,
+      "frame": 79697,
+      "lost": false
+    },
+    {
+      "sec": 1478.974,
+      "view": "水上巡游",
+      "heap": 198741119,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 116,
+      "frame": 80349,
+      "lost": false
+    },
+    {
+      "sec": 1489.486,
+      "view": "观众厅",
+      "heap": 198812008,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 32,
+      "frame": 80604,
+      "lost": false
+    },
+    {
+      "sec": 1500.242,
+      "view": "起孟楼",
+      "heap": 196628946,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 220,
+      "frame": 80872,
+      "lost": false
+    },
+    {
+      "sec": 1512.094,
+      "view": "自由探索",
+      "heap": 196617545,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 971,
+      "frame": 81140,
+      "lost": false
+    },
+    {
+      "sec": 1522.966,
+      "view": "故事",
+      "heap": 201259944,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 197,
+      "frame": 81436,
+      "lost": false,
+      "postGC": 26858212
+    },
+    {
+      "sec": 1533.628,
+      "view": "二层图书馆",
+      "heap": 198225494,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 187,
+      "frame": 81800,
+      "lost": false
+    },
+    {
+      "sec": 1544.072,
+      "view": "三层篮球场",
+      "heap": 199086961,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 163,
+      "frame": 82188,
+      "lost": false
+    },
+    {
+      "sec": 1555.129,
+      "view": "水上巡游",
+      "heap": 200886077,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 857,
+      "frame": 82397,
+      "lost": false
+    },
+    {
+      "sec": 1565.916,
+      "view": "观众厅",
+      "heap": 203564247,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 32,
+      "frame": 82750,
+      "lost": false
+    },
+    {
+      "sec": 1576.438,
+      "view": "起孟楼",
+      "heap": 203101756,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 231,
+      "frame": 82990,
+      "lost": false
+    },
+    {
+      "sec": 1587.397,
+      "view": "自由探索",
+      "heap": 203682253,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 949,
+      "frame": 83130,
+      "lost": false
+    },
+    {
+      "sec": 1598.266,
+      "view": "故事",
+      "heap": 209599655,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 607,
+      "frame": 83465,
+      "lost": false,
+      "postGC": 26771176
+    },
+    {
+      "sec": 1608.672,
+      "view": "二层图书馆",
+      "heap": 196421790,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 188,
+      "frame": 83963,
+      "lost": false
+    },
+    {
+      "sec": 1619.069,
+      "view": "三层篮球场",
+      "heap": 196179313,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 162,
+      "frame": 84289,
+      "lost": false
+    },
+    {
+      "sec": 1629.731,
+      "view": "水上巡游",
+      "heap": 196004713,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 856,
+      "frame": 84607,
+      "lost": false
+    },
+    {
+      "sec": 1640.145,
+      "view": "观众厅",
+      "heap": 205868067,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 33,
+      "frame": 85097,
+      "lost": false
+    },
+    {
+      "sec": 1650.559,
+      "view": "起孟楼",
+      "heap": 200003173,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 220,
+      "frame": 85355,
+      "lost": false
+    },
+    {
+      "sec": 1661.264,
+      "view": "自由探索",
+      "heap": 201292541,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 970,
+      "frame": 85630,
+      "lost": false
+    },
+    {
+      "sec": 1671.687,
+      "view": "故事",
+      "heap": 210726131,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 256,
+      "frame": 86053,
+      "lost": false,
+      "postGC": 26605052
+    },
+    {
+      "sec": 1682.067,
+      "view": "二层图书馆",
+      "heap": 197108869,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 187,
+      "frame": 86423,
+      "lost": false
+    },
+    {
+      "sec": 1692.511,
+      "view": "三层篮球场",
+      "heap": 199489213,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 162,
+      "frame": 86924,
+      "lost": false
+    },
+    {
+      "sec": 1702.854,
+      "view": "水上巡游",
+      "heap": 197615883,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 116,
+      "frame": 87575,
+      "lost": false
+    },
+    {
+      "sec": 1713.32,
+      "view": "观众厅",
+      "heap": 198200949,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 32,
+      "frame": 87823,
+      "lost": false
+    },
+    {
+      "sec": 1723.843,
+      "view": "起孟楼",
+      "heap": 202945854,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 230,
+      "frame": 88147,
+      "lost": false
+    },
+    {
+      "sec": 1734.302,
+      "view": "自由探索",
+      "heap": 203803777,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 950,
+      "frame": 88440,
+      "lost": false
+    },
+    {
+      "sec": 1744.928,
+      "view": "故事",
+      "heap": 196470189,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 554,
+      "frame": 88686,
+      "lost": false,
+      "postGC": 27318656
+    },
+    {
+      "sec": 1755.739,
+      "view": "二层图书馆",
+      "heap": 196714222,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 187,
+      "frame": 89113,
+      "lost": false
+    },
+    {
+      "sec": 1766.055,
+      "view": "三层篮球场",
+      "heap": 199247629,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 163,
+      "frame": 89592,
+      "lost": false
+    },
+    {
+      "sec": 1776.622,
+      "view": "水上巡游",
+      "heap": 197472833,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 856,
+      "frame": 89831,
+      "lost": false
+    },
+    {
+      "sec": 1787.188,
+      "view": "观众厅",
+      "heap": 199515563,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 32,
+      "frame": 90224,
+      "lost": false
+    },
+    {
+      "sec": 1797.602,
+      "view": "起孟楼",
+      "heap": 197578524,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 221,
+      "frame": 90559,
+      "lost": false
+    },
+    {
+      "sec": 1808.199,
+      "view": "自由探索",
+      "heap": 203147964,
+      "geometries": 542,
+      "textures": 43,
+      "calls": 970,
+      "frame": 90749,
+      "lost": false
+    }
+  ],
+  "errors": []
+}
