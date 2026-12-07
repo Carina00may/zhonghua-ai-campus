@@ -37,25 +37,27 @@ function precipitation(scene,uniforms,snow){
  const p=new T.Points(geo,mat);p.frustumCulled=false;p.renderOrder=4;scene.add(p);p.visible=false;return p
 }
 export async function environmentSystem({scene,camera,renderer,sky,sun,hemi,rooms7}){
- const response=await fetch('遮雨高度.bin');if(!response.ok)throw Error('遮雨高度 '+response.status)
- const bytes=new Uint8Array(await response.arrayBuffer());if(bytes.length!==640*640)throw Error('遮雨高度尺寸')
+ async function field(file,length){
+  const response=await fetch(file)
+  if(!response.ok)throw Error(file+' '+response.status)
+  const bytes=new Uint8Array(await response.arrayBuffer())
+  if(bytes.length!==length)throw Error(file+' 尺寸')
+  return bytes
+ }
+ const texture=new T.TextureLoader()
+ const [bytes,groundBytes,aoBytes,localBytes,turfMap,...tiles]=await Promise.all([
+  field('遮雨高度.bin',640*640),field('树冠与灯位.bin',320*320*2),field('建筑遮蔽.bin',192*152*14),
+  field('厥文分层遮蔽.bin',112*64*20*2),...['修剪草坪.jpg','草坪长势.png','矿物颗粒.png'].map(f=>texture.loadAsync(f))
+ ])
  const roof=new T.DataTexture(bytes,640,640,T.RedFormat);roof.needsUpdate=true
- const groundResponse=await fetch('树冠与灯位.bin');if(!groundResponse.ok)throw Error('树冠与灯位 '+groundResponse.status)
- const ground=new T.DataTexture(new Uint8Array(await groundResponse.arrayBuffer()),320,320,T.RGFormat);ground.minFilter=ground.magFilter=T.LinearFilter;ground.needsUpdate=true
+ const ground=new T.DataTexture(groundBytes,320,320,T.RGFormat);ground.minFilter=ground.magFilter=T.LinearFilter;ground.needsUpdate=true
  const uniform=v=>({value:v})
- const aoResponse=await fetch('建筑遮蔽.bin')
- if(!aoResponse.ok)throw Error('建筑遮蔽 '+aoResponse.status)
- const aoBytes=new Uint8Array(await aoResponse.arrayBuffer())
- if(aoBytes.length!==192*152*14)throw Error('建筑遮蔽尺寸')
  const skyAccess=new T.Data3DTexture(aoBytes,192,152,14)
  skyAccess.format=T.RedFormat;skyAccess.minFilter=skyAccess.magFilter=T.LinearFilter;skyAccess.unpackAlignment=1;skyAccess.needsUpdate=true
  const u={facadeMix:uniform(0),facadePlane:uniform(new T.Vector4()),facadeMatrix:uniform(new T.Matrix4()),facadeMap:uniform(null),gateContact:uniform(entranceContact()),floorImage:uniform(null),floorProjection:uniform(new T.Matrix4()),floorHeight:uniform(0),floorAmount:uniform(0),riverImage:uniform(null),riverMix:uniform(0),riverProjection:uniform(new T.Matrix4()),eWake:uniform(new T.Vector3()),skyAccess:uniform(skyAccess),roofMap:uniform(roof),groundContext:uniform(ground),eAutumn:uniform(0),eClock:uniform(0),eWind:uniform(.24),eWinter:uniform(0),eSnow:uniform(0),eRain:uniform(0),eFlakes:uniform(0),eNight:rooms7.night,eWet:uniform(0),eWater:uniform(.65),ePixel:uniform(1),eLeaf:uniform(new T.Vector3(...colors.夏季[0])),eGrass:uniform(new T.Vector3(...colors.夏季[1]))}
- const turfMap=await new T.TextureLoader().loadAsync('修剪草坪.jpg');turfMap.wrapS=turfMap.wrapT=T.RepeatWrapping;turfMap.colorSpace=T.SRGBColorSpace;turfMap.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());u.swardMap=uniform(turfMap)
- const tiles=await Promise.all(['草坪长势.png','矿物颗粒.png'].map(file=>new T.TextureLoader().loadAsync(file)))
+ turfMap.wrapS=turfMap.wrapT=T.RepeatWrapping;turfMap.colorSpace=T.SRGBColorSpace;turfMap.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());u.swardMap=uniform(turfMap)
  for(const map of tiles){map.colorSpace=T.NoColorSpace;map.wrapS=map.wrapT=T.RepeatWrapping;map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy())}
  u.swardField=uniform(tiles[0]);u.mineralTile=uniform(tiles[1])
- const localResponse=await fetch('厥文分层遮蔽.bin');if(!localResponse.ok)throw Error('厥文楼遮蔽')
- const localBytes=new Uint8Array(await localResponse.arrayBuffer());if(localBytes.length!==112*64*20*2)throw Error('厥文楼遮蔽尺寸')
  const localSky=new T.Data3DTexture(localBytes,112,64,20);localSky.format=T.RGFormat;localSky.unpackAlignment=1;localSky.minFilter=localSky.magFilter=T.LinearFilter;localSky.needsUpdate=true;u.localSky=uniform(localSky)
  const surfaces=surfaceWeather(u),sound=makeSound(),rain=precipitation(scene,u,false),flakes=precipitation(scene,u,true),st={...defaults},events=new EventTarget()
  const su=sky.material.uniforms;Object.assign(su,{cover:uniform(.08),eNight:u.eNight,eClock:u.eClock})

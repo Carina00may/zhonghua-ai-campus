@@ -157,3 +157,5 @@ west.glb
 运镜.json
 近景安装件.glb
 遮雨高度.bin
+opening.jpg
+overview.glb

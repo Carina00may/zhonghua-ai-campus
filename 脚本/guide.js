@@ -1,3 +1,4 @@
+import {startOpeningOverview,campusHome} from './opening-overview.js'
 import {facadeReflection} from './facade-reflections.js'
 import {floorReflection} from './floor-reflections.js'
 import {createFeatures} from './features.js'
@@ -16,7 +17,8 @@ const status=s=>{$('feedback').textContent=s}
 const btn=(parent,text,fn)=>{const b=document.createElement('button');b.textContent=text;b.onclick=fn;parent.append(b);return b}
 const el=(tag,content,parent,cls)=>{const n=document.createElement(tag);n.textContent=content;if(cls)n.className=cls;parent.append(n);return n}
 async function start(){
- const startupModels=new Set(['site','teaching','west','plaza','field','planting','entrance','近景安装件','细部12','avenue','forecourt','turf','室内结构','家具轮廓','juewen-shell','river-ends','ZHI-01'].map(n=>n+'.glb'))
+ const finishOpening=startOpeningOverview()
+ const startupModels=new Set(['site','teaching','west','plaza','field','planting','entrance','近景安装件','细部12','joints','avenue','forecourt','turf','室内结构','家具轮廓','juewen-shell','river-ends','ZHI-01'].map(n=>n+'.glb'))
  const loadedModels=new Set()
  $('loadBar').max=startupModels.size
  T.DefaultLoadingManager.onProgress=url=>{
@@ -25,9 +27,10 @@ async function start(){
   loadedModels.add(file);$('loadBar').value=loadedModels.size
   $('loadLabel').textContent='基础模型　'+loadedModels.size+' / '+startupModels.size
  }
- const [data,buildings,shots,publicViews,rooms,theatrePath]=await Promise.all(['校园路网.json','buildings.json','运镜.json','公共空间机位.json','interior.json','剧场公共动线.json'].map(json))
- const [windowViews,config,letter,registration]=await Promise.all(['窗后机位.json','story.json','invitation.json','visit-registration.json'].map(json))
- const [profile,tracks,kb,placeVoice]=await Promise.all(['guide-profile.json','voice.json','knowledge.json','building-voice.json'].map(json))
+ const [data,buildings,shots,publicViews,rooms,theatrePath,windowViews,config,letter,registration,profile,tracks,kb,placeVoice]=await Promise.all([
+  '校园路网.json','buildings.json','运镜.json','公共空间机位.json','interior.json','剧场公共动线.json',
+  '窗后机位.json','story.json','invitation.json','visit-registration.json','guide-profile.json','voice.json','knowledge.json','building-voice.json'
+ ].map(json))
  const format=s=>s.replaceAll('{name}',profile.name).replaceAll('{code}',profile.code)
  for(const ch of config.chapters)ch.lines=ch.lines.map(format)
  letter.signature=format(letter.signature)
@@ -42,7 +45,7 @@ async function start(){
  const atlas=makeMap($('map'),data,buildings,id=>selectBuilding(id))
  const state={mode:'orbit',selected:null,feet:null,flight:null,track:null,d:0,paused:false,revision:0,section:'完整外观',heading:0,pitch:0,room:null,chapter:0,filmTime:0}
  let features=null,story=null
- const keys=new Set(),poses={...publicViews,...rooms},home=[[205,184,254],[-14,4,14]],initial=rig.facades['ZHC-003']
+ const keys=new Set(),poses={...publicViews,...rooms},home=campusHome,initial=rig.facades['ZHC-003']
  const direction=new T.Vector3(),ray=new T.Raycaster();let sealed=false;const plazaPeers=[];districts.get('plaza').traverse(o=>{if(o.isMesh&&o.userData.building!=='ZHC-008')plazaPeers.push(o)});let previous=0,drag=null,down=null,fade=null,cut=null,lastMap=0,clock=0
  const freshIds=['arrival','ZHC-001','ZHC-002','ZHC-003','ZHC-009','ZHC-008','residences']
  const fresh=freshIds.map(id=>get(id)?.name||({arrival:'校门',residences:'宿舍区'})[id])
@@ -426,15 +429,19 @@ async function start(){
  await renderer.compileAsync(scene,camera)
  renderer.render(scene,camera)
  await new Promise(resolve=>requestAnimationFrame(resolve))
+ const openingPose=finishOpening()
  document.body.dataset.journey='home'
  T.DefaultLoadingManager.onProgress=undefined
  performance.mark('campus-ready')
  window.campusEnvironment=campus.environmentControl
  window.campusTest={...campus,polish,features,story,records,state,space,net,buildings,overview,selectBuilding,enterWalk,openRoom,sectionView,orbit,facade,artView}
  renderer.setAnimationLoop(frame)
- if(location.hash==='#free'){
-  story.free()
-  overview()
+ if(location.hash==='#free'||openingPose){
+  story.free({immediate:true})
+  const [eye,at]=openingPose||home
+  setPose(v(eye),v(at))
+  renderer.render(scene,camera)
+  status('校园全景 · 拖动环绕 / 滚轮缩放')
  }
 }
 start().catch(()=>location.replace('lite.html?reason=load'))

@@ -68,9 +68,9 @@ export function createStory({config,profile,tracks,records,letter,registration,b
   ++model.revision;setMode('story');hidePanel();panels();model.playing=false;model.observing=false;screen('home');idle=0
   environment.update({...savedEnvironment,hour:10.25,weather:'晴天',audio:false,bgm:0});music(null);pose(config.opening,0);$('skipBoot').focus({preventScroll:true})
  }
- function free(){
+ function free({immediate=false}={}){
   voice.stop();records.clear()
-  dissolve()
+  if(!immediate)dissolve()
   ++model.revision;const wasHome=model.screen==='home';panels();hidePanel();setMode('orbit');screen('free')
   model.playing=false;model.observing=false;music(null);environment.update(savedEnvironment)
   if(wasHome)pose(config.opening,.4)

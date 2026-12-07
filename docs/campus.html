@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f4eb"><link rel="icon" href="data:,"><title>上海中华职业技术学院 · 你好，未来同学</title><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="companion.css"><link rel="stylesheet" href="mobile.css"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f4eb"><link rel="icon" href="data:,"><title>上海中华职业技术学院 · 你好，未来同学</title><link rel="modulepreload" href="preview.js?v=overview1"><link rel="preload" href="overview.glb" as="fetch" crossorigin><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="companion.css"><link rel="stylesheet" href="mobile.css"></head>
 <body data-journey="loading"><main aria-label="可交互的三维校园"></main>
 <header><div class="brand"><div><strong>上海中华职业技术学院</strong><small>校园建筑导览</small></div></div><div class="tools"><button id="askFree">向导档案</button><button id="journeyHome">故事导览</button><a class="visitLink" href="visit.html?from=campus">校园参访</a><button id="settings">环境</button><button id="full">全屏</button><button id="help">操作</button><button id="clean" title="隐藏界面 H">净览</button></div></header>
 <div class="left"><button id="catalog" aria-expanded="false">☰　建筑目录</button><button id="featureMenu" aria-controls="card">特色体验</button><section id="directory" class="paper" hidden><input type="search" id="search" placeholder="搜索楼名或旧称" aria-label="搜索建筑"><div id="list"></div></section></div>
@@ -23,13 +23,17 @@
 <nav id="modes" aria-label="探索模式"><button data-mode="orbit">全景</button><button id="aiWalk">AI 视角</button><button data-mode="walk">步行</button><button data-mode="art">建筑艺术</button><button data-mode="route">路线</button><button data-mode="fresh">新生导览</button><button data-mode="film">电影</button></nav>
 <div id="transport" class="paper" hidden><span id="chapter"></span><button id="pause">暂停</button><button id="next">下一章</button><button id="filmStory">故事导览</button><button id="filmEnvironment">环境</button><button id="exitMode">退出</button></div><button id="restore" hidden>显示界面 · H</button>
 <div id="pad" hidden><button data-key="KeyW">↑</button><button data-key="KeyA">←</button><button data-key="KeyS">↓</button><button data-key="KeyD">→</button></div>
-<div id="loading" role="status"><img src="theatre-etching.svg" alt=""><p>上海中华职业技术学院</p><progress max="17" value="0" id="loadBar"></progress><small id="loadLabel">正在读取校园资料</small><div><a href="lite.html">轻量导览</a>　<a href="visit.html">校园参访</a>　<a href="campus.html" id="retry3d" hidden>重新载入</a></div></div>
+<section id="loading" aria-label="校园总览">
+ <div id="openingView" aria-label="三维校园鸟瞰"></div>
+ <div class="openingPanel"><p>上海中华职业技术学院</p><span id="overviewHint" hidden>拖动环绕 · 滚轮或双指缩放</span>
+ <progress id="loadBar" max="18" value="0" aria-label="完整漫游加载进度"></progress><small id="loadLabel" role="status">正在打开校园总览</small>
+ <div><a href="lite.html">轻量导览</a>　<a href="visit.html">校园参访</a>　<a href="campus.html" id="retry3d" hidden>重新载入</a></div></div></section>
 <section id="landing" aria-label="数字校园首页">
  <div class="mast"><span>上海中华职业技术学院</span><button class="quiet" id="homeSound">导览声音 · 开</button></div>
  <div id="wake"><div class="boot-line"><i></i><span id="bootCode"></span></div><p id="bootWords"></p><button id="hearBoot">听开场</button><button id="skipBoot">跳过开场　→</button></div>
  <div class="covercopy"><p class="english" id="homeEnglish"></p><h1 id="homeTitle"></h1><p id="homeTheme"></p>
  <div class="coveractions"><button class="primary" id="startStory"></button><a class="visitLink" href="visit.html?from=campus">校园参访</a><button id="freeExplore">自由探索校园　↗</button></div><button id="continueChapter" hidden>继续上次章节　→</button></div>
- <div class="guideplate"><img src="guide-portrait.png" alt="原创机器人，珍珠白机身、墨绿色底裙与光学镜头"><div><small id="plateCode"></small><strong id="plateName"></strong></div></div>
+ <div class="guideplate"><img loading="lazy" src="guide-portrait.png" alt="原创机器人，珍珠白机身、墨绿色底裙与光学镜头"><div><small id="plateCode"></small><strong id="plateName"></strong></div></div>
 </section>
 <section id="journey" aria-label="故事导览">
  <div class="mast"><button id="contents" aria-expanded="false">章节目录　≡</button><span id="locator"></span><div><button id="askStory">问问向导</button><button id="storySound">声音</button><button id="pure">净览</button><button id="quitStory">自由探索　↗</button></div></div>
@@ -40,11 +44,11 @@
  <div id="storyControls"><div id="chapterProgress" aria-label="章节进度"></div><div class="storybar"><div><button id="togglePlay">暂停</button><button id="storyWalk">AI 视角</button><button id="inspect">自由观察</button><button id="places" aria-expanded="false">参观点</button><button id="hideText">隐藏文字</button></div><div><button id="prevStory">上一章</button><button id="nextStory">下一章　→</button></div></div></div>
  <div class="drawer" id="placePanel" hidden></div>
 </section>
-<section id="letterScreen" aria-label="电子校园参观邀请函"><article id="letter"><img class="guide-seal" src="guide-etching.png" alt="校园向导线稿"><small id="letterEn"></small><h1 id="letterTitle"></h1><img src="theatre-etching.svg" alt="由山峰剧场三维模型投影生成的建筑线稿"><div id="letterText"></div><div class="sign"><strong id="letterSchool"></strong><span id="letterSig"></span></div><div class="imprint"><span id="visitStatus"></span><span id="reviewNote"></span></div></article>
+<section id="letterScreen" aria-label="电子校园参观邀请函"><article id="letter"><img loading="lazy" class="guide-seal" src="guide-etching.png" alt="校园向导线稿"><small id="letterEn"></small><h1 id="letterTitle"></h1><img loading="lazy" src="theatre-etching.svg" alt="由山峰剧场三维模型投影生成的建筑线稿"><div id="letterText"></div><div class="sign"><strong id="letterSchool"></strong><span id="letterSig"></span></div><div class="imprint"><span id="visitStatus"></span><span id="reviewNote"></span></div></article>
  <button id="letterSound" class="soundCorner">静音</button><button id="saveLetter" class="saveCopy">保存邀请函　↓</button><div class="letterActions"><a class="visitLink" href="visit.html?from=campus#apply">我想实地参观学校</a><button id="letterFree">下次再来参观</button></div><output id="saved" aria-live="polite"></output></section>
 <section id="vision" aria-label="机器人观察"><small>场景标签辨认</small><div><button id="scan">辨认眼前建筑</button><button id="listenPlace" hidden>听介绍</button><button id="height">人眼高度</button><button id="backStory">继续故事</button></div><output id="identified" hidden></output><p id="visionCaption"></p><details id="sensorAudio"><summary>讲解设置</summary><label>语音<input type="checkbox" id="sensorVoiceOn" checked></label><label>字幕<input type="checkbox" id="sensorText" checked></label><label>音量<input type="range" id="sensorVolume" min="0" max="1" step=".01" value="1"></label><button id="sensorPause">暂停讲解</button></details></section>
-<dialog id="knowledge"><div class="dhead"><img src="guide-portrait.png" alt=""><div><small id="fileCode"></small><h2 id="fileName"></h2></div><button id="closeKnowledge" aria-label="关闭档案">×</button></div>
+<dialog id="knowledge"><div class="dhead"><img loading="lazy" src="guide-portrait.png" alt=""><div><small id="fileCode"></small><h2 id="fileName"></h2></div><button id="closeKnowledge" aria-label="关闭档案">×</button></div>
 <div class="tabs"><button id="qaTab">校园问答</button><button id="archiveTab">认知档案</button></div>
 <section id="qaPage"><p class="hint">离线校园知识库 · 按问题和楼名检索</p><div id="questions"></div><form id="askForm"><input id="askText" placeholder="输入楼名或校园问题" aria-label="校园问题" maxlength="120"><button>查询</button></form><p id="answer" aria-live="polite"></p><div id="answerSources"></div></section>
-<section id="archivePage" hidden><img src="theatre-etching.svg" alt="山峰剧场线稿"><ul id="recordList"></ul><p id="visitedNames"></p><small>探索记录保存在当前浏览器</small></section></dialog>
-<noscript>此导览需要启用 JavaScript。</noscript><script type="module" src="boot3d.js"></script></body></html>
+<section id="archivePage" hidden><img loading="lazy" src="theatre-etching.svg" alt="山峰剧场线稿"><ul id="recordList"></ul><p id="visitedNames"></p><small>探索记录保存在当前浏览器</small></section></dialog>
+<noscript>此导览需要启用 JavaScript。</noscript><script type="module" src="boot3d.js?v=overview1"></script></body></html>

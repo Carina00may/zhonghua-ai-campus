@@ -85,4 +85,5 @@ async function main() {
   fs.writeFileSync(report, JSON.stringify(rows, null, 2))
   console.log('Verified', rows.reduce((n,r)=>n+r.byteVerifiedViews,0),'compressed streams')
 }
-main().catch(e=>{console.error(e);process.exitCode=1})
+module.exports = { encode }
+if (require.main === module) main().catch(e=>{console.error(e);process.exitCode=1})

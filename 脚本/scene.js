@@ -26,10 +26,9 @@ export async function createCampus(onLoad,onRegion=()=>{},validBuildingIds=new S
  const hemi=new T.HemisphereLight(0xf2f6ff,0xa39a81,.77),sun=new T.DirectionalLight(0xffebcd,2.2)
  sun.position.set(-180,330,120);sun.castShadow=true;scene.add(hemi,sun,sun.target)
  sun.shadow.camera._reversedDepth=reverse;Object.assign(sun.shadow.camera,{left:-246,right:246,top:218,bottom:-218,near:25,far:700});sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.022;sun.shadow.bias=reverse?.00012:-.00012
- const rig=await json('机位与室内照明.json'),loader=new GLTFLoader(),districts=new Map(),sections=[],loads=[],materials=new Set()
+ const loader=new GLTFLoader(),districts=new Map(),sections=[],loads=[],materials=new Set()
  const juewenPlane=new T.Plane(new T.Vector3(0,1,0),2000),juewenRoof=juewenPlane.clone(),juewenBottom=juewenPlane.clone()
- const rooms7=await createRooms(scene,loader)
- const finishes=await json('surface-finish.json')
+ const [rig,rooms7,finishes]=await Promise.all([json('机位与室内照明.json'),createRooms(scene,loader),json('surface-finish.json')])
  const stageLights=[],restPlane=new T.Plane(new T.Vector3(0,1,0),2000)
  // Keep light slots resident. Hiding a district must never recompile every campus shader.
  for(const fixture of rig.lights.filter(l=>['门厅漫射 · 模拟.001','顶棚漫射 · 模拟','座区反射补光 · 虚拟','台口展示光 · 虚拟.001'].includes(l.name))){
@@ -122,17 +121,28 @@ export async function createCampus(onLoad,onRegion=()=>{},validBuildingIds=new S
   }).catch(e=>{theatrePromise=null;throw e})
   return theatrePromise
  }
- prepare((await loader.loadAsync('entrance.glb')).scene,'entrance')
- for(const k of ['site','teaching','west','plaza','field','planting']){
-  const t=performance.now();prepare((await loader.loadAsync(k+'.glb')).scene,k);loads.push({group:k,milliseconds:performance.now()-t});onLoad(k,loads.length)
+ // Keep at most three decoded districts in flight, and preserve the original
+ // preparation order for collision geometry, materials and building picking.
+ const measuredDistricts=new Set(['site','teaching','west','plaza','field','planting'])
+ const groups=[
+  [['entrance','entrance'],['site','site'],['teaching','teaching']],
+  [['west','west'],['plaza','plaza'],['field','field']],
+  [['planting','planting'],['近景安装件','fixings'],['细部12','details12']],
+  [['joints','joints'],['avenue','avenue'],['forecourt','forecourt']]
+ ]
+ for(const group of groups){
+  const started=performance.now()
+  const models=await Promise.all(group.map(([file])=>loader.loadAsync(file+'.glb')))
+  for(const [index,[,key]] of group.entries()){
+   prepare(models[index].scene,key)
+   if(measuredDistricts.has(key)){
+    loads.push({group:key,milliseconds:performance.now()-started})
+    onLoad(key,loads.length)
+   }
+  }
  }
- prepare((await loader.loadAsync('近景安装件.glb')).scene,'fixings')
- prepare((await loader.loadAsync('细部12.glb')).scene,'details12')
- prepare((await loader.loadAsync('joints.glb')).scene,'joints')
- prepare((await loader.loadAsync('avenue.glb')).scene,'avenue')
- prepare((await loader.loadAsync('forecourt.glb')).scene,'forecourt')
- const turfFrame=await createTurf(scene,loader,climate.uniforms)
- prepare((await loader.loadAsync('室内结构.glb')).scene,'interiors')
+ const [turfFrame,interior]=await Promise.all([createTurf(scene,loader,climate.uniforms),loader.loadAsync('室内结构.glb')])
+ prepare(interior.scene,'interiors')
  onLoad('interiors',7)
  for(const [point,groups] of [[[-42,5,46],['plaza']],[[3,4,-48],['teaching']],[[-131,4,0],['west']],[[170,2,-115],['site']]]){
   const rt=new T.WebGLCubeRenderTarget(128,{type:T.HalfFloatType}),cam=new T.CubeCamera(.35,1400,rt);cam.position.set(...point);cam.update(renderer,scene)
