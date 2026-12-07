@@ -1,0 +1,56 @@
+{
+  "url": "https://carina00may.github.io/zhonghua-ai-campus/",
+  "browser": "158.0.8127.108",
+  "events": [
+    "原公网链接进入完整 3D 并加载围墙",
+    "公网图书馆分区载入",
+    "轻量图片、章节选择、语音入口",
+    "公开预约入口保持原启用状态"
+  ],
+  "hashes": {
+    "campus.html": {
+      "matches": true,
+      "sha256": "53d5a3cfafc3e3bb3ea33e65e5b1303a548d76a1f3ab362100f093bd4044664c",
+      "cache": "max-age=600",
+      "encoding": "gzip",
+      "status": 200
+    },
+    "boot3d.js": {
+      "matches": true,
+      "sha256": "f951e3ce9b190a726eb1c34b872ac52442e0dd6c0dc587e6ed94ff7c296eeec9",
+      "cache": "max-age=600",
+      "encoding": "gzip",
+      "status": 200
+    },
+    "preview.js": {
+      "matches": true,
+      "sha256": "e4d484c03d1ca19a95986ecfd66ceb52c9ad2ac066c4d1b72e4e555edc1f26e4",
+      "cache": "max-age=600",
+      "encoding": "gzip",
+      "status": 200
+    },
+    "overview.glb": {
+      "matches": true,
+      "sha256": "a7d5f131ff1649f2b4e3a0a83acd45fc57b1b956239e66adeca00ac942d1c44b",
+      "cache": "max-age=600",
+      "encoding": "gzip",
+      "status": 200
+    },
+    "visit-registration.json": {
+      "matches": true,
+      "sha256": "3f6d726f97377b049015ab674286b06dd696009d01f8402080b7bf0a1a83e90d",
+      "cache": "max-age=600",
+      "encoding": "identity",
+      "status": 200
+    },
+    "perimeter.glb": {
+      "matches": true,
+      "sha256": "554b4b0f71f1986e8050d84dd9b654a933875099bbca455312c0b1548f750a22",
+      "cache": "max-age=600",
+      "encoding": "gzip",
+      "status": 200
+    }
+  },
+  "failed": [],
+  "errors": []
+}
