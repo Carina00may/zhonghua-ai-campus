@@ -1,0 +1,18 @@
+[2026-12-08 17:18:18,541] ERROR in app: service error IntegrityError
+...........WARNING:root:sync job=2 kind=notice code=transport_or_invalid_response
+WARNING:root:sync job=2 kind=notice code=delivery_unknown_review_required
+.WARNING:root:sync job=1 kind=create code=transport_or_invalid_response
+WARNING:root:sync job=2 kind=notice code=waiting_for_sheet
+..WARNING:root:sync job=1 kind=create code=api_1254290
+WARNING:root:sync job=2 kind=notice code=waiting_for_sheet
+WARNING:root:sync job=1 kind=create code=transport_or_invalid_response
+WARNING:root:sync job=2 kind=notice code=waiting_for_sheet
+WARNING:root:sync job=2 kind=notice code=transport_or_invalid_response
+..WARNING:root:sync job=1 kind=create code=sharing_must_be_closed
+....WARNING:root:sync followup code=unknown_assignee
+.WARNING:root:sync job=4 kind=delete code=api_1254290
+.
+----------------------------------------------------------------------
+Ran 22 tests in 4.703s
+
+OK

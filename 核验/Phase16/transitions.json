@@ -1,0 +1,31 @@
+[
+  {
+    "kind": "floors",
+    "label": "一层休闲厅",
+    "landed": true
+  },
+  {
+    "kind": "library",
+    "label": "二层图书馆",
+    "landed": true
+  },
+  {
+    "kind": "river",
+    "label": "赛艇码头",
+    "landed": true
+  },
+  {
+    "kind": "theatre",
+    "label": "观众厅",
+    "landed": true
+  },
+  {
+    "kind": "chapter",
+    "label": "知识从哪里开始",
+    "landed": true
+  },
+  {
+    "storyFailure": "重试\n返回上一画面\n轻量导览",
+    "retryRecovered": true
+  }
+]

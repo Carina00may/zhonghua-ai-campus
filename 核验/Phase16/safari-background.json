@@ -1,0 +1,9 @@
+{
+  "browser": "macOS Safari",
+  "hiddenMs": 6141,
+  "hiddenFrame": 170,
+  "returnFrame": 170,
+  "followingFrame": 461,
+  "advancedAfterReturn": true,
+  "framesWhileHidden": 0
+}

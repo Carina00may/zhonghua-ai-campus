@@ -1,0 +1,38 @@
+[
+  {
+    "name": "dock.glb",
+    "sourceBytes": 5744104,
+    "packedBytes": 3358536,
+    "byteVerifiedViews": 21
+  },
+  {
+    "name": "interior-ZHC-001-study.glb",
+    "sourceBytes": 218436,
+    "packedBytes": 126232,
+    "byteVerifiedViews": 14
+  },
+  {
+    "name": "interior-ZHC-005-study.glb",
+    "sourceBytes": 84516,
+    "packedBytes": 51976,
+    "byteVerifiedViews": 11
+  },
+  {
+    "name": "lawn-sign.glb",
+    "sourceBytes": 93092,
+    "packedBytes": 59260,
+    "byteVerifiedViews": 11
+  },
+  {
+    "name": "library-finish.glb",
+    "sourceBytes": 2382544,
+    "packedBytes": 1480428,
+    "byteVerifiedViews": 34
+  },
+  {
+    "name": "stage-finish.glb",
+    "sourceBytes": 102972,
+    "packedBytes": 100456,
+    "byteVerifiedViews": 4
+  }
+]

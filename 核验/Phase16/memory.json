@@ -1,0 +1,354 @@
+{
+  "browser": "158.0.8127.108",
+  "samples": [
+    {
+      "name": "cold aerial",
+      "heap": {
+        "usedSize": 10753328,
+        "totalSize": 11862016,
+        "embedderHeapUsedSize": 2158376,
+        "backingStorageSize": 20689024
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1878,
+        "jsEventListeners": 199
+      },
+      "gpu": {
+        "memory": {
+          "geometries": 191,
+          "textures": 19
+        },
+        "programs": 70,
+        "rooms": [],
+        "theatre": false
+      },
+      "metrics": [
+        {
+          "name": "LayoutDuration",
+          "value": 0
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 0.005141
+        },
+        {
+          "name": "TaskDuration",
+          "value": 0.024632
+        },
+        {
+          "name": "JSHeapUsedSize",
+          "value": 10975184
+        }
+      ],
+      "nodes": {
+        "synthetic": {
+          "count": 32,
+          "selfBytes": 0
+        },
+        "native": {
+          "count": 45804,
+          "selfBytes": 24945440
+        },
+        "string": {
+          "count": 63416,
+          "selfBytes": 1877188
+        },
+        "object shape": {
+          "count": 9836,
+          "selfBytes": 580236
+        },
+        "code": {
+          "count": 32932,
+          "selfBytes": 2994548
+        },
+        "array": {
+          "count": 18318,
+          "selfBytes": 1945412
+        },
+        "number": {
+          "count": 46119,
+          "selfBytes": 406008
+        },
+        "symbol": {
+          "count": 64,
+          "selfBytes": 160
+        },
+        "closure": {
+          "count": 10079,
+          "selfBytes": 297500
+        },
+        "object": {
+          "count": 60603,
+          "selfBytes": 1617208
+        },
+        "concatenated string": {
+          "count": 601,
+          "selfBytes": 12020
+        },
+        "regexp": {
+          "count": 9,
+          "selfBytes": 216
+        },
+        "sliced string": {
+          "count": 59,
+          "selfBytes": 1180
+        }
+      }
+    },
+    {
+      "name": "return to dock 1",
+      "heap": {
+        "usedSize": 28037352,
+        "totalSize": 32047104,
+        "embedderHeapUsedSize": 3433608,
+        "backingStorageSize": 251473013
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1903,
+        "jsEventListeners": 207
+      },
+      "gpu": {
+        "memory": {
+          "geometries": 537,
+          "textures": 40
+        },
+        "programs": 232,
+        "rooms": [
+          "ZHC-005",
+          "ZHC-008"
+        ],
+        "theatre": true
+      },
+      "metrics": [
+        {
+          "name": "LayoutDuration",
+          "value": 0.009202
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.004976
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 2.936266
+        },
+        {
+          "name": "TaskDuration",
+          "value": 5.434358
+        },
+        {
+          "name": "JSHeapUsedSize",
+          "value": 27552968
+        }
+      ]
+    },
+    {
+      "name": "return to dock 6",
+      "heap": {
+        "usedSize": 28086664,
+        "totalSize": 28901376,
+        "embedderHeapUsedSize": 3453104,
+        "backingStorageSize": 251473013
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1902,
+        "jsEventListeners": 207
+      },
+      "gpu": {
+        "memory": {
+          "geometries": 537,
+          "textures": 40
+        },
+        "programs": 232,
+        "rooms": [
+          "ZHC-005",
+          "ZHC-008"
+        ],
+        "theatre": true
+      },
+      "metrics": [
+        {
+          "name": "LayoutDuration",
+          "value": 0.019873
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.012263
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 4.284506
+        },
+        {
+          "name": "TaskDuration",
+          "value": 7.015482
+        },
+        {
+          "name": "JSHeapUsedSize",
+          "value": 27854964
+        }
+      ],
+      "nodes": {
+        "synthetic": {
+          "count": 32,
+          "selfBytes": 0
+        },
+        "native": {
+          "count": 79942,
+          "selfBytes": 259851997
+        },
+        "string": {
+          "count": 174360,
+          "selfBytes": 4239504
+        },
+        "object shape": {
+          "count": 10762,
+          "selfBytes": 623012
+        },
+        "code": {
+          "count": 36903,
+          "selfBytes": 4183064
+        },
+        "array": {
+          "count": 56142,
+          "selfBytes": 6564080
+        },
+        "number": {
+          "count": 144420,
+          "selfBytes": 1405152
+        },
+        "symbol": {
+          "count": 64,
+          "selfBytes": 160
+        },
+        "closure": {
+          "count": 15312,
+          "selfBytes": 460956
+        },
+        "object": {
+          "count": 280638,
+          "selfBytes": 8419364
+        },
+        "sliced string": {
+          "count": 242,
+          "selfBytes": 4840
+        },
+        "concatenated string": {
+          "count": 1328,
+          "selfBytes": 26560
+        },
+        "regexp": {
+          "count": 9,
+          "selfBytes": 216
+        }
+      }
+    },
+    {
+      "name": "aerial after eviction",
+      "heap": {
+        "usedSize": 13110304,
+        "totalSize": 14483456,
+        "embedderHeapUsedSize": 2505376,
+        "backingStorageSize": 21435923
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 1902,
+        "jsEventListeners": 207
+      },
+      "gpu": {
+        "memory": {
+          "geometries": 198,
+          "textures": 20
+        },
+        "programs": 99,
+        "rooms": [],
+        "theatre": false
+      },
+      "metrics": [
+        {
+          "name": "LayoutDuration",
+          "value": 0.170249
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.030045
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 22.142329
+        },
+        {
+          "name": "TaskDuration",
+          "value": 27.530985
+        },
+        {
+          "name": "JSHeapUsedSize",
+          "value": 13238928
+        }
+      ],
+      "nodes": {
+        "synthetic": {
+          "count": 32,
+          "selfBytes": 0
+        },
+        "native": {
+          "count": 50342,
+          "selfBytes": 28552084
+        },
+        "string": {
+          "count": 69240,
+          "selfBytes": 2124860
+        },
+        "object shape": {
+          "count": 10397,
+          "selfBytes": 606068
+        },
+        "code": {
+          "count": 38138,
+          "selfBytes": 4367664
+        },
+        "array": {
+          "count": 21295,
+          "selfBytes": 2273948
+        },
+        "number": {
+          "count": 51359,
+          "selfBytes": 461808
+        },
+        "symbol": {
+          "count": 64,
+          "selfBytes": 160
+        },
+        "closure": {
+          "count": 10328,
+          "selfBytes": 305384
+        },
+        "object": {
+          "count": 70144,
+          "selfBytes": 1879472
+        },
+        "regexp": {
+          "count": 9,
+          "selfBytes": 216
+        },
+        "concatenated string": {
+          "count": 723,
+          "selfBytes": 14460
+        },
+        "sliced string": {
+          "count": 60,
+          "selfBytes": 1200
+        }
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "file": "资产/第十六阶段实景构件.blend",
+    "meshObjects": 13,
+    "meshData": 13,
+    "materials": 26,
+    "packed": 2,
+    "fileImages": 2,
+    "privatePaths": 0,
+    "externalLibraries": 0
+  },
+  {
+    "file": "资产/第十六阶段实景材质.blend",
+    "meshObjects": 0,
+    "meshData": 0,
+    "materials": 23,
+    "packed": 2,
+    "fileImages": 2,
+    "privatePaths": 0,
+    "externalLibraries": 0
+  }
+]

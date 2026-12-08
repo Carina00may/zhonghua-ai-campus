@@ -1,0 +1,111 @@
+{
+  "device": "Apple M2, 16 GB",
+  "viewport": "1280 × 720, DPR 1",
+  "browser": "158.0.8127.108",
+  "local": {
+    "15/default": {
+      "fps": 60.02,
+      "p95ms": 19,
+      "readyMs": 1568.5,
+      "firstContentfulPaintMs": 164,
+      "overviewMs": 215.9,
+      "initialResourceBytes": 13063543,
+      "readyRequests": 49,
+      "modelBytes": 5189804,
+      "calls": 292,
+      "triangles": 253543,
+      "textures": 19,
+      "geometries": 191,
+      "heap": 53285002,
+      "overviewCompletedBytes": 2632798,
+      "actualLevels": [
+        "mid",
+        "mid",
+        "mid"
+      ]
+    },
+    "15/high": {
+      "fps": 50.74,
+      "p95ms": 18.4,
+      "readyMs": 1725.5,
+      "firstContentfulPaintMs": 204,
+      "overviewMs": 281.3,
+      "initialResourceBytes": 13063543,
+      "readyRequests": 49,
+      "modelBytes": 5189804,
+      "calls": 996,
+      "triangles": 2308923,
+      "textures": 28,
+      "geometries": 379,
+      "heap": 250177293,
+      "overviewCompletedBytes": 2632798,
+      "actualLevels": [
+        "high",
+        "high",
+        "high"
+      ]
+    },
+    "16/default": {
+      "fps": 60.02,
+      "p95ms": 18.9,
+      "readyMs": 1633.1,
+      "firstContentfulPaintMs": 148,
+      "overviewMs": 209.5,
+      "initialResourceBytes": 13153154,
+      "readyRequests": 51,
+      "modelBytes": 5189804,
+      "calls": 292,
+      "triangles": 253543,
+      "textures": 19,
+      "geometries": 191,
+      "heap": 53169411,
+      "overviewCompletedBytes": 2722409,
+      "actualLevels": [
+        "mid",
+        "mid",
+        "mid"
+      ]
+    },
+    "16/high": {
+      "fps": 50.49,
+      "p95ms": 18.1,
+      "readyMs": 1813.2,
+      "firstContentfulPaintMs": 192,
+      "overviewMs": 301.9,
+      "initialResourceBytes": 13153154,
+      "readyRequests": 51,
+      "modelBytes": 5189804,
+      "calls": 999,
+      "triangles": 2312151,
+      "textures": 28,
+      "geometries": 382,
+      "heap": 244364619,
+      "overviewCompletedBytes": 2722409,
+      "actualLevels": [
+        "high",
+        "high",
+        "high"
+      ]
+    }
+  },
+  "soak": {
+    "seconds": 1804.442,
+    "samples": 175,
+    "frame": 108390,
+    "maxGap": 11.46,
+    "heapRangeMiB": [
+      265.15,
+      319.01
+    ],
+    "postGCRangeMiB": [
+      28.4,
+      30.42
+    ],
+    "postGCFirstLastMiB": [
+      28.52,
+      29.69
+    ],
+    "losses": 0,
+    "pageErrors": 0
+  }
+}

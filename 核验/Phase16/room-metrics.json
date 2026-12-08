@@ -1,0 +1,163 @@
+[
+  {
+    "phase": 15,
+    "name": "一层休闲厅",
+    "heapAtStart": 10768196,
+    "heapSampledPeak": 48207364,
+    "heapSamples": 6,
+    "wallMs": 1052.800000011921,
+    "modelFiles": [
+      "juewen.glb",
+      "reading.glb",
+      "west.glb",
+      "teaching.glb",
+      "plaza.glb",
+      "planting.glb",
+      "室内结构.glb"
+    ],
+    "downloadBytes": 30170823,
+    "geometry": 356,
+    "textures": 28,
+    "triangles": 653204,
+    "drawCalls": 219,
+    "errors": []
+  },
+  {
+    "phase": 15,
+    "name": "二层图书馆",
+    "heapAtStart": 10768196,
+    "heapSampledPeak": 47019328,
+    "heapSamples": 14,
+    "wallMs": 26.100000023841858,
+    "modelFiles": [
+      "近景安装件.glb",
+      "家具轮廓.glb"
+    ],
+    "downloadBytes": 717812,
+    "geometry": 399,
+    "textures": 28,
+    "triangles": 819567,
+    "drawCalls": 228,
+    "errors": []
+  },
+  {
+    "phase": 15,
+    "name": "观众厅",
+    "heapAtStart": 10768196,
+    "heapSampledPeak": 39506436,
+    "heapSamples": 15,
+    "wallMs": 467.10000002384186,
+    "modelFiles": [
+      "剧场灯面.glb",
+      "theatre.glb",
+      "公共家具.glb"
+    ],
+    "downloadBytes": 1297273,
+    "geometry": 422,
+    "textures": 34,
+    "triangles": 155792,
+    "drawCalls": 32,
+    "errors": []
+  },
+  {
+    "phase": 15,
+    "name": "赛艇码头",
+    "heapAtStart": 10768196,
+    "heapSampledPeak": 55600088,
+    "heapSamples": 15,
+    "wallMs": 8301.400000035763,
+    "modelFiles": [
+      "dock.glb",
+      "eight.glb"
+    ],
+    "downloadBytes": 4365168,
+    "geometry": 555,
+    "textures": 38,
+    "triangles": 2362999,
+    "drawCalls": 954,
+    "errors": []
+  },
+  {
+    "phase": 16,
+    "name": "一层休闲厅",
+    "heapAtStart": 10782684,
+    "heapSampledPeak": 49176088,
+    "heapSamples": 8,
+    "wallMs": 1192.699999988079,
+    "modelFiles": [
+      "juewen.glb",
+      "reading-lounge.glb",
+      "家具轮廓.glb",
+      "west.glb",
+      "teaching.glb",
+      "lawn-sign.glb",
+      "plaza.glb",
+      "planting.glb",
+      "interior-ZHC-005.glb"
+    ],
+    "downloadBytes": 26807075,
+    "geometry": 351,
+    "textures": 28,
+    "triangles": 357636,
+    "drawCalls": 212,
+    "errors": []
+  },
+  {
+    "phase": 16,
+    "name": "二层图书馆",
+    "heapAtStart": 10782684,
+    "heapSampledPeak": 60105480,
+    "heapSamples": 23,
+    "wallMs": 3382.5,
+    "modelFiles": [
+      "细部12.glb",
+      "reading-library.glb",
+      "近景安装件.glb",
+      "library-finish.glb"
+    ],
+    "downloadBytes": 4633924,
+    "geometry": 404,
+    "textures": 29,
+    "triangles": 857915,
+    "drawCalls": 240,
+    "errors": []
+  },
+  {
+    "phase": 16,
+    "name": "观众厅",
+    "heapAtStart": 10782684,
+    "heapSampledPeak": 40560052,
+    "heapSamples": 15,
+    "wallMs": 1193.699999988079,
+    "modelFiles": [
+      "theatre.glb",
+      "剧场灯面.glb",
+      "stage-finish.glb",
+      "公共家具.glb"
+    ],
+    "downloadBytes": 1397729,
+    "geometry": 430,
+    "textures": 36,
+    "triangles": 155902,
+    "drawCalls": 35,
+    "errors": []
+  },
+  {
+    "phase": 16,
+    "name": "赛艇码头",
+    "heapAtStart": 10782684,
+    "heapSampledPeak": 71888044,
+    "heapSamples": 14,
+    "wallMs": 1520.699999988079,
+    "modelFiles": [
+      "dock.glb",
+      "eight.glb"
+    ],
+    "downloadBytes": 3867364,
+    "geometry": 543,
+    "textures": 40,
+    "triangles": 2335763,
+    "drawCalls": 937,
+    "errors": []
+  }
+]

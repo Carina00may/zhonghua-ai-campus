@@ -1,0 +1,22 @@
+{
+  "url": "http://127.0.0.1:58161/audition/",
+  "browser": "158.0.8127.108",
+  "directions": [
+    {
+      "file": "A.m4a",
+      "seconds": 16.519683,
+      "ended": true
+    },
+    {
+      "file": "B.m4a",
+      "seconds": 17.648413,
+      "ended": true
+    },
+    {
+      "file": "C.m4a",
+      "seconds": 17.405374,
+      "ended": true
+    }
+  ],
+  "inPageTracks": 34
+}

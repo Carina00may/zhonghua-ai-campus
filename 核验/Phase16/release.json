@@ -1,0 +1,18 @@
+{
+  "files": 182,
+  "sameAsFreshExport": true,
+  "allowlistedBytes": 64303340,
+  "entryHashes": {
+    "campus.html": "299fa1a4c0e83f80251048c9297d76253a98c2b6128fcfd50eb8df0c73d02a3e",
+    "boot3d.js": "2fa9c98da70d5ad3f5e36f12ee58b571616ad359d030e009db01cf13236d569a",
+    "preview.js": "6b1b8f04c48896fedca1ecca956e5c1fc7ada830cbbaf296ff62a522c81786c1",
+    "journey.css": "1a1ea4c8a68d1cc13018ba7b4c4041284bf5a3de3ad11335598ae8241c36cdc9",
+    "campus-drawing.svg": "f1a9beef5dcabc3ef410b4938d546aa4474c205638f7bcfc138104f7c6032e5e",
+    "audition/index.html": "368cf2bdff07d403ea63f79a7e47f7a8d1093d76ddcef3f7e1378b5be1c46ce0"
+  },
+  "gitleaks": "8.30.1",
+  "staticCollectionClosed": true,
+  "siteFindings": 0,
+  "changesSincePhase15Findings": 0,
+  "privateDataFiles": 0
+}

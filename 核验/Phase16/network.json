@@ -1,0 +1,10 @@
+{
+  "browser": "158.0.8127.108",
+  "latencyMs": 300,
+  "bytesPerSecond": 160000,
+  "homepageMs": 772,
+  "lightFromHomeMs": 2471,
+  "failedSite": "lite",
+  "reconnectedDock": true,
+  "missingWebGL": "lite"
+}

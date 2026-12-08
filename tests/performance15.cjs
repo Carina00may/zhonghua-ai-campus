@@ -25,8 +25,9 @@ async function measure(){
    await new Promise(r=>setTimeout(r,6000))
    c.renderer.render=main
    const delta=times.slice(1).map((v,i)=>v-times[i]).sort((a,b)=>a-b)
-   return {overviewMs:overview,firstContentfulPaintMs:performance.getEntriesByName('first-contentful-paint')[0]?.startTime,overviewCompletedBytes:first.reduce((s,e)=>s+e.encodedBodySize,0),overviewCompletedRequests:first.length,readyRequests:entries.length,readyMs:ready,initialResourceBytes:entries.reduce((s,e)=>s+e.encodedBodySize,0),modelBytes:model.reduce((s,e)=>s+e.encodedBodySize,0),modelFiles:model.map(e=>decodeURIComponent(new URL(e.name).pathname.split('/').pop())),fps:1000*(times.length-1)/(times.at(-1)-times[0]),p95ms:delta[Math.floor(delta.length*.95)],heap:performance.memory?.usedJSHeapSize,...c.renderer.info.memory,...c.renderer.info.render,level:c.level,ratio:c.renderer.getPixelRatio()}
+   return {overviewMs:overview,firstContentfulPaintMs:performance.getEntriesByName('first-contentful-paint')[0]?.startTime,overviewCompletedBytes:first.reduce((s,e)=>s+e.encodedBodySize,0),overviewCompletedRequests:first.length,readyRequests:entries.length,readyMs:ready,initialResourceBytes:entries.reduce((s,e)=>s+e.encodedBodySize,0),modelBytes:model.reduce((s,e)=>s+e.encodedBodySize,0),modelFiles:model.map(e=>decodeURIComponent(new URL(e.name).pathname.split('/').pop())),fps:1000*(times.length-1)/(times.at(-1)-times[0]),p95ms:delta[Math.floor(delta.length*.95)],heap:performance.memory?.usedJSHeapSize,...c.renderer.info.memory,...c.renderer.info.render,qualitySelection:document.getElementById('quality').value,shadowResolution:c.sun.shadow.mapSize.x,level:({512:'low',1024:'mid',2048:'high'})[c.sun.shadow.mapSize.x],ratio:c.renderer.getPixelRatio()}
   })
+  if(process.argv[4]==='high' && (result.level!=='high' || result.qualitySelection!=='high')) throw Error('高画质参数未生效')
   fs.writeFileSync(process.argv[3],JSON.stringify({chrome:browser.version(),url:process.argv[2],result,errors,failed},null,2))
  } finally{await browser.close()}
 }
