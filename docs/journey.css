@@ -45,3 +45,24 @@ body:not(.cinema) #filmStory{display:none}.soundCorner{position:absolute;right:3
 #card p{line-height:1.75}
 #prefs :focus-visible,.coveractions :focus-visible,#storyControls :focus-visible{outline:2px solid #a78550;outline-offset:3px}
 @media(max-width:650px){#chapterCopy{left:6vw;max-width:86vw}.plate{bottom:3%;right:5vw}.plate span+span{letter-spacing:.08em}}
+
+.campusDrawing{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;background:#f4f1e7;transition:opacity .48s}
+.campusDrawing img{width:min(90vw,1040px);max-height:68vh;object-fit:contain;animation:traceCampus 1.25s ease-out both}
+@keyframes traceCampus{from{clip-path:inset(0 76% 0 0);opacity:.7}to{clip-path:inset(0);opacity:1}}
+.overviewReady .campusDrawing{opacity:0}
+.openingPanel{border-left:3px solid #356651;border-radius:0;padding:18px 23px}
+.openingPanel h1{margin:4px 0 8px;font:500 clamp(22px,3vw,36px)/1.25 var(--serif);letter-spacing:.06em}
+.openingPanel p{font:12px system-ui;letter-spacing:.12em}
+#sceneTransition:not([hidden]){display:flex;align-items:center;gap:12px;position:fixed;z-index:24;bottom:max(15vh,64px);left:50%;transform:translateX(-50%);max-width:94vw;width:max-content;pointer-events:none;background:#f8f5eafa;border:1px solid #bcbeac;border-radius:5px;padding:12px 19px;color:#214c3e;box-shadow:0 5px 28px #18352b1c}
+#sceneTransition svg{width:78px;height:52px}
+#sceneTransition strong,#sceneTransition span{display:block}#sceneTransition strong{font:600 17px var(--serif)}#sceneTransition span{font:13px system-ui;margin-top:4px}
+#sceneTransition g{display:none;stroke-width:1.4;stroke-dasharray:300;animation:drawRoom 1.5s ease-out both}
+#sceneTransition[data-kind=library] .library,#sceneTransition[data-kind=theatre] .theatre,#sceneTransition[data-kind=floors] .floors,#sceneTransition[data-kind=chapter] .chapter,#sceneTransition[data-kind=river] .river{display:block}
+@keyframes drawRoom{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.campusDrawing img,#sceneTransition g{animation:none}.campusDrawing{transition:none}}
+
+#sceneTransition nav:not([hidden]){pointer-events:auto;display:flex;align-items:center;gap:12px;margin-top:8px}#sceneTransition a{color:inherit}
+
+.campusDrawing::before{content:"";position:absolute;width:min(90vw,1040px);height:68vh;background:center/contain no-repeat url("campus-drawing.svg");opacity:.32}
+.openingGuide{float:right;width:46px;height:52px;object-fit:contain;margin:0 0 4px 12px}
+@media(max-width:520px){.openingGuide{width:34px;height:38px}}

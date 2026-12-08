@@ -50,20 +50,53 @@ def sentence_audio(line,speed):
                 return np.frombuffer(wav.readframes(wav.getnframes()),dtype='<i2').astype(np.float32)/30500
     return np.asarray(tts.generate(line,0,speed).samples)
 
-def encode(lines,speed,dst):
+# One licensed synthesis model, three original performances. Pitch and tempo
+# are independent, so pauses and caption boundaries use final PCM lengths.
+profiles = {
+    'A': dict(speed=1.06, pitch=1.085, pause=.29, eq='equalizer=f=3200:t=q:w=1:g=1.2'),
+    'B': dict(speed=.99, pitch=1.19, pause=.37, eq='equalizer=f=320:t=q:w=1:g=1.6'),
+    'C': dict(speed=1.02, pitch=1.015, pause=.32, eq='equalizer=f=1700:t=q:w=1:g=1.4'),
+}
+direction = profile.get('voiceDirection','A')
+def performance(line, preset):
+    voice = profiles[preset]
+    spoken = line.replace('ZHI-01', '知，零一')
+    pcm = sentence_audio(spoken, voice['speed'])
+    pitch = voice['pitch']
+    effects = f"asetrate={round(sr*pitch)},aresample={sr},atempo={1/pitch:.6f},"+voice['eq']
+    command = [sys.argv[2], '-v','error','-f','f32le','-ar',str(sr),'-ac','1',
+               '-i','pipe:0','-af',effects,'-f','f32le','pipe:1']
+    sound = np.frombuffer(subprocess.check_output(command,input=pcm.astype('<f4').tobytes()),dtype='<f4')
+    if preset == 'C' and ('编号' in line or '我是小知' in line):
+        t = np.arange(int(sr*.23))/sr
+        motif = .042*np.sin(np.pi*t/.23)**2*(np.sin(2*np.pi*587.33*t)+.5*np.sin(2*np.pi*880*t))
+        sound = np.concatenate([motif,np.zeros(int(sr*.06)),sound])
+    return sound
+def encode(lines,speed,dst,preset=None):
     cues=[];chunks=[];length=0
     for line in lines:
-        pcm=sentence_audio(line,speed)
+        pcm=performance(line,preset) if preset else sentence_audio(line,speed)
         if len(pcm)<sr*.2 or np.abs(pcm).max()<.01:raise ValueError(line)
         cues.append(dict(text=line,start=round(length/sr,3),end=round((length+len(pcm))/sr,3)))
-        chunks.extend([pcm,np.zeros(int(sr*.46))]);length+=len(pcm)+len(chunks[-1])
+        chunks.extend([pcm,np.zeros(int(sr*(profiles[preset]["pause"] if preset else .46)))]);length+=len(pcm)+len(chunks[-1])
     with tempfile.TemporaryDirectory() as work:
         wav=Path(work)/'voice.wav'
+        mix=np.concatenate(chunks)
+        rms=np.sqrt(np.mean(mix**2))
+        mix*=min(.082/max(rms,1e-6),.9/max(np.abs(mix).max(),1e-6))
         with wave.open(str(wav),'wb') as w:
-            w.setparams((1,2,sr,0,'NONE',''));w.writeframes((np.clip(np.concatenate(chunks),-1,1)*30500).astype('<i2').tobytes())
+            w.setparams((1,2,sr,0,'NONE',''));w.writeframes((np.clip(mix,-1,1)*30500).astype('<i2').tobytes())
         subprocess.run([sys.argv[2],'-v','error','-y','-i',str(wav),'-c:a','aac','-b:a','112k','-movflags','+faststart',str(dst)],check=True)
     return cues
-if 'samples' in sys.argv:
+if 'directions' in sys.argv:
+    dst = D/'资产/小知试听'
+    dst.mkdir(exist_ok=True)
+    lines = ['你好，我是小知，编号ZHI-01。','今天，我将带你换一个角度认识上海中华职业技术学院。',
+             '从建筑的光影，到朱雀河上的微风，从知识的积累，到想象的诞生。',
+             '准备好了吗？','我们的校园旅程，即将开始。']
+    for preset in profiles:
+        encode(lines,None,dst/(preset+'.m4a'),preset)
+elif 'samples' in sys.argv:
     dst=D/'核验/语音校读';dst.mkdir(exist_ok=True)
     names=list(load('pronunciation.json'))
     for speed in [.90,1.03]:encode(['，'.join(names[:5])+'。','，'.join(names[5:])+'。'],speed,dst/f'Melo-{speed}.m4a')
@@ -77,7 +110,7 @@ else:
     scripts=chapters+list(place_voice.values())+per_shot+[dict(id='boot',lines=profile['openingVoice'])]
     for ch in scripts:
         lines=[s.format(**profile) for s in ch['lines']];name=ch['id'];file=dst/(name+'.m4a')
-        version=clip_revision(lines)
+        version=clip_revision(lines)+'-16mix'+direction
         if file.exists() and manifest.get(name,{}).get('dictionary')==version and [c['text'] for c in manifest.get(name,{}).get('cues',[])]==lines:continue
-        manifest[name]=dict(file='voice/'+file.name,dictionary=version,cues=encode(lines,.96,file));print(name,flush=True)
+        manifest[name]=dict(file='voice/'+file.name,dictionary=version,cues=encode(lines,None,file,direction));print(name,flush=True)
     (R/'voice.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))

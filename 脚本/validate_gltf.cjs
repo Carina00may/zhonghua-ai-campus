@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'..'),dir=path.join(root,'实时')
 ;(async()=>{
  const results=[]
  for(const file of fs.readdirSync(dir).filter(v=>v.endsWith('.glb')).sort()){
-  const doc=await validator.validateBytes(new Uint8Array(fs.readFileSync(path.join(dir,file))),{uri:file,maxIssues:200,ignoredIssues:['UNUSED_OBJECT']})
+  const doc=await validator.validateBytes(new Uint8Array(fs.readFileSync(path.join(dir,file))),{uri:file,externalResourceFunction:async uri=>new Uint8Array(await fs.promises.readFile(path.join(dir,decodeURIComponent(uri)))),maxIssues:200,ignoredIssues:['UNUSED_OBJECT']})
   const issue=doc.issues
   results.push({file,version:doc.validatorVersion,errors:issue.numErrors,warnings:issue.numWarnings,truncated:issue.truncated,issues:issue.messages.filter(m=>m.severity<2).slice(0,10)})
  }

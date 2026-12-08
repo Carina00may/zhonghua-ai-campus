@@ -9,5 +9,5 @@ const stamp=async(content,name)=>content.replaceAll(new RegExp(name.replaceAll('
 let boot=await readFile(file('boot3d.js'),'utf8')
 await writeFile(file('boot3d.js'),await stamp(boot,'preview.js'))
 let html=await readFile(file('campus.html'),'utf8')
-for(const name of ['preview.js','overview.glb','boot3d.js'])html=await stamp(html,name)
+for(const name of ['preview.js','overview.glb','boot3d.js','journey.css'])html=await stamp(html,name)
 await writeFile(file('campus.html'),html)

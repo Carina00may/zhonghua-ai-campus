@@ -25,6 +25,7 @@ export function startOpeningOverview(renderer,loading) {
   if(finished)return
   scene.add(model)
   resize()
+  document.getElementById('loading').classList.add('overviewReady')
   document.getElementById('overviewHint').hidden=false
   performance.mark('campus-overview-ready')
  },()=>{})

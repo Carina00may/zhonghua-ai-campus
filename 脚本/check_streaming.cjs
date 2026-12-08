@@ -11,7 +11,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
   await page.waitForTimeout(1200)
   const initial=[...requests]
   assert(initial.includes('juewen-shell.glb'))
-  assert(!initial.some(f=>['reading.glb','juewen.glb','eight.glb','dock.glb'].includes(f)),initial.join(','))
+  assert(!initial.some(f=>['reading-library.glb','juewen.glb','eight.glb','dock.glb'].includes(f)),initial.join(','))
   if(await page.locator('#skipBoot').isVisible())await page.click('#skipBoot')
   await page.click('#freeExplore')
   let fail=true
@@ -23,9 +23,9 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
   const afterRiver=[...requests]
   assert.equal(afterRiver.filter(f=>f==='dock.glb').length,2)
   assert.equal(afterRiver.filter(f=>f==='eight.glb').length,1)
-  assert(!afterRiver.includes('reading.glb'))
+  assert(!afterRiver.includes('reading-library.glb'))
   await page.evaluate(async()=>{await campusTest.features.open('二层图书馆');await campusTest.features.open('三层篮球场');await campusTest.features.open('纵剖面')})
-  assert.equal(requests.filter(f=>f==='reading.glb').length,1)
+  assert.equal(requests.filter(f=>f==='reading-library.glb').length,1)
   assert.equal(requests.filter(f=>f==='juewen.glb').length,1)
   assert.deepEqual(errors,[])
   fs.writeFileSync(path.join(__dirname,'../核验/分区按需加载.json'),JSON.stringify({initial,afterRiver,all:requests,errors,mode:'首次码头模型请求由测试主动中断，点击重新载入完成体验'},null,2))

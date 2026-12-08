@@ -10,7 +10,11 @@ async function measure(){
  try{
   await page.goto(process.argv[2],{waitUntil:'domcontentloaded',timeout:120000})
   await page.waitForFunction(()=>window.campusTest,null,{timeout:240000})
-  const result=await page.evaluate(async()=>{
+  if(process.argv[4]==='high'){
+     await page.evaluate(()=>{const s=document.getElementById('quality');s.value='high';s.dispatchEvent(new Event('change'))})
+     await page.waitForTimeout(1200)
+   }
+   const result=await page.evaluate(async()=>{
    const c=campusTest,ready=performance.getEntriesByName('campus-ready')[0].startTime
    const entries=performance.getEntriesByType('resource').filter(r=>r.startTime<ready)
    const overview=performance.getEntriesByName('campus-overview-ready')[0]?.startTime
@@ -21,7 +25,7 @@ async function measure(){
    await new Promise(r=>setTimeout(r,6000))
    c.renderer.render=main
    const delta=times.slice(1).map((v,i)=>v-times[i]).sort((a,b)=>a-b)
-   return {overviewMs:overview,firstContentfulPaintMs:performance.getEntriesByName('first-contentful-paint')[0]?.startTime,overviewCompletedBytes:first.reduce((s,e)=>s+e.encodedBodySize,0),overviewCompletedRequests:first.length,readyRequests:entries.length,readyMs:ready,initialResourceBytes:entries.reduce((s,e)=>s+e.encodedBodySize,0),modelBytes:model.reduce((s,e)=>s+e.encodedBodySize,0),modelFiles:model.map(e=>decodeURIComponent(new URL(e.name).pathname.split('/').pop())),fps:1000*(times.length-1)/(times.at(-1)-times[0]),p95ms:delta[Math.floor(delta.length*.95)],heap:performance.memory?.usedJSHeapSize,...c.renderer.info.memory,...c.renderer.info.render,ratio:c.renderer.getPixelRatio()}
+   return {overviewMs:overview,firstContentfulPaintMs:performance.getEntriesByName('first-contentful-paint')[0]?.startTime,overviewCompletedBytes:first.reduce((s,e)=>s+e.encodedBodySize,0),overviewCompletedRequests:first.length,readyRequests:entries.length,readyMs:ready,initialResourceBytes:entries.reduce((s,e)=>s+e.encodedBodySize,0),modelBytes:model.reduce((s,e)=>s+e.encodedBodySize,0),modelFiles:model.map(e=>decodeURIComponent(new URL(e.name).pathname.split('/').pop())),fps:1000*(times.length-1)/(times.at(-1)-times[0]),p95ms:delta[Math.floor(delta.length*.95)],heap:performance.memory?.usedJSHeapSize,...c.renderer.info.memory,...c.renderer.info.render,level:c.level,ratio:c.renderer.getPixelRatio()}
   })
   fs.writeFileSync(process.argv[3],JSON.stringify({chrome:browser.version(),url:process.argv[2],result,errors,failed},null,2))
  } finally{await browser.close()}

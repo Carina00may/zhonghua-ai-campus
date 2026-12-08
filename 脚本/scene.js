@@ -102,7 +102,7 @@ export async function createCampus(renderer,overview,onRegion,validBuildingIds){
     if(m.normalMap)m.normalScale.multiplyScalar(.67)
     if(/玻璃/.test(m.name)){const tinted=/淡青/.test(m.name);m.roughness=tinted?.16:.10;m.metalness=.035;m.color.setRGB(tinted?.25:.46,tinted?.38:.54,tinted?.36:.51);m.envMapIntensity=tinted?1.0:.87;m.transparent=true;m.opacity=tinted?.31:.235;m.depthWrite=false;m.side=T.FrontSide;rooms7.shade(m,true)}
     if(k==='theatre'&&/座椅软包/.test(m.name)){m.roughness=.94;m.metalness=0;m.envMapIntensity=.35}
-    if(k==='interiors'||/公共空间地坪|室内暖白|木面|哑光灰|软包|吸声|思危厅|餐厅抛光/.test(m.name))rooms7.shade(m)
+    if(k.startsWith('interior-')||/公共空间地坪|室内暖白|木面|哑光灰|软包|吸声|思危厅|餐厅抛光/.test(m.name))rooms7.shade(m)
     // Both water surfaces have a static, shallow bed. Avoid rendering the campus a second time for refraction.
     if(/朱雀河|T3 池水/.test(m.name))m.transmission=0
     if(/朱雀河/.test(m.name)){m.roughness=.22;m.metalness=.28;m.envMapIntensity=.84}
@@ -128,8 +128,8 @@ export async function createCampus(renderer,overview,onRegion,validBuildingIds){
  let theatreRelease=null,lastTheatre=0
  async function loadTheatre(){
   lastTheatre=performance.now()
-  if(!theatrePromise)theatrePromise=Promise.all([loader.loadAsync('theatre.glb'),loader.loadAsync('剧场灯面.glb')]).then(([g,fixtures])=>{
-   g.scene.add(fixtures.scene)
+  if(!theatrePromise)theatrePromise=Promise.all([loader.loadAsync('theatre.glb'),loader.loadAsync('剧场灯面.glb'),loader.loadAsync('stage-finish.glb')]).then(([g,fixtures,stage])=>{
+   g.scene.add(fixtures.scene,stage.scene)
    const clear=prepare(g.scene,'theatre'),release=ownedRegion(g.scene)
    theatreRelease=()=>{clear();g.scene.removeFromParent();districts.delete('theatre');release();theatrePromise=null;theatreRelease=null}
    return g.scene
@@ -150,23 +150,27 @@ export async function createCampus(renderer,overview,onRegion,validBuildingIds){
   proxyGroups.get(k).add(mesh)
  })
  for(const [k,g] of proxyGroups){districts.set(k,g);scene.add(g)}
- const files={fixings:'近景安装件',details12:'细部12',interiors:'室内结构'}
+ const files={fixings:'近景安装件',details12:'细部12'}
  const bounds={
   west:[-303,-131,-39,138],teaching:[-113,-112,87,104],plaza:[-55,88,65,211],
-  planting:[-298,-124,231,196],avenue:[46,113,145,210],interiors:[-125,-106,100,192],
+  planting:[-298,-124,231,196],avenue:[46,113,145,210],'interior-ZHC-001':[18, -106, 78, -4],'interior-ZHC-002':[-116, -40, -49, 4],'interior-ZHC-003':[-118, 55, -38, 133],'interior-ZHC-005':[-47, 2, 50, 98],'interior-ZHC-006':[-213, -62, -132, 19],'interior-ZHC-007':[-148, -15, -89, 69],'interior-ZHC-P15':[-240, -125, -178, -26],
   details12:[-118,-105,103,185],joints:[-121,50,-37,136],fixings:[-121,-103,95,194]
  }
  function distance(k,p){
   const [x,z,X,Z]=bounds[k]
   return Math.hypot(Math.max(0,x-p.x,p.x-X),Math.max(0,z-p.z,p.z-Z),Math.max(0,p.y-18))
  }
- const radius=k=>k==='planting'?95:k==='interiors'?23:k==='west'||k==='teaching'||k==='plaza'?105:53
- function ensure(k){
+ const radius=k=>k==='planting'?95:k.startsWith('interior-')?23:k==='west'||k==='teaching'||k==='plaza'?105:53
+ function ensure(k,priority=1){
   const item=entries.get(k)
   if(item?.task)return item.task
   const record={last:performance.now()}
   entries.set(k,record)
-  record.task=loader.loadAsync((files[k]||k)+'.glb').then(({scene:root})=>{
+  const resources=[loader.loadAsync((files[k]||k)+'.glb',undefined,priority)]
+  if(k==='teaching')resources.push(loader.loadAsync('lawn-sign.glb',undefined,priority))
+  if(k==='interior-ZHC-001'||k==='interior-ZHC-005')resources.push(loader.loadAsync(k+'-study.glb',undefined,priority))
+  record.task=Promise.all(resources).then(([{scene:root},...extras])=>{
+   for(const extra of extras)root.add(extra.scene)
    const proxy=proxyGroups.get(k)
    record.clear=prepare(root,k)
    record.release=ownedRegion(root)
@@ -194,12 +198,17 @@ export async function createCampus(renderer,overview,onRegion,validBuildingIds){
    const d=distance(k,p),item=entries.get(k)
    if(!sealed && (d<radius(k) || (level==='high'&&regionalKeys.includes(k)))){
     if(item)item.last=now
-    if(!item?.task && !(now<item?.retry))ensure(k).catch(()=>{})
+    if(!item?.task && !(now<item?.retry))ensure(k,0).catch(()=>{})
    }else if(item?.root && d>radius(k)+45 && now-item.last>(compactDevice?22000:45000))evict(k,item)
   }
  }
+ async function ensureRoom(id){
+  const shell={'ZHC-001':'teaching','ZHC-005':'teaching','ZHC-002':'west','ZHC-003':'plaza','ZHC-008':'plaza'}[id]
+  const regions=[shell,'interior-'+id,'details12'].filter(k=>bounds[k])
+  await Promise.all(regions.map(k=>ensure(k)))
+ }
  async function ensureWalk(p){
-  await Promise.all(Object.keys(bounds).filter(k=>distance(k,p)<radius(k)).map(ensure))
+  await Promise.all(Object.keys(bounds).filter(k=>distance(k,p)<radius(k)).map(k=>ensure(k)))
  }
  const wallBars=[]
  for(const k of ['site','entrance','field','forecourt','perimeter']){
@@ -215,5 +224,5 @@ export async function createCampus(renderer,overview,onRegion,validBuildingIds){
   for(const o of wallBars)o.visible=o.boundingSphere.distanceToPoint(p)<(o.visible?140:125)
  }
  const turfFrame=await createTurf(scene,loader,climate.uniforms)
- return {finishes,turfFrame,restoreSky,stream,ensureWalk,perimeterFrame,juewenPlane,juewenRoof,juewenBottom,stageLights,restPlane,climate,rooms7,sun,hemi,sky,scene,camera,renderer,rig,loads,districts,sections,quality,environment,environmentControl,skyState,loadTheatre,depthMode:reverse?'反向深度':'对数深度',clipNear:.22,get level(){return level}}
+ return {finishes,turfFrame,restoreSky,stream,ensureWalk,ensureRoom,perimeterFrame,juewenPlane,juewenRoof,juewenBottom,stageLights,restPlane,climate,rooms7,sun,hemi,sky,scene,camera,renderer,rig,loads,districts,sections,quality,environment,environmentControl,skyState,loadTheatre,depthMode:reverse?'反向深度':'对数深度',clipNear:.22,get level(){return level}}
 }

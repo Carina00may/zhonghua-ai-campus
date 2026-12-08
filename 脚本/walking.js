@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {MeshBVH} from 'three-mesh-bvh'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
-const floors=/LAND|BANKS|STREET|GREEN|地块|地形|草坪|铺|地面|地坪|地板|石板|草带|步行|步道|基板|级|阶|踏步|排台|平台|楼板|前厅夹层|楼梯上端走廊|横通道|过渡级|接驳|舞台结构|跑道基面|场心草皮|广场|桥面|桥头坡|桥头接路|桥头收口|檐下|泳池走道|池岸|观察廊板|池沿|楼面|观景廊|廊桥|池边|公共前室/
+const floors=/LAND|BANKS|STREET|GREEN|地块|地形|草坪|铺|地面|地坪|地板|石板|草带|步行|步道|基板|级|阶|踏步|排台|平台|楼板|前厅夹层|楼梯上端走廊|横通道|过渡级|接驳|舞台结构|跑道基面|场心草皮|广场|桥面|桥头坡|桥头接路|桥头收口|蓝色拼装浮筒|接岸坡道|檐下|泳池走道|池岸|观察廊板|池沿|楼面|观景廊|廊桥|池边|公共前室/
 const water=/水面|池水|水体/
 const down=new T.Vector3(0,-1,0),ray=new T.Ray(),segment=new T.Line3(),box=new T.Box3(),normal=new T.Vector3()
 const bodyRadius=.24,eyeHeight=1.64

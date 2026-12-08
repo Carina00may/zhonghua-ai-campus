@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f4eb"><link rel="icon" href="data:,"><title>上海中华职业技术学院 · 你好，未来同学</title><link rel="modulepreload" href="preview.js?v=e4d484c03d1c"><link rel="preload" href="overview.glb?v=a7d5f131ff16" as="fetch" crossorigin><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="companion.css"><link rel="stylesheet" href="mobile.css"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f4eb"><link rel="icon" href="data:,"><title>上海中华职业技术学院 · 你好，未来同学</title><link rel="modulepreload" href="preview.js?v=6b1b8f04c488"><link rel="preload" href="overview.glb?v=a7d5f131ff16" as="fetch" crossorigin><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="journey.css?v=1a1ea4c8a68d"><link rel="stylesheet" href="companion.css"><link rel="stylesheet" href="mobile.css"></head>
 <body data-journey="loading"><main aria-label="可交互的三维校园"></main>
 <header><div class="brand"><div><strong>上海中华职业技术学院</strong><small>校园建筑导览</small></div></div><div class="tools"><button id="askFree">向导档案</button><button id="journeyHome">故事导览</button><a class="visitLink" href="visit.html?from=campus">校园参访</a><button id="settings">环境</button><button id="full">全屏</button><button id="help">操作</button><button id="clean" title="隐藏界面 H">净览</button></div></header>
 <div class="left"><button id="catalog" aria-expanded="false">☰　建筑目录</button><button id="featureMenu" aria-controls="card">特色体验</button><section id="directory" class="paper" hidden><input type="search" id="search" placeholder="搜索楼名或旧称" aria-label="搜索建筑"><div id="list"></div></section></div>
@@ -25,9 +25,17 @@
 <div id="pad" hidden><button data-key="KeyW">↑</button><button data-key="KeyA">←</button><button data-key="KeyS">↓</button><button data-key="KeyD">→</button></div>
 <section id="loading" aria-label="校园总览">
  <div id="openingView" aria-label="三维校园鸟瞰"></div>
- <div class="openingPanel"><p>上海中华职业技术学院</p><span id="overviewHint" hidden>拖动环绕 · 滚轮或双指缩放</span>
- <progress id="loadBar" max="18" value="0" aria-label="完整漫游加载进度"></progress><small id="loadLabel" role="status">正在打开校园总览</small>
+ <div class="campusDrawing" aria-hidden="true"><img src="campus-drawing.svg" alt=""></div>
+ <div class="openingPanel"><img class="openingGuide" src="guide-etching.png" alt="小知的待机线稿"><p>上海中华职业技术学院</p><h1>小知正在唤醒校园</h1><span id="overviewHint" hidden>拖动环绕 · 滚轮或双指缩放</span>
+ <progress id="loadBar" max="9" aria-label="完整漫游加载进度"></progress><small id="loadLabel" role="status">正在打开校园总览</small>
  <div><a href="lite.html">轻量导览</a>　<a href="visit.html">校园参访</a>　<a href="campus.html" id="retry3d" hidden>重新载入</a></div></div></section>
+<aside id="sceneTransition" role="status" hidden><svg viewBox="0 0 110 64" aria-hidden="true" fill="none" stroke="currentColor">
+ <g class="library"><path d="M8 42q22-8 44 4 22-12 48-6v6q-23-5-48 6-23-11-44-4z M53 46q9-24 36-27-9 13-12 21 M51 44Q37 26 15 26l9 13"/></g>
+ <g class="river"><path d="M4 35q44 9 99-4-17 14-72 12z M20 52q12 4 25 0t25 0t26 0 M33 36l17-16m8 14 18-17"/></g>
+ <g class="floors"><path d="m8 40 45-18 48 12-46 19z M8 32l45-18 48 12-46 19z M8 24 53 6l48 12-46 19z"/></g>
+ <g class="theatre"><path d="M12 49h88M16 48V18l75-9v39M23 44V23l61-7v28M31 44l14-16 10 16m1 0 11-22 12 22"/></g>
+ <g class="chapter"><path d="M12 49h84M16 46V27l20-7v25m3 0V14l33 7v24m4 0V32l18-6v19"/></g>
+ </svg><div><strong></strong><span></span><nav hidden><button type="button">重试</button><button type="button">返回上一画面</button><a href="lite.html">轻量导览</a></nav></div></aside>
 <section id="landing" aria-label="数字校园首页">
  <div class="mast"><span>上海中华职业技术学院</span><button class="quiet" id="homeSound">导览声音 · 开</button></div>
  <div id="wake"><div class="boot-line"><i></i><span id="bootCode"></span></div><p id="bootWords"></p><button id="hearBoot">听开场</button><button id="skipBoot">跳过开场　→</button></div>
@@ -53,4 +61,4 @@
 <section id="archivePage" hidden><img loading="lazy" src="theatre-etching.svg" alt="山峰剧场线稿"><ul id="recordList"></ul><p id="visitedNames"></p><small>探索记录保存在当前浏览器</small></section></dialog>
 <a id="lightTourLink" hidden href="lite.html?reason=performance" style="position:fixed;bottom:5rem;right:1rem;background:#fff;padding:.65rem;z-index:20">进入轻量导览</a>
 <aside id="gpuRecovery" role="alert" hidden style="position:fixed;inset:auto 1rem 1rem;z-index:100;background:#fffef9;color:#243a33;padding:1rem;border-radius:.6rem">图形渲染已暂停，正在恢复校园画面。 <a href="lite.html?reason=gpu">继续轻量导览</a> · <a href="visit.html">校园参访</a></aside>
-<noscript>此导览需要启用 JavaScript。</noscript><script type="module" src="boot3d.js?v=f951e3ce9b19"></script></body></html>
+<noscript>此导览需要启用 JavaScript。</noscript><script type="module" src="boot3d.js?v=2fa9c98da70d"></script></body></html>

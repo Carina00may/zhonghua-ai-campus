@@ -5,6 +5,7 @@ import {createFeatures} from './features.js'
 import {archive} from './archive.js'
 import {loadCompanion} from './companion.js'
 import {createStory} from './story.js'
+import {beginTransition,clearTransition} from './transitions.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {GLTFLoader,pauseLoads,compactDevice} from './campus-loader.js'
@@ -34,6 +35,7 @@ async function start(){
   '校园路网.json','buildings.json','运镜.json','公共空间机位.json','interior.json','剧场公共动线.json',
   '窗后机位.json','story.json','invitation.json','visit-registration.json','guide-profile.json','voice.json','knowledge.json','building-voice.json'
  ].map(json))
+ $('loadLabel').textContent='正在构建建筑空间'
  const format=s=>s.replaceAll('{name}',profile.name).replaceAll('{code}',profile.code)
  for(const ch of config.chapters)ch.lines=ch.lines.map(format)
  letter.signature=format(letter.signature)
@@ -97,6 +99,7 @@ async function start(){
   document.body.classList.toggle('cinema',state.mode==='film');$('pad').hidden=state.mode!=='walk'||!matchMedia('(pointer:coarse)').matches
  }
  function setMode(mode){
+  clearTransition()
   if(state.sensor||story?.voice.currentId?.startsWith('place-'))story?.voice.stop()
   state.sensor=false;state.eye=1.64;delete document.body.dataset.sensor;$('aiWalk').setAttribute('aria-pressed','false');$('identified').hidden=true
   features?.leave();++state.revision;keys.clear();drag=null;state.flight=null;state.feet=null;state.paused=false;state.track=null;state.d=0;state.room=null;state.freshTarget=null
@@ -120,7 +123,7 @@ async function start(){
   for(const r of b.rooms)btn($('actions'),r,()=>openRoom(r))
   if(['ZHC-001','ZHC-002','ZHC-003','ZHC-005','ZHC-004'].includes(b.id))btn($('actions'),'窗后空间观察',async()=>{
    setMode('art');const token=state.revision
-   if(b.id!=='ZHC-004')await campus.rooms7.ensure(b.id)
+   if(b.id!=='ZHC-004')await Promise.all([campus.ensureRoom(b.id),campus.rooms7.ensure(b.id)])
    if(token!==state.revision)return
    panel(b.name,'窗后空间');el('p',b.id==='ZHC-003'?'浅色桌面、绿色桌脚和黄椅依据校方餐厅照片。桌列位置与取景点为展示推断。':'此机位用于观察内部进深。房间分隔与家具位置按功能推断。',$('copy'))
    btn($('actions'),'返回立面',()=>selectBuilding(b.id));fly(windowViews[b.id],{interior:true});status(b.name+' · 窗后空间观察')
@@ -165,12 +168,23 @@ async function start(){
  }
  async function openRoom(name){
   if(features.levels.includes(name)||['赛艇码头','水上巡游'].includes(name))return features.open(name)
-  setMode('orbit');const token=state.revision
-  if(rooms[name])await campus.loadTheatre()
+  const token=++state.revision,b=buildings.find(b=>b.rooms.includes(name))
+  if(!b||!poses[name])return
+  const finish=beginTransition(rooms[name]?'theatre':'floors',name,rooms[name]?'属于想象力的舞台，即将开启。':'正在准备室内空间。')
+  try{
+   if(rooms[name])await campus.loadTheatre()
+   await Promise.all([campus.ensureRoom(b.id),campus.rooms7.ensure(b.id)])
+  }catch{
+   if(token===state.revision){
+    panel('资源载入中断',name);btn($('actions'),'重新载入',()=>openRoom(name))
+    btn($('actions'),'返回上一画面',hidePanel);btn($('actions'),'轻量导览',()=>location.assign('lite.html'))
+   }
+   return
+  }finally{finish()}
   if(token!==state.revision)return
-  state.room=name;const b=buildings.find(b=>b.rooms.includes(name));state.selected=b
+  setMode('orbit');state.room=name;state.selected=b
   panel(b.name,name);el('p',b.access,$('copy'));el('p',b.evidence,$('copy'),'source')
-  btn($('actions'),'在此步行',()=>enterWalk(poses[name],name));btn($('actions'),'返回外观',()=>selectBuilding(b.id))
+  if(!['计算机房','工业互联网实训室'].includes(name))btn($('actions'),'在此步行',()=>enterWalk(poses[name],name));btn($('actions'),'返回外观',()=>selectBuilding(b.id))
   if(b.id==='ZHC-008')btn($('actions'),'查看剖面',()=>sectionView('纵向剖面'))
   fly(poses[name],{interior:true});status(b.name+' · '+name)
  }

@@ -10,8 +10,8 @@ async function run(){
   await p.waitForFunction(()=>window.campusTest,null,{timeout:120000})
   const cdp=await p.context().newCDPSession(p),start=Date.now()
   const views=['二层图书馆','三层篮球场','水上巡游','观众厅','起孟楼','自由探索','故事']
-  let n=0
-  while(Date.now()-start<Number(minutes)*60000){
+  let n=0, continuousMs=0, lastSample=start
+  while(continuousMs<Number(minutes)*60000){
    const view=views[n%views.length]
    await p.evaluate(async({view,n})=>{
     const c=campusTest
@@ -28,9 +28,12 @@ async function run(){
    await p.mouse.move(420,280);await p.mouse.down();await p.mouse.move(455,300,{steps:6});await p.mouse.up();await p.mouse.wheel(0,n%2?60:-60)
    await p.waitForTimeout(10000)
    const row=await p.evaluate(()=>({heap:performance.memory.usedJSHeapSize,...campusTest.renderer.info.memory,calls:campusTest.renderer.info.render.calls,frame:campusTest.renderer.info.render.frame,lost:campusTest.renderer.getContext().isContextLost()}))
-   samples.push({sec:(Date.now()-start)/1000,view,...row})
+   const sampledAt=Date.now(), gap=sampledAt-lastSample
+   continuousMs=gap>30000 || row.frame<=(samples.at(-1)?.frame??0) ? 0 : continuousMs+gap
+   lastSample=sampledAt
+   samples.push({sec:(sampledAt-start)/1000,continuousSeconds:continuousMs/1000,view,...row})
    if(n%views.length===views.length-1){await cdp.send('HeapProfiler.collectGarbage');samples.at(-1).postGC=(await cdp.send('Runtime.getHeapUsage')).usedSize}
-   fs.writeFileSync(out,JSON.stringify({chrome:b.version(),samples,errors},null,2))
+   fs.writeFileSync(out,JSON.stringify({chrome:b.version(),targetMinutes:Number(minutes),samples,errors},null,2))
    assert(!row.lost);assert.deepEqual(errors,[]);n++
   }
  }finally{await b.close()}

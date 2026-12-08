@@ -1,3 +1,4 @@
+import {beginTransition} from './transitions.js'
 import {applyFinish} from './scene.js'
 import {riverReflection} from './water-reflections.js'
 import * as T from 'three'
@@ -44,11 +45,19 @@ export async function createFeatures(ctx) {
   root.updateMatrixWorld(true)
  }
  surfaces(base,true);space.add(base,'juewen')
- let riverPending
+ let riverPending,releaseRiver,lastRiver=0
  function ensureRiver(){
+  lastRiver=performance.now()
   if(!riverPending)riverPending=Promise.all([model('dock.glb'),model('eight.glb')]).then(([dock,vessel])=>{
    surfaces(dock,false);surfaces(vessel,false)
-   pier.add(dock);boat.add(vessel);space.add(dock,'pier');renderer.shadowMap.needsUpdate=true
+   pier.add(dock);boat.add(vessel)
+   const removeCollision=space.add(dock,'pier'),releaseDock=ownedRegion(dock),releaseBoat=ownedRegion(vessel)
+   releaseRiver=()=>{
+    removeCollision?.();dock.removeFromParent();vessel.removeFromParent()
+    releaseDock();releaseBoat();models.delete('dock.glb');models.delete('eight.glb')
+    riverPending=null;releaseRiver=null;renderer.shadowMap.needsUpdate=true
+   }
+   renderer.shadowMap.needsUpdate=true
   }).catch(error=>{riverPending=null;throw error})
   return riverPending
  }
@@ -72,12 +81,30 @@ export async function createFeatures(ctx) {
   return u>=0&&u<=74&&v>=2&&v<=40&&obstacles.some(([cx,cy,base,w,d,height])=>h+.2<base+height&&h+1.72>base&&Math.abs(u-cx)<w/2+.24&&Math.abs(v-cy)<d/2+.24)
  }
  // Preload the detail tier once. Batch actual shared meshes per floor and asset.
- let furniture,pending,releaseIndoor,lastIndoor=0
- const shelfTiers=[]
- const shellMaterials=new Set(cutMaterials.values())
- function ensure(){
-  if(pending)return pending
-  pending=Promise.all([model('juewen.glb'),model('reading.glb')]).then(async ([detail,src])=>{
+ const furniture=new T.Group(),floorRecords=new Map(),shelfTiers=[]
+ scene.add(furniture)
+ let coreTask,releaseCore,lastIndoor=0
+ function takeMaterials(root){
+  const mats=new Set()
+  root.traverse(o=>{if(o.isMesh)mats.add(o.material)})
+  return ()=>{for(const [key,m] of cutMaterials)if(mats.has(m))cutMaterials.delete(key)}
+ }
+ function ensureCore(){
+  if(!coreTask)coreTask=model('juewen.glb').then(async detail=>{
+   surfaces(detail,true)
+   await renderer.compileAsync(detail,camera,scene)
+   base.add(detail);scene.add(contact)
+   const clear=space.add(detail,'juewen'),dispose=ownedRegion(detail),forget=takeMaterials(detail)
+   releaseCore=()=>{clear?.();detail.removeFromParent();contact.removeFromParent();dispose();forget();models.delete('juewen.glb');coreTask=null;releaseCore=null}
+   renderer.shadowMap.needsUpdate=true
+  }).catch(e=>{coreTask=null;throw e})
+  return coreTask
+ }
+ function ensureFloor(floor){
+  if(floorRecords.has(floor))return floorRecords.get(floor).task
+  const file=floor===1?'reading-library.glb':'reading-lounge.glb',record={}
+  floorRecords.set(floor,record)
+  record.task=model(file).then(async src=>{
    src.updateMatrixWorld(true);const batches=new Map(),chairs=[],shelves=[]
    src.traverse(o=>{if(!o.isMesh)return
     const coord=o.getWorldPosition(new T.Vector3()),key=o.geometry.uuid+'-'+o.material.uuid+'-'+Math.floor(coord.y/4)
@@ -105,21 +132,41 @@ export async function createFeatures(ctx) {
      shelves.push({mesh,far,center:mesh.boundingSphere.center.clone()})
     }
    }
-   surfaces(g,true);surfaces(detail,true)
-   await Promise.all([renderer.compileAsync(g,camera,scene),renderer.compileAsync(detail,camera,scene)])
+   surfaces(g,true)
+   await renderer.compileAsync(g,camera,scene)
    shelfTiers.push(...shelves);chairMeshes.push(...chairs)
-   furniture=g;base.add(detail)
-   const clear=space.add(detail,'juewen'),releaseGeometry=ownedRegion(detail),releaseFurniture=ownedRegion(g)
-   scene.add(g,contact);lastIndoor=performance.now();renderer.shadowMap.needsUpdate=true
-   releaseIndoor=()=>{
-    g.removeFromParent();detail.removeFromParent();contact.removeFromParent();clear?.()
-    releaseGeometry();releaseFurniture();chairMeshes.length=0;shelfTiers.length=0
-    for(const key of ['reading.glb','juewen.glb'])models.delete(key)
-    for(const [key,mat] of cutMaterials)if(!shellMaterials.has(mat))cutMaterials.delete(key)
-    furniture=null;pending=null;releaseIndoor=null;renderer.shadowMap.needsUpdate=true
+   furniture.add(g)
+   const dispose=ownedRegion(g),forget=takeMaterials(g)
+   record.release=()=>{
+    for(const row of shelves)shelfTiers.splice(shelfTiers.indexOf(row),1)
+    for(const chair of chairs)chairMeshes.splice(chairMeshes.indexOf(chair),1)
+    g.removeFromParent();dispose();forget();models.delete(file);floorRecords.delete(floor)
    }
-  }).catch(e=>{pending=null;throw e})
-  return pending
+   renderer.shadowMap.needsUpdate=true
+  }).catch(e=>{floorRecords.delete(floor);throw e})
+  return record.task
+ }
+ function ensure(floors=[0,1]){
+  lastIndoor=performance.now()
+  return Promise.all([ensureCore(),...floors.map(ensureFloor)])
+ }
+ let finishTask,releaseFinish,lastLibrary=0
+ function ensureLibrary(){
+  lastLibrary=performance.now()
+  if(!finishTask)finishTask=model('library-finish.glb').then(async root=>{
+   surfaces(root,true)
+   await renderer.compileAsync(root,camera,scene)
+   base.add(root)
+   const release=ownedRegion(root),mats=new Set()
+   root.traverse(o=>{if(o.isMesh)mats.add(o.material)})
+   releaseFinish=()=>{
+    root.removeFromParent();release();models.delete('library-finish.glb')
+    for(const [key,mat] of cutMaterials)if(mats.has(mat))cutMaterials.delete(key)
+    finishTask=null;releaseFinish=null;renderer.shadowMap.needsUpdate=true
+   }
+   renderer.shadowMap.needsUpdate=true
+  }).catch(e=>{finishTask=null;throw e})
+  return finishTask
  }
  function look(pair,fov=55){setPose(new T.Vector3(...pair[0]),new T.Vector3(...pair[1]),fov)}
  function resetPlanes(){
@@ -149,14 +196,26 @@ export async function createFeatures(ctx) {
  async function open(name,selectedSeat=null){
   const token=++state.revision
   const river=isRiver(name)
-  if(river?!riverPending:!furniture)status(river?'正在载入码头与赛艇…':'正在载入楼层与家具…')
-  try{await (river?ensureRiver():ensure())}catch(error){
+  if(river?!riverPending:!coreTask)status(river?'正在载入码头与赛艇…':'正在载入楼层与家具…')
+  const library=['二层图书馆','通景书架','阅读席','二层平切','纵剖面','去顶','完整建筑'].includes(name)
+  const finish=beginTransition(river?'river':library?'library':'floors',name,
+   river?'换一个角度，认识校园。':library?'正在开启一段阅读时光。':'正在展开厥文楼的三层空间。')
+  try{
+   if(river)await ensureRiver()
+   else{
+    const floors=levels[0]===name||['窗边休息','窗边桌椅','首层平切'].includes(name)?[0]
+      :['二层图书馆','阅读席','通景书架','二层平切'].includes(name)?[1]
+      :[levels[2],'篮架细部','三层平切'].includes(name)?[]:[0,1]
+    await ensure(floors)
+    if(library)await ensureLibrary()
+   }
+  }catch(error){
    if(token===state.revision){
     panel('资源载入中断',name);el('p','请检查网络连接后重试。',$('copy'))
-    action('重新载入',()=>open(name,selectedSeat));status('载入中断')
+    action('重新载入',()=>open(name,selectedSeat));action('返回上一画面',hidePanel);action('轻量导览',()=>location.assign('lite.html'));status('载入中断')
    }
    return
-  }
+  }finally{finish()}
   if(token!==state.revision)return
   dissolve();setMode('feature');current=name;state.room=name
   if(indoors(name)){
@@ -167,13 +226,13 @@ export async function createFeatures(ctx) {
    look(view,sitting?62:61);panel('厥文楼　/　'+['一层','二层','三层'][idx],name)
    el('p',sitting?'拖动画面环顾。':[
     '桌椅之间留出穿行的过道。点击一把椅子，可以就座环顾。',
-    '从书架中央的方窗向前看，几排阅览席和远端的日光落在同一条视线上。点击座椅可就座。',
+    '木色书架沿通道展开，窗边的长桌上设有银灰色供电架。点击座椅可就座。',
     '抬头可见木色格栅和悬吊篮架，沿边线可以步行到篮下。'
    ][idx],$('copy'))
    if(!sitting)action('在此步行',()=>enterWalk(views[levels[idx]],levels[idx]))
-   if(idx<2){action(idx===1?'窗边阅读席':'窗边休息',()=>open(idx===1?'阅读席':'窗边休息'));action(idx===1?'通景书架':'窗边桌椅',()=>open(idx===1?'通景书架':'窗边桌椅'));if(idx===1)climateButtons(false)}
+   if(idx<2){action(idx===1?'窗边阅读席':'窗边休息',()=>open(idx===1?'阅读席':'窗边休息'));action(idx===1?'书架近景':'窗边桌椅',()=>open(idx===1?'通景书架':'窗边桌椅'));if(idx===1)climateButtons(false)}
    else action('篮架细部',()=>open('篮架细部'))
-   floorMenu();el('p','楼层用途经项目作者确认。数量、坐席和楼梯位置为展示推定。',$('copy'),'source')
+   floorMenu();el('p','现行楼层用途经委托方确认。家具款式参考实景，数量及位置为估算。',$('copy'),'source')
   }else if(isRiver(name)){
    state.selected=null
    if(name==='水上巡游'&&/雨|雪/.test(env.getState().weather)){return open('雨后河岸')}
@@ -220,21 +279,29 @@ export async function createFeatures(ctx) {
   // The gate overlooks Juewen. Distance to the rotated footprint keeps its high
   // detail off the arrival screen and warms it before walking through a doorway.
   const p=camera.position,now=performance.now()
-  if(furniture){
+  if(isRiver(current)||p.distanceToSquared(center)<70**2)lastRiver=now
+  else if(releaseRiver&&now-lastRiver>45000)releaseRiver()
+  if(finishTask&&Math.hypot(p.x-67,p.z-90,p.y-6)<88)lastLibrary=now
+  else if(releaseFinish&&now-lastLibrary>45000)releaseFinish()
+  if(coreTask){
    if((current&&!isRiver(current))||Math.hypot(p.x-67,p.z-90,p.y-7)<100)lastIndoor=now
-   else if(now-lastIndoor>60000)releaseIndoor()
+   else if(releaseCore&&now-lastIndoor>45000&&[...floorRecords.values()].every(r=>r.release)){
+    for(const r of floorRecords.values())r.release()
+    releaseCore();renderer.shadowMap.needsUpdate=true
+   }
   }
-  if(p.y<24&&!pending&&now>=nextIndoorAttempt){
+  const nearFloor=p.y<4?0:p.y<8.65?1:2
+  if(p.y<24&&(!coreTask||(nearFloor<2&&!floorRecords.has(nearFloor)||nearFloor===1&&!finishTask))&&now>=nextIndoorAttempt){
    const dx=p.x-origin[0],dy=-p.z-origin[1],u=c*dx+s*dy,v=-s*dx+c*dy
    if(Math.hypot(Math.max(0,-u,u-74),Math.max(0,2-v,v-40))<9){
-    ensure().catch(()=>{nextIndoorAttempt=performance.now()+15000})
+    Promise.all([ensure(nearFloor===2?[]:[nearFloor]),nearFloor===1?ensureLibrary():null]).catch(()=>{nextIndoorAttempt=performance.now()+15000})
    }
   }
   if(!riverPending&&now>=nextRiverAttempt&&p.distanceToSquared(center)<38**2){
    ensureRiver().catch(()=>{nextRiverAttempt=performance.now()+15000})
   }
   for(const {mesh,far,center} of shelfTiers){const near=camera.position.distanceToSquared(center)<(mesh.visible?62:51)**2;mesh.visible=near;far.visible=!near}
-  if(furniture){const far=camera.position.distanceToSquared(localDir.set(67,7,90));furniture.visible=!sealed&&far<(furniture.visible?215:200)**2}
+  {const far=camera.position.distanceToSquared(localDir.set(67,7,90));furniture.visible=!sealed&&far<(furniture.visible?215:200)**2}
   if(current==='水上巡游'){
    if(/雨|雪/.test(env.getState().weather)){open('雨后河岸');return}
    if(!paused)cruise(dt)
@@ -259,5 +326,5 @@ export async function createFeatures(ctx) {
   if(pick.intersectObjects([...campus.districts.values()],true).some(h=>h.distance<hit.distance-.03&&!h.object.material.transparent))return false
   open('赛艇码头');return true
  }
- return {reflect,open,ensure,ensureRiver,leave,frame,pan,pickSeat,pickPier,levels,views,base,pier,boat,seats,get current(){return current}}
+ return {reflect,open,ensure,ensureLibrary,ensureRiver,leave,frame,pan,pickSeat,pickPier,levels,views,base,pier,boat,seats,get current(){return current}}
 }

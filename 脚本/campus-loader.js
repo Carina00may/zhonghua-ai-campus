@@ -5,8 +5,8 @@ export const compactDevice = matchMedia('(pointer:coarse)').matches || navigator
 const jobs = []
 let active = 0, interrupted = false
 function drain(){
- while (!document.hidden && !interrupted && active < (compactDevice ? 1 : 2) && jobs.length){
-  const run=jobs.shift()
+ while (!document.hidden && !interrupted && active < (compactDevice || navigator.connection?.saveData ? 1 : 2) && jobs.length){
+  const {run}=jobs.shift()
   active++
   run().finally(()=>{active--;drain()})
  }
@@ -15,9 +15,10 @@ export function pauseLoads(value){interrupted=value;drain()}
 document.addEventListener('visibilitychange',drain)
 export class GLTFLoader extends ThreeGLTFLoader {
  constructor(manager){super(manager);this.setMeshoptDecoder(MeshoptDecoder)}
- loadAsync(url,progress){
+ loadAsync(url,progress,priority=1){
   return new Promise((resolve,reject)=>{
-   jobs.push(async()=>{try{resolve(await super.loadAsync(url,progress))}catch(error){reject(error)}})
+   const run=async()=>{try{resolve(await super.loadAsync(url,progress))}catch(error){reject(error)}}
+   jobs.push({run,priority});jobs.sort((a,b)=>b.priority-a.priority)
    drain()
   })
  }

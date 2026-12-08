@@ -1,3 +1,4 @@
+import {beginTransition,showTransitionError} from './transitions.js'
 import * as T from 'three'
 import {makeVoice} from './voice.js'
 import {invitation} from './visit.js'
@@ -131,19 +132,26 @@ export function createStory({config,profile,tracks,records,letter,registration,b
  }
  async function preload(ch){
   if(!ch)return
-  const jobs=ch.buildings.filter(id=>['ZHC-001','ZHC-002','ZHC-003','ZHC-005','ZHC-008'].includes(id)).map(id=>campus.rooms7.ensure(id))
-  if(ch.buildings.includes('ZHC-004'))jobs.push(features.ensure())
-  if(ch.buildings.includes('RIVER'))jobs.push(features.ensureRiver())
+  const jobs=[]
+  for(const id of ch.buildings){
+   if(id==='ZHC-004'||!ch.rooms.some(room=>byId.get(id)?.rooms.includes(room)))continue
+   if(id.startsWith('ZHC-'))jobs.push(campus.ensureRoom(id),campus.rooms7.ensure(id))
+  }
+  const floors=features.levels.flatMap((room,index)=>ch.rooms.includes(room)?[index]:[])
+  if(floors.length)jobs.push(features.ensure(floors.filter(index=>index<2)))
+  if(floors.includes(1))jobs.push(features.ensureLibrary())
+  if(ch.rooms.some(room=>['赛艇码头','水上巡游'].includes(room)))jobs.push(features.ensureRiver())
   if(ch.enter.preloadTheatre)jobs.push(campus.loadTheatre())
   await Promise.all(jobs)
  }
  async function go(index){
   voice.stop();voice.unlock();const revision=++model.revision
   const ch=chapters[index];if(!ch)return
-  model.playing=false;setMode('story');hidePanel();panels();sound.unlock()
-  try{await preload(ch)}catch(e){if(revision===model.revision){free();$('feedback').textContent='章节资源未能载入，请重新进入故事。'}console.error(e);return}
+  model.playing=false;sound.unlock()
+  const finish=beginTransition(ch.id==='reading'?'library':ch.id==='theatre'?'theatre':'chapter',ch.title,'小知正在整理这一章的探索记录。')
+  try{await preload(ch)}catch{if(revision===model.revision)showTransitionError(ch.title,()=>go(index));return}finally{finish()}
   if(revision!==model.revision)return
-  dissolve();screen('story');model.index=index;model.shot=0;model.elapsed=0;model.observing=false;model.playing=true;lastHour=-1
+  setMode('story');hidePanel();panels();dissolve();screen('story');model.index=index;model.shot=0;model.elapsed=0;model.observing=false;model.playing=true;lastHour=-1
   environment.update(ch.environment);audio();music(ch.audio);records.save(ch.id);voice.start(shotVoice(ch,ch.shots[0]));voice.prime(chapters[index+1]&&shotVoice(chapters[index+1],chapters[index+1].shots[0]))
   fractions=ch.shots.map(s=>s.voiceId?Math.max(s.seconds,(tracks[s.voiceId]?.cues.at(-1)?.end||0)+.7):s.seconds);pins();sync();pose(ch.shots[0],0)
   if(!reduced)$('chapterCopy').animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:900})
