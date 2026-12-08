@@ -8,7 +8,7 @@
 
 第十六阶段逐一核对了 55 个公开全景场景。朱雀河码头换成可近看的蓝色浮筒，厥文楼书架保留贯通视线，元培楼和炎培楼增加实训工位。山峰剧场的舞台屏幕显示本项目自己的校园鸟瞰。打开 3D 校园时，线稿由实际校园外部网格投影生成。进入图书馆、剧场或码头时，再载入对应的细部。[码头实机画面](图集/Phase16/实时修改后-赛艇码头.jpg) · [机房实机画面](图集/Phase16/实时修改后-计算机房.jpg) · [舞台实机画面](图集/Phase16/实时修改后-观众厅.jpg)
 
-[本阶段验收与逐区差异](交付/第十六阶段验收.md) · [55 个全景站点索引](reference/720yun_scene_audit.json) · [在线比较小知三种声音](https://carina00may.github.io/zhonghua-ai-campus/audition/) · [学校 AI 特色资料依据](reference/学校AI特色来源.md)
+[本阶段验收与逐区差异](交付/第十六阶段验收.md) · [55 个全景站点索引](reference/720yun_scene_audit.json) · [当前公网实机截图](图集/Phase16/公网图书馆.jpg) · [在线比较小知三种声音](https://carina00may.github.io/zhonghua-ai-campus/audition/) · [学校 AI 特色资料依据](reference/学校AI特色来源.md)
 
 第十五阶段沿校园地块新建约 1.51 公里的通透围墙。主入口保留原校名牌和车行、人行通道，临河栏段降低。围墙、街沿及绿化可在 Blender 中独立编辑。[校门近景](图集/Phase15/校门.jpg) · [围墙转角](图集/Phase15/转角.jpg) · [外围道路](图集/Phase15/外围道路.jpg) · [公网导览界面](图集/Phase15/公网导览.jpg)
 
