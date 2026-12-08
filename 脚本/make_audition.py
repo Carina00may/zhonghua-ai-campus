@@ -1,6 +1,7 @@
 """Write a self-contained local audition list with playable relative AAC links."""
 from html import escape
 import json
+import shutil
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
@@ -59,4 +60,10 @@ button.onclick=()=>{if(continuous){list[index].pause();reset();return}
   if(index===list.length-1&&list[index].ended)index=0;
   continuous=true;button.textContent='暂停连续播放';play(index)};
 </script></html>"""
-(root / "资产/小知试听/试听.html").write_text(page)
+samples = root / "资产/小知试听"
+(samples / "试听.html").write_text(page)
+web = root / "实时/audition"
+web.mkdir(exist_ok=True)
+for direction in ("A.m4a", "B.m4a", "C.m4a"):
+    shutil.copyfile(samples / direction, web / direction)
+(web / "index.html").write_text(page.replace("../../实时/voice/", "../voice/"))

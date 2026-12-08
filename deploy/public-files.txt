@@ -176,3 +176,7 @@ reading-lounge.glb
 interior-ZHC-006.glb
 interior-ZHC-007.glb
 interior-ZHC-P15.glb
+audition/index.html
+audition/A.m4a
+audition/B.m4a
+audition/C.m4a
