@@ -75,6 +75,8 @@ for (const district of ['site','teaching','west','plaza','field','juewen-shell',
     const colour = mat.color.clone()
     if (/玻璃/.test(mat.name)) colour.set('#91afb2')
     else if (/朱雀河|池水/.test(mat.name)) colour.set('#68a3aa')
+    else if (mat.name === '17 场心草皮近景') colour.set('#4a6f36')
+    else if (mat.name === '17 跑道基面近景') colour.set('#597778')
     const threshold = district === 'field' || /地面|步道|铺装|小径/.test(mesh.name) ? .002 : .45
     const copies=district==='perimeter'&&mesh.isInstancedMesh?mesh.count:1
     for(let i=0;i<copies;i++){

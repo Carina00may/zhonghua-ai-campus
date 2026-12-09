@@ -1,0 +1,286 @@
+{
+  "clearance": [
+    {
+      "shot": "校门 · 双语铭牌",
+      "steps": 13,
+      "radius": 0.3,
+      "hits": [],
+      "blockedByRoomOrFurniture": []
+    },
+    {
+      "shot": "校门 · 双语铭牌",
+      "steps": 13,
+      "radius": 0.3,
+      "hits": [],
+      "blockedByRoomOrFurniture": []
+    },
+    {
+      "shot": "校门",
+      "steps": 150,
+      "radius": 0.3,
+      "hits": [],
+      "blockedByRoomOrFurniture": []
+    },
+    {
+      "shot": "校园全景",
+      "steps": 270,
+      "radius": 0.3,
+      "hits": [],
+      "blockedByRoomOrFurniture": []
+    },
+    {
+      "shot": "元培楼 · 草坪与柱廊",
+      "steps": 15,
+      "radius": 0.3,
+      "hits": [],
+      "blockedByRoomOrFurniture": []
+    },
+    {
+      "shot": "元培楼 · 宿舍侧长翼",
+      "steps": 28,
+      "radius": 0.3,
+      "hits": [],
+      "blockedByRoomOrFurniture": []
+    },
+    {
+      "shot": "翼间入口",
+      "steps": 13,
+      "radius": 0.3,
+      "hits": [],
+      "blockedByRoomOrFurniture": []
+    },
+    {
+      "shot": "二层图书馆",
+      "steps": 10,
+      "radius": 0.3,
+      "hits": [],
+      "blockedByRoomOrFurniture": []
+    },
+    {
+      "shot": "思危楼 · 公共活动厅",
+      "steps": 8,
+      "radius": 0.3,
+      "hits": [],
+      "blockedByRoomOrFurniture": []
+    },
+    {
+      "shot": "厥文楼 · 长檐",
+      "steps": 10,
+      "radius": 0.3,
+      "hits": [],
+      "blockedByRoomOrFurniture": []
+    },
+    {
+      "shot": "操场 · 弯道",
+      "steps": 42,
+      "radius": 0.3,
+      "hits": [],
+      "blockedByRoomOrFurniture": []
+    },
+    {
+      "shot": "三层篮球场",
+      "steps": 10,
+      "radius": 0.3,
+      "hits": [],
+      "blockedByRoomOrFurniture": []
+    },
+    {
+      "shot": "赛艇器材",
+      "steps": 5,
+      "radius": 0.3,
+      "hits": [],
+      "blockedByRoomOrFurniture": []
+    },
+    {
+      "shot": "起孟楼 · 绿色桁架",
+      "steps": 15,
+      "radius": 0.3,
+      "hits": [],
+      "blockedByRoomOrFurniture": []
+    },
+    {
+      "shot": "餐厅 · 窗边席位",
+      "steps": 5,
+      "radius": 0.3,
+      "hits": [],
+      "blockedByRoomOrFurniture": []
+    },
+    {
+      "shot": "朱雀河 · 桥畔",
+      "steps": 52,
+      "radius": 0.3,
+      "hits": [],
+      "blockedByRoomOrFurniture": []
+    },
+    {
+      "shot": "一层休闲厅",
+      "steps": 10,
+      "radius": 0.3,
+      "hits": [],
+      "blockedByRoomOrFurniture": []
+    },
+    {
+      "shot": "山峰剧场 · 悬挑前厅",
+      "steps": 18,
+      "radius": 0.3,
+      "hits": [],
+      "blockedByRoomOrFurniture": []
+    },
+    {
+      "shot": "剧场 · 门厅",
+      "steps": 7,
+      "radius": 0.3,
+      "hits": [],
+      "blockedByRoomOrFurniture": []
+    },
+    {
+      "shot": "观众厅 · 面向舞台",
+      "steps": 4,
+      "radius": 0.3,
+      "hits": [],
+      "blockedByRoomOrFurniture": []
+    },
+    {
+      "shot": "山峰剧场 · 夕照",
+      "steps": 258,
+      "radius": 0.3,
+      "hits": [],
+      "blockedByRoomOrFurniture": []
+    },
+    {
+      "shot": "朱雀河 · 从水面回望",
+      "steps": 152,
+      "radius": 0.3,
+      "hits": [],
+      "blockedByRoomOrFurniture": []
+    },
+    {
+      "shot": "蓝调 · 河岸回望",
+      "steps": 483,
+      "radius": 0.3,
+      "hits": [],
+      "blockedByRoomOrFurniture": []
+    }
+  ],
+  "geometry": {
+    "floors": [
+      {
+        "name": "一层休闲厅",
+        "support": 0.18000000715255737,
+        "expected": 0.18,
+        "clear": true
+      },
+      {
+        "name": "二层图书馆",
+        "support": 4.199999809265137,
+        "expected": 4.2,
+        "clear": true
+      },
+      {
+        "name": "三层篮球场",
+        "support": 8.663999557495117,
+        "expected": 8.65,
+        "clear": true
+      }
+    ],
+    "stairs": [
+      {
+        "height": 2.190000057220459,
+        "remaining": 0
+      },
+      {
+        "height": 2.190000057220459,
+        "remaining": 0.025000000000025474
+      },
+      {
+        "height": 4.199999809265137,
+        "remaining": 0.02505387906003233
+      },
+      {
+        "height": 4.199999809265137,
+        "remaining": 0.0250255625285482
+      },
+      {
+        "height": 6.425000190734863,
+        "remaining": 0.024787187870233502
+      },
+      {
+        "height": 6.425000190734863,
+        "remaining": 0.025023775861753316
+      },
+      {
+        "height": 8.649999618530273,
+        "remaining": 0.024790038898618263
+      }
+    ],
+    "stairPass": true,
+    "furnitureBlocked": 284,
+    "furnitureCount": 284,
+    "cameras": [
+      {
+        "name": "完整建筑",
+        "hits": 0
+      },
+      {
+        "name": "一层休闲厅",
+        "hits": 0
+      },
+      {
+        "name": "窗边桌椅",
+        "hits": 0
+      },
+      {
+        "name": "二层图书馆",
+        "hits": 0
+      },
+      {
+        "name": "阅读席",
+        "hits": 0
+      },
+      {
+        "name": "通景书架",
+        "hits": 0
+      },
+      {
+        "name": "三层篮球场",
+        "hits": 0
+      },
+      {
+        "name": "篮架细部",
+        "hits": 0
+      },
+      {
+        "name": "去顶",
+        "hits": 0
+      },
+      {
+        "name": "纵剖面",
+        "hits": 0
+      },
+      {
+        "name": "纸上光影",
+        "hits": 0
+      },
+      {
+        "name": "赛艇码头",
+        "hits": 0
+      },
+      {
+        "name": "赛艇器材",
+        "hits": 0
+      },
+      {
+        "name": "朱雀河",
+        "hits": 0
+      },
+      {
+        "name": "雨后河岸",
+        "hits": 0
+      }
+    ],
+    "minimumBankMargin": 4.483859223715996,
+    "pathHullSamples": 2046
+  },
+  "hallStools": 15,
+  "blocked": 15
+}

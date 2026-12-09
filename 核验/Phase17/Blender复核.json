@@ -1,0 +1,27 @@
+{
+  "cameras": [
+    "17 对照 · 厥文楼屋面",
+    "17 对照 · 炎培楼屋面",
+    "17 对照 · 泳池",
+    "17 对照 · 休闲厅",
+    "17 对照 · 篮球场",
+    "17 对照 · 图书馆静音舱",
+    "17 对照 · 运动场"
+  ],
+  "modelObjects": 9527,
+  "poolOpenings": 5,
+  "solidPiersTested": 4,
+  "centralWellTest": "clear",
+  "roofAndFloorNames": [
+    "ZHC-003 · 屋面层",
+    "ZHC-003 | 补全餐厅楼板"
+  ],
+  "endWallSlits": 2,
+  "sportsUVSurfaces": 2,
+  "collisionExcludedRoofGroups": 18,
+  "linksToOtherBlendFiles": 0,
+  "packedImages": 24,
+  "unpackedUsedImages": [],
+  "missingImages": [],
+  "loungeLightStrips": 24
+}

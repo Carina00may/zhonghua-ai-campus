@@ -100,13 +100,13 @@ export async function createCampus(renderer,overview,onRegion,validBuildingIds){
     applyFinish(m,finishes)
     for(const tex of [m.map,m.normalMap,m.roughnessMap,m.metalnessMap])if(tex){tex.anisotropy=Math.min(tex===m.map?8:4,renderer.capabilities.getMaxAnisotropy());tex.generateMipmaps=true;tex.minFilter=T.LinearMipmapLinearFilter}
     if(m.normalMap)m.normalScale.multiplyScalar(.67)
-    if(/玻璃/.test(m.name)){const tinted=/淡青/.test(m.name);m.roughness=tinted?.16:.10;m.metalness=.035;m.color.setRGB(tinted?.25:.46,tinted?.38:.54,tinted?.36:.51);m.envMapIntensity=tinted?1.0:.87;m.transparent=true;m.opacity=tinted?.31:.235;m.depthWrite=false;m.side=T.FrontSide;rooms7.shade(m,true)}
+    if(/玻璃/.test(m.name)){if(m.transmission)m.transmission=0;const tinted=/淡青/.test(m.name);m.roughness=tinted?.16:.10;m.metalness=.035;m.color.setRGB(tinted?.25:.46,tinted?.38:.54,tinted?.36:.51);m.envMapIntensity=tinted?1.0:.87;m.transparent=true;m.opacity=tinted?.31:.235;m.depthWrite=false;m.side=T.FrontSide;rooms7.shade(m,true)}
     if(k==='theatre'&&/座椅软包/.test(m.name)){m.roughness=.94;m.metalness=0;m.envMapIntensity=.35}
     if(k.startsWith('interior-')||/公共空间地坪|室内暖白|木面|哑光灰|软包|吸声|思危厅|餐厅抛光/.test(m.name))rooms7.shade(m)
     // Both water surfaces have a static, shallow bed. Avoid rendering the campus a second time for refraction.
-    if(/朱雀河|T3 池水/.test(m.name))m.transmission=0
+    if(/朱雀河|池水/.test(m.name))m.transmission=0
     if(/朱雀河/.test(m.name)){m.roughness=.22;m.metalness=.28;m.envMapIntensity=.84}
-    if(/T3 池水/.test(m.name)){m.transparent=true;m.opacity=.56;m.depthWrite=false}
+    if(/池水/.test(m.name)){m.transparent=true;m.opacity=.27;m.depthWrite=false;m.side=T.FrontSide}
    }
    climate.bind(o,k)
    if(m.transparent)o.renderOrder=/玻璃/.test(m.name)?3:2

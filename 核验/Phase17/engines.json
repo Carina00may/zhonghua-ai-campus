@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Firefox",
+    "browser": "153.0",
+    "errors": [],
+    "mode": "3D",
+    "library": true
+  },
+  {
+    "name": "WebKit",
+    "browser": "26.5",
+    "errors": [],
+    "mode": "3D",
+    "library": true
+  }
+]

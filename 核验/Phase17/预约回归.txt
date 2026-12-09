@@ -1,0 +1,40 @@
+test_ambiguous_delivery_past_dedup_window (test_sync.WorkerTest) ... WARNING:root:sync job=2 kind=notice code=transport_or_invalid_response
+WARNING:root:sync job=2 kind=notice code=delivery_unknown_review_required
+ok
+test_delete_after_remote_commit_before_receipt (test_sync.WorkerTest) ... WARNING:root:sync job=1 kind=create code=transport_or_invalid_response
+WARNING:root:sync job=2 kind=notice code=waiting_for_sheet
+ok
+test_due_reminders_and_cancellation (test_sync.WorkerTest) ... ok
+test_failures_restart_and_uncertain_deduplication (test_sync.WorkerTest) ... WARNING:root:sync job=1 kind=create code=api_1254290
+WARNING:root:sync job=2 kind=notice code=waiting_for_sheet
+WARNING:root:sync job=1 kind=create code=transport_or_invalid_response
+WARNING:root:sync job=2 kind=notice code=waiting_for_sheet
+WARNING:root:sync job=2 kind=notice code=transport_or_invalid_response
+ok
+test_free_form_to_private_table_and_notice (test_sync.WorkerTest) ... ok
+test_privacy_gate_and_unsent_when_disabled (test_sync.WorkerTest) ... WARNING:root:sync job=1 kind=create code=sharing_must_be_closed
+ok
+test_provision_empty_private_table_and_check_schema (test_sync.WorkerTest) ... ok
+test_rollback_and_destination_change_guard (test_sync.WorkerTest) ... ok
+test_sheet_cancel_while_reminder_pending (test_sync.WorkerTest) ... ok
+test_sheet_owner_import_no_echo_and_invalid_assignment (test_sync.WorkerTest) ... WARNING:root:sync followup code=unknown_assignee
+ok
+test_submit_sync_notify_correct_delete (test_sync.WorkerTest) ... WARNING:root:sync job=4 kind=delete code=api_1254290
+ok
+test_db_failure (test_visits.Visits) ... ERROR:app:service error IntegrityError
+ok
+test_follow_revoke_erase (test_visits.Visits) ... ok
+test_free_time_and_challenge_reuse (test_visits.Visits) ... ok
+test_mfa_replay_and_erased_restore (test_visits.Visits) ... ok
+test_persist_and_atomic_retry (test_visits.Visits) ... ok
+test_production_intent_without_calendar (test_visits.Visits) ... ok
+test_restore_and_expiry (test_visits.Visits) ... ok
+test_shutdown_and_permissions (test_visits.Visits) ... ok
+test_submit_rate_limit (test_visits.Visits) ... ok
+test_survey_and_production_gate (test_visits.Visits) ... ok
+test_validation (test_visits.Visits) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 4.273s
+
+OK

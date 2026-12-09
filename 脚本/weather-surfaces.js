@@ -43,6 +43,7 @@ export function surfaceWeather(uniforms){
   const sward=mname==='P2 草坪',pavers=/板铺步道|广场灰砖|门前细缝灰石板/.test(mname)
   const pavement=/沥青|板铺步道|扇弧小料石|广场灰砖|门前细缝灰石板|扇形石铺/.test(mname)
   const stone=/混凝土|矿物墙面|水平石材|屋面|教学楼砂色|暖砂色露骨料|墙体/.test(mname)
+  const pool=mname==='17 池水'
   const polished=/公共空间地坪|抛光|前厅浅石面|餐厅楼板|公共地面细粒石|枫木拼板/.test(mname)
   const aggregate=/抛光水磨石|公共地面细粒石|公共空间地坪|餐厅楼板|暖砂色露骨料|粗磨花岗石|教学楼砂色|校门 · 浅灰清水|15 细骨料/.test(mname)
   const auditorium=/炭灰座椅软包|反声顶浅色面|厅壁哑光灰|舞台与阶梯木面|舞台深色/.test(mname)
@@ -72,7 +73,7 @@ export function surfaceWeather(uniforms){
      transformed.x+=nearWind*eWind*${twig?'.009':decid?'.022':'.068'}*pow(clamp(position.y+${reed?'1.0':'0.0'},0.,1.),2.)*(sin(phase+eClock*1.43)+.28*sin(phase*2.13+eClock*2.31));
      ${decid?'transformed=leafCenter+(transformed-leafCenter)*mix('+ (avenueLeaf?'1.0':'1.77') +',.09,smoothstep(.0,.96,eWinter));':''}`:''}
     #include <project_vertex>`)
-   shader.fragmentShader=`${vertexAccess?'varying float fAccess;':''}${localBuilding?'uniform highp sampler3D localSky;':''}varying vec3 wPosition; uniform float eClock,eWind,eWet,eRain,eSnow,eNight,eWinter,eWater;uniform vec3 eLeaf,eGrass,eWake; ${water?'uniform sampler2D riverImage; uniform float riverMix; uniform mat4 riverProjection;':''}${polished?'uniform sampler2D floorImage;uniform mat4 floorProjection;uniform float floorHeight,floorAmount;':''}${glass?'uniform sampler2D facadeMap;uniform mat4 facadeMatrix;uniform vec4 facadePlane;uniform float facadeMix;':''}uniform sampler2D swardField,mineralTile;uniform sampler2D roofMap,groundContext,swardMap,gateContact; uniform highp sampler3D skyAccess; uniform float eAutumn;\n`+noise+shader.fragmentShader
+   shader.fragmentShader=`${vertexAccess?'varying float fAccess;':''}${localBuilding?'uniform highp sampler3D localSky;':''}varying vec3 wPosition; uniform float eClock,eWind,eWet,eRain,eSnow,eNight,eWinter,eWater;uniform vec3 eLeaf,eGrass,eWake; ${water?'uniform sampler2D riverImage; uniform float riverMix; uniform mat4 riverProjection;':''}${polished||pool?'uniform sampler2D floorImage;uniform mat4 floorProjection;uniform float floorHeight,floorAmount;':''}${glass?'uniform sampler2D facadeMap;uniform mat4 facadeMatrix;uniform vec4 facadePlane;uniform float facadeMix;':''}uniform sampler2D swardField,mineralTile;uniform sampler2D roofMap,groundContext,swardMap,gateContact; uniform highp sampler3D skyAccess; uniform float eAutumn;\n`+noise+shader.fragmentShader
    shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
     float outsideRoof=texture2D(roofMap,(wPosition.xz+vec2(320.,280.))/640.).r*42.5;
     float exposed=smoothstep(-.8,.0,wPosition.y-outsideRoof);
@@ -190,6 +191,16 @@ export function surfaceWeather(uniforms){
     outgoingLight=mix(outgoingLight,textureCubeUV(envMap,reflectDir,.17).rgb*(.09+.55*(1.-eNight)),puddle*.40*(1.-clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.)));
     #endif
     #include <opaque_fragment>`)
+   if(pool)shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`float angle=pow(1.-abs(dot(normal,normalize(vViewPosition))),2.);
+    if(floorAmount>.5&&abs(floorHeight-.085)<.01){
+     vec4 reflected=floorProjection*vec4(wPosition,1.);
+     vec2 uv=reflected.xy/max(.01,reflected.w)*.5+.5;
+     uv+=.0016*vec2(sin(wPosition.x*3.+eClock*.73),cos(wPosition.z*2.3-eClock*.56));
+     float bounds=smoothstep(.0,.035,min(min(uv.x,uv.y),min(1.-uv.x,1.-uv.y)));
+     outgoingLight=mix(outgoingLight,texture2D(floorImage,clamp(uv,.003,.997)).rgb,bounds*(.22+.72*angle));
+    }
+    diffuseColor.a=.20+.48*angle;
+    #include <opaque_fragment>`)
    if(polished)shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`vec3 floorN=inverseTransformDirection(normal,viewMatrix);
     if(floorAmount>.5&&floorN.y>.76&&abs(wPosition.y-floorHeight)<.16){
      vec4 pClip=floorProjection*vec4(wPosition,1.);vec2 pUV=pClip.xy/max(.01,pClip.w)*.5+.5;
@@ -198,7 +209,7 @@ export function surfaceWeather(uniforms){
      vec2 radius=vec2(.0035,.007)*(1.+roughnessFactor*1.6);
      vec3 reflected=texture2D(floorImage,clamp(pUV,.002,.998)).rgb*.36;
      reflected+=.16*(texture2D(floorImage,clamp(pUV+radius,.002,.998)).rgb+texture2D(floorImage,clamp(pUV-radius,.002,.998)).rgb+texture2D(floorImage,clamp(pUV+vec2(-radius.x,radius.y),.002,.998)).rgb+texture2D(floorImage,clamp(pUV+vec2(radius.x,-radius.y),.002,.998)).rgb);
-     outgoingLight=mix(outgoingLight,reflected*vec3(.89,.90,.88),bounds*(${court?'.019+.12':'.038+.21'}*glancing));
+     outgoingLight=mix(outgoingLight,reflected*vec3(.89,.90,.88),bounds*(${court?'.045+.43':'.038+.21'}*glancing));
     }
     #include <opaque_fragment>`)
    if(water)shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`float nearBank=smoothstep(14.,23.,abs(wPosition.z-(-145.4+.089*wPosition.x)));
@@ -216,7 +227,7 @@ export function surfaceWeather(uniforms){
     outgoingLight=mix(outgoingLight,vec3(.09,.15,.105)*(.22+.78*(1.-eNight)),nearBank*.22);
     #include <opaque_fragment>`)
   }
-  m.customProgramCacheKey=()=>key+['weather12',reed,auditorium,aggregate,court,vertexAccess,localBuilding,polished,panel,asphalt,avenueLeaf,sward,pavers,plant,decid,twig,glass,water,grass,pavement,stone,wood,fabric,metal].join(':');m.needsUpdate=true
+  m.customProgramCacheKey=()=>key+['weather12',reed,auditorium,aggregate,court,vertexAccess,localBuilding,polished,pool,panel,asphalt,avenueLeaf,sward,pavers,plant,decid,twig,glass,water,grass,pavement,stone,wood,fabric,metal].join(':');m.needsUpdate=true
  }
  return {bind,materials,noise}
 }

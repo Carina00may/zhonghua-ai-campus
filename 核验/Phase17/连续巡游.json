@@ -1,0 +1,163 @@
+{
+  "chrome": "159.0.8154.58",
+  "targetMinutes": 3,
+  "samples": [
+    {
+      "sec": 20.036,
+      "continuousSeconds": 20.036,
+      "view": "二层图书馆",
+      "heap": 291122471,
+      "geometries": 392,
+      "textures": 31,
+      "calls": 433,
+      "frame": 230,
+      "lost": false
+    },
+    {
+      "sec": 32.681,
+      "continuousSeconds": 32.681,
+      "view": "三层篮球场",
+      "heap": 285885581,
+      "geometries": 438,
+      "textures": 30,
+      "calls": 430,
+      "frame": 353,
+      "lost": false
+    },
+    {
+      "sec": 49.111,
+      "continuousSeconds": 49.111,
+      "view": "水上巡游",
+      "heap": 298428222,
+      "geometries": 507,
+      "textures": 38,
+      "calls": 1732,
+      "frame": 469,
+      "lost": false
+    },
+    {
+      "sec": 67.086,
+      "continuousSeconds": 67.086,
+      "view": "观众厅",
+      "heap": 298982978,
+      "geometries": 531,
+      "textures": 45,
+      "calls": 35,
+      "frame": 739,
+      "lost": false
+    },
+    {
+      "sec": 78.166,
+      "continuousSeconds": 78.166,
+      "view": "起孟楼",
+      "heap": 302448731,
+      "geometries": 521,
+      "textures": 43,
+      "calls": 243,
+      "frame": 979,
+      "lost": false
+    },
+    {
+      "sec": 89.305,
+      "continuousSeconds": 89.305,
+      "view": "自由探索",
+      "heap": 279294624,
+      "geometries": 521,
+      "textures": 43,
+      "calls": 2050,
+      "frame": 1209,
+      "lost": false
+    },
+    {
+      "sec": 101.891,
+      "continuousSeconds": 101.891,
+      "view": "故事",
+      "heap": 304108137,
+      "geometries": 523,
+      "textures": 43,
+      "calls": 1498,
+      "frame": 1447,
+      "lost": false,
+      "postGC": 29788076
+    },
+    {
+      "sec": 117.218,
+      "continuousSeconds": 117.218,
+      "view": "二层图书馆",
+      "heap": 299863422,
+      "geometries": 538,
+      "textures": 44,
+      "calls": 434,
+      "frame": 1862,
+      "lost": false
+    },
+    {
+      "sec": 129.03,
+      "continuousSeconds": 129.03,
+      "view": "三层篮球场",
+      "heap": 299137306,
+      "geometries": 529,
+      "textures": 45,
+      "calls": 431,
+      "frame": 2147,
+      "lost": false
+    },
+    {
+      "sec": 141.419,
+      "continuousSeconds": 141.419,
+      "view": "水上巡游",
+      "heap": 314728905,
+      "geometries": 536,
+      "textures": 46,
+      "calls": 1720,
+      "frame": 2298,
+      "lost": false
+    },
+    {
+      "sec": 151.921,
+      "continuousSeconds": 151.921,
+      "view": "观众厅",
+      "heap": 307871071,
+      "geometries": 536,
+      "textures": 44,
+      "calls": 36,
+      "frame": 2579,
+      "lost": false
+    },
+    {
+      "sec": 162.635,
+      "continuousSeconds": 162.635,
+      "view": "起孟楼",
+      "heap": 305272874,
+      "geometries": 551,
+      "textures": 45,
+      "calls": 249,
+      "frame": 2809,
+      "lost": false
+    },
+    {
+      "sec": 174.991,
+      "continuousSeconds": 174.991,
+      "view": "自由探索",
+      "heap": 330446351,
+      "geometries": 526,
+      "textures": 44,
+      "calls": 2010,
+      "frame": 2968,
+      "lost": false
+    },
+    {
+      "sec": 186.172,
+      "continuousSeconds": 186.172,
+      "view": "故事",
+      "heap": 307193546,
+      "geometries": 551,
+      "textures": 43,
+      "calls": 544,
+      "frame": 3442,
+      "lost": false,
+      "postGC": 30883224
+    }
+  ],
+  "errors": []
+}

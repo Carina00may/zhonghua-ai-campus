@@ -1,0 +1,41 @@
+{
+  "chrome": "159.0.8154.58",
+  "firstFloorIsolated": true,
+  "pendingCameraHeld": true,
+  "lastSelectionWon": true,
+  "rooms": [
+    "计算机房",
+    "工业互联网实训室"
+  ],
+  "requests": [
+    "overview.glb",
+    "site.glb",
+    "entrance.glb",
+    "field.glb",
+    "forecourt.glb",
+    "perimeter.glb",
+    "turf.glb",
+    "juewen-shell.glb",
+    "river-ends.glb",
+    "ZHI-01.glb",
+    "teaching.glb",
+    "lawn-sign.glb",
+    "家具轮廓.glb",
+    "juewen.glb",
+    "reading-lounge.glb",
+    "plaza.glb",
+    "planting.glb",
+    "reading-library.glb",
+    "avenue.glb",
+    "细部12.glb",
+    "library-finish.glb",
+    "近景安装件.glb",
+    "west.glb",
+    "interior-ZHC-005.glb",
+    "interior-ZHC-005-study.glb",
+    "interior-ZHC-001.glb",
+    "interior-ZHC-001-study.glb",
+    "公共家具.glb"
+  ],
+  "errors": []
+}

@@ -1,0 +1,214 @@
+{
+  "buildings": [
+    {
+      "id": "ZHC-001",
+      "name": "元培楼",
+      "detected": "ZHC-001"
+    },
+    {
+      "id": "ZHC-002",
+      "name": "思危楼",
+      "detected": "ZHC-002"
+    },
+    {
+      "id": "ZHC-003",
+      "name": "起孟楼",
+      "detected": "ZHC-003"
+    },
+    {
+      "id": "ZHC-004",
+      "name": "厥文楼",
+      "detected": "ZHC-004"
+    },
+    {
+      "id": "ZHC-005",
+      "name": "炎培楼",
+      "detected": "ZHC-005"
+    },
+    {
+      "id": "ZHC-006",
+      "name": "芒种楼",
+      "detected": "ZHC-006"
+    },
+    {
+      "id": "ZHC-007",
+      "name": "谷雨楼",
+      "detected": "ZHC-007"
+    },
+    {
+      "id": "ZHC-008",
+      "name": "山峰剧场",
+      "detected": "ZHC-008"
+    },
+    {
+      "id": "ZHC-009",
+      "name": "操场",
+      "detected": "ZHC-009"
+    },
+    {
+      "id": "ZHC-P15",
+      "name": "西段公寓乙（楼名待核）",
+      "detected": "ZHC-P15"
+    }
+  ],
+  "questions": [
+    {
+      "query": "思危楼每层有什么",
+      "answer": "思危楼是学生活动中心。站在它的首层公共活动厅，可以看到通向楼上的外梯与连桥。"
+    },
+    {
+      "query": "思诚楼篮球场",
+      "answer": "思危楼 · 学生活动中心。通透的公共厅把庭院和活动场地连在同一视线上。外梯与连桥在玻璃界面前交叠。 首层公共活动厅"
+    },
+    {
+      "query": "如如楼",
+      "answer": "厥文楼 · 学生文体中心。跑道旁的长檐下，V 形支柱沿立面排开。一层为设有多组桌椅的公共休闲区，二层是图书馆，三层是篮球场。 公共休闲厅、图书馆和室内篮球场。楼层可独立参观。"
+    },
+    {
+      "query": "厥文楼每层有什么",
+      "answer": "厥文楼是学生文体中心。一层是设有多组桌椅的公共休闲空间，二层是图书馆，三层是篮球场。可以从特色体验切换楼层。"
+    },
+    {
+      "query": "思危楼和厥文楼有什么区别",
+      "answer": "思危楼是学生活动中心。首层公共活动厅 厥文楼是学生文体中心。公共休闲厅、图书馆和室内篮球场。楼层可独立参观。"
+    }
+  ],
+  "shots": [
+    {
+      "chapterIndex": 3,
+      "index": 0,
+      "buildingId": "ZHC-002",
+      "label": "思危楼 · 公共活动厅",
+      "caption": "这里是思危楼，学生活动中心。你看，公共活动厅外的连桥，像不像一条空中的走廊？",
+      "pins": [],
+      "audio": "discovery-1.m4a",
+      "currentTime": 1.419699
+    },
+    {
+      "chapterIndex": 3,
+      "index": 1,
+      "buildingId": "ZHC-004",
+      "label": "厥文楼 · 长檐",
+      "caption": "现在来到厥文楼。长长的屋檐下面，斜柱一对一对排开。",
+      "pins": [
+        "ZHC-004"
+      ],
+      "audio": "discovery-2.m4a",
+      "currentTime": 1.198985
+    },
+    {
+      "chapterIndex": 3,
+      "index": 2,
+      "buildingId": "ZHC-009",
+      "label": "操场 · 弯道",
+      "caption": "这里是操场。我的视线沿着弯道，绕过了草地。",
+      "pins": [
+        "ZHC-009"
+      ],
+      "audio": "discovery-3.m4a",
+      "currentTime": 1.049317
+    },
+    {
+      "chapterIndex": 3,
+      "index": 3,
+      "buildingId": "ZHC-004",
+      "label": "厥文楼 · 三层篮球场",
+      "caption": "再去厥文楼三层看看。球场就在这里，楼下是图书馆。",
+      "pins": [
+        "ZHC-004"
+      ],
+      "audio": "discovery-4.m4a",
+      "currentTime": 1.334108
+    },
+    {
+      "chapterIndex": 3,
+      "index": 4,
+      "buildingId": "RIVER",
+      "label": "朱雀河 · 赛艇器材",
+      "caption": "朱雀河到了。沿岸这片蓝色，是一块块浮筒拼起来的。我们去水面上看看吧。",
+      "pins": [],
+      "audio": "discovery-5.m4a",
+      "currentTime": 2.216202
+    },
+    {
+      "chapterIndex": 4,
+      "index": 0,
+      "buildingId": "ZHC-003",
+      "label": "起孟楼 · 绿色桁架",
+      "caption": "我们来到起孟楼。绿色桁架跨过玻璃立面，餐厅和游泳馆都在这栋楼里。",
+      "pins": [
+        "ZHC-003"
+      ],
+      "audio": "everyday-1.m4a",
+      "currentTime": 2.808739
+    },
+    {
+      "chapterIndex": 4,
+      "index": 1,
+      "buildingId": "ZHC-003",
+      "label": "起孟楼 · 窗边席位",
+      "caption": "坐到餐厅窗边，你会选靠近朋友的位子，还是留给风景的位子？",
+      "pins": [],
+      "audio": "everyday-2.m4a",
+      "currentTime": 1.106735
+    },
+    {
+      "chapterIndex": 4,
+      "index": 2,
+      "buildingId": "RIVER",
+      "label": "朱雀河 · 桥畔",
+      "caption": "从桥边看朱雀河，岸上的树没有动，水里的倒影怎么一直在摇？",
+      "pins": [],
+      "audio": "everyday-3.m4a",
+      "currentTime": 1.008059
+    },
+    {
+      "chapterIndex": 4,
+      "index": 3,
+      "buildingId": "ZHC-004",
+      "label": "厥文楼 · 一层休闲厅",
+      "caption": "这一站是厥文楼的一层。老师和同学可以在这些桌椅间歇歇脚。",
+      "pins": [
+        "ZHC-004"
+      ],
+      "audio": "everyday-4.m4a",
+      "currentTime": 1.021983
+    },
+    {
+      "chapterIndex": 5,
+      "index": 0,
+      "buildingId": "ZHC-008",
+      "label": "山峰剧场 · 悬挑前厅",
+      "caption": "这里是山峰剧场。你看，前厅在悬挑下展开。",
+      "pins": [
+        "ZHC-008"
+      ],
+      "audio": "theatre-1.m4a",
+      "currentTime": 1.00928
+    },
+    {
+      "chapterIndex": 5,
+      "index": 1,
+      "buildingId": "ZHC-008",
+      "label": "山峰剧场 · 门厅",
+      "caption": "穿过前厅，我把脚步放慢。接下来，我们就要走进观众厅了。",
+      "pins": [],
+      "audio": "theatre-2.m4a",
+      "currentTime": 1.010323
+    },
+    {
+      "chapterIndex": 5,
+      "index": 2,
+      "buildingId": "ZHC-008",
+      "label": "山峰剧场 · 面向舞台",
+      "caption": "从这一排座位看去，舞台上的光像一扇窗。如果交给你，你会让什么故事在这里开场？",
+      "pins": [
+        "ZHC-008"
+      ],
+      "audio": "theatre-3.m4a",
+      "currentTime": 1.011612
+    }
+  ],
+  "errors": [],
+  "routeLength": 200.48105346506975
+}

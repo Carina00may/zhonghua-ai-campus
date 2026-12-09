@@ -33,6 +33,11 @@ export async function createFeatures(ctx) {
     const roof=/Roof|L3_线灯/.test(o.name),key=o.material.uuid+roof
     if(!cutMaterials.has(key)){
      const m=o.material.clone();applyFinish(m,campus.finishes);m.clippingPlanes=[roof?campus.juewenRoof:plane,campus.juewenBottom];m.clipShadows=true
+     if(/玻璃/.test(m.name) && m.transmission>0){
+      // Tinted panes use the same environment reflection as the building façade.
+      m.transmission=0;m.transparent=true;m.opacity=.24;m.roughness=.12
+      m.metalness=.035;m.color.setRGB(.42,.50,.52)
+     }
      m.side=m.transparent?T.DoubleSide:m.side
      campus.rooms7.shade(m);cutMaterials.set(key,m)
     }
@@ -45,6 +50,9 @@ export async function createFeatures(ctx) {
   root.updateMatrixWorld(true)
  }
  surfaces(base,true);space.add(base,'juewen')
+ // Four structural meshes also ship with the streamed exterior for the distant view.
+ const sharedShell=[]
+ shell.traverse(o=>{if(o.isMesh && o.name.startsWith('ZHC-004'))sharedShell.push(o)})
  let riverPending,releaseRiver,lastRiver=0
  function ensureRiver(){
   lastRiver=performance.now()
@@ -225,8 +233,8 @@ export async function createFeatures(ctx) {
    const view=sitting?(selectedSeat||seats[idx][1]):views[name]
    look(view,sitting?62:61);panel('厥文楼　/　'+['一层','二层','三层'][idx],name)
    el('p',sitting?'拖动画面环顾。':[
-    '桌椅之间留出穿行的过道。点击一把椅子，可以就座环顾。',
-    '木色书架沿通道展开，窗边的长桌上设有银灰色供电架。点击座椅可就座。',
+    '窗边是圆桌，厅内的长方桌配木背钢管椅。点击椅子可以就座环顾。',
+    '书架外侧设有灰色静音舱，阅读长桌上方是银灰色供电架。点击座椅可就座。',
     '抬头可见木色格栅和悬吊篮架，沿边线可以步行到篮下。'
    ][idx],$('copy'))
    if(!sitting)action('在此步行',()=>enterWalk(views[levels[idx]],levels[idx]))
@@ -276,6 +284,7 @@ export async function createFeatures(ctx) {
  const pi=Math.PI
  let nextIndoorAttempt=0,nextRiverAttempt=0
  function frame(dt,sealed){
+  for(const mesh of sharedShell)mesh.visible=!campus.districts.has('plaza')
   // The gate overlooks Juewen. Distance to the rotated footprint keeps its high
   // detail off the arrival screen and warms it before walking through a doorway.
   const p=camera.position,now=performance.now()

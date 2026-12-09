@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Chrome-桌面",
+    "engine": "159.0.8154.58",
+    "width": 1360,
+    "height": 800,
+    "firstOperableMs": 158,
+    "jsErrors": [],
+    "failedHTTP": [],
+    "result": "passed"
+  },
+  {
+    "name": "Chrome-手机视口",
+    "engine": "159.0.8154.58",
+    "width": 390,
+    "height": 844,
+    "firstOperableMs": 104,
+    "jsErrors": [],
+    "failedHTTP": [],
+    "result": "passed"
+  },
+  {
+    "name": "WebKit-平板视口",
+    "engine": "26.5",
+    "width": 820,
+    "height": 1180,
+    "firstOperableMs": 5633,
+    "jsErrors": [],
+    "failedHTTP": [],
+    "result": "passed"
+  },
+  {
+    "name": "WebKit-手机竖屏",
+    "engine": "26.5",
+    "width": 390,
+    "height": 844,
+    "firstOperableMs": 4021,
+    "jsErrors": [],
+    "failedHTTP": [],
+    "result": "passed"
+  },
+  {
+    "name": "WebKit-手机横屏",
+    "engine": "26.5",
+    "width": 844,
+    "height": 390,
+    "firstOperableMs": 4686,
+    "jsErrors": [],
+    "failedHTTP": [],
+    "result": "passed"
+  },
+  {
+    "name": "Chrome-平板横屏",
+    "engine": "159.0.8154.58",
+    "width": 1180,
+    "height": 820,
+    "firstOperableMs": 126,
+    "jsErrors": [],
+    "failedHTTP": [],
+    "result": "passed"
+  },
+  {
+    "name": "Firefox-桌面",
+    "engine": "153.0",
+    "width": 1280,
+    "height": 760,
+    "firstOperableMs": 1301,
+    "jsErrors": [],
+    "failedHTTP": [],
+    "result": "passed"
+  }
+]

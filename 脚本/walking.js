@@ -26,7 +26,7 @@ export class WalkingSpace{
   const handles=[]
   const solids=[],floorsHere=[],wet=[];const matrix=new T.Matrix4(),instance=new T.Matrix4(),bounds=new T.Box3()
   root.traverse(o=>{
-   if(!o.isMesh||o.material?.name==='11 河岸草叶'||(k==='avenue'&&!/灰褐树皮|护干布|阳极氧化铝/.test(o.name)))return
+   if(!o.isMesh||o.userData.walkCollision===false||o.material?.name==='11 河岸草叶'||(k==='avenue'&&!/灰褐树皮|护干布|阳极氧化铝/.test(o.name)))return
    const n=o.name+' '+(o.parent?.name||''),isTree=k==='planting'
    if(isTree&&!/落叶乔木|常绿乔木|幼树|树撑/.test(n))return
    if(o.isInstancedMesh||isTree){

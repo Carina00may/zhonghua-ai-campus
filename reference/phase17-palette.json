@@ -1,0 +1,132 @@
+{
+  "17 蓝黑层压板面": {
+    "sRGB": "#263D55",
+    "roughness": 0.26,
+    "metallic": 0.24
+  },
+  "17 板边铝框": {
+    "sRGB": "#A5AFB5",
+    "roughness": 0.37,
+    "metallic": 0.68
+  },
+  "17 屋面压条": {
+    "sRGB": "#59656C",
+    "roughness": 0.52,
+    "metallic": 0.48
+  },
+  "17 预制灰色支座": {
+    "sRGB": "#AAACA7",
+    "roughness": 0.83,
+    "metallic": 0
+  },
+  "17 设备外壳": {
+    "sRGB": "#D6D9D5",
+    "roughness": 0.47,
+    "metallic": 0.43
+  },
+  "17 风口扇叶": {
+    "sRGB": "#59646A",
+    "roughness": 0.59,
+    "metallic": 0.36
+  },
+  "17 池厅清水梁": {
+    "sRGB": "#A6ABA5",
+    "roughness": 0.73,
+    "metallic": 0
+  },
+  "17 池厅浅灰墙板": {
+    "sRGB": "#D8D9D1",
+    "roughness": 0.78,
+    "metallic": 0
+  },
+  "17 池畔烤漆绿铝": {
+    "sRGB": "#427D64",
+    "roughness": 0.42,
+    "metallic": 0.4
+  },
+  "17 泳池方窗深色窗框": {
+    "sRGB": "#48604B",
+    "roughness": 0.45,
+    "metallic": 0.32
+  },
+  "17 泳池后廊背墙": {
+    "sRGB": "#97947C",
+    "roughness": 0.82,
+    "metallic": 0
+  },
+  "17 浅蓝釉面池砖": {
+    "sRGB": "#56B9CB",
+    "roughness": 0.33,
+    "metallic": 0
+  },
+  "17 池沿白瓷砖": {
+    "sRGB": "#DCDDD4",
+    "roughness": 0.32,
+    "metallic": 0
+  },
+  "17 深青泳道嵌砖": {
+    "sRGB": "#1F4049",
+    "roughness": 0.39,
+    "metallic": 0
+  },
+  "17 池水": {
+    "sRGB": "#4EB4C3",
+    "roughness": 0.095,
+    "metallic": 0
+  },
+  "17 细孔板暖白": {
+    "sRGB": "#E1DFD6",
+    "roughness": 0.77,
+    "metallic": 0
+  },
+  "17 篮球馆木格栅": {
+    "sRGB": "#BD8A52",
+    "roughness": 0.52,
+    "metallic": 0
+  },
+  "17 灯槽暗衬": {
+    "sRGB": "#514C45",
+    "roughness": 0.79,
+    "metallic": 0
+  },
+  "17 乳白灯面": {
+    "sRGB": "#FFF7E6",
+    "roughness": 0.43,
+    "metallic": 0
+  },
+  "17 休闲厅染色曲木": {
+    "sRGB": "#AA6D43",
+    "roughness": 0.49,
+    "metallic": 0
+  },
+  "17 休闲厅细管钢架": {
+    "sRGB": "#ABB2B1",
+    "roughness": 0.36,
+    "metallic": 0.65
+  },
+  "17 篮架白色粉末涂层": {
+    "sRGB": "#D9DAD3",
+    "roughness": 0.44,
+    "metallic": 0.32
+  },
+  "17 静音舱蓝灰吸声面": {
+    "sRGB": "#657785",
+    "roughness": 0.87,
+    "metallic": 0
+  },
+  "17 静音舱灰铝外壳": {
+    "sRGB": "#99A2AB",
+    "roughness": 0.43,
+    "metallic": 0.39
+  },
+  "17 场心草皮近景": {
+    "sRGB": "#4A6F36",
+    "roughness": 0.89,
+    "metallic": 0
+  },
+  "17 跑道基面近景": {
+    "sRGB": "#597778",
+    "roughness": 0.91,
+    "metallic": 0
+  }
+}

@@ -12,6 +12,10 @@ export function floorReflection(campus){
   if(targetAllocated && campus.level==='low'){target.dispose();targetAllocated=false}
   const {x,y,z}=camera.position;let floor=null
   if(x>-122&&x< -37&&z>54&&z<130&&y<3.45)floor=.205
+  // Use the existing reflection target for the water when looking across the pool.
+  const dx=x+43.89,dz=106.90-z
+  const along=-.69044*dx+.72339*dz,across=-.72339*dx-.69044*dz
+  if(along>-3&&along<28&&across>-2.7&&across<17&&y>.21&&y<7.0)floor=.085
   if(x>-108&&x< -46&&z>-31&&z<2&&y<3.45)floor=.18
   if(x>22&&x<106&&z>64&&z<111&&y>.4&&y<13)floor=y>9.05?8.66:y>4.78?4.38:.16
   if(x>-45&&x<45&&z>132&&z<196&&y<3.5)floor=.18

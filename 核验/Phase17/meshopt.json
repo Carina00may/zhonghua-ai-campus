@@ -1,0 +1,50 @@
+[
+  {
+    "name": "field.glb",
+    "sourceBytes": 255108,
+    "packedBytes": 226116,
+    "byteVerifiedViews": 8
+  },
+  {
+    "name": "interior-ZHC-003.glb",
+    "sourceBytes": 311532,
+    "packedBytes": 158352,
+    "byteVerifiedViews": 40
+  },
+  {
+    "name": "juewen-shell.glb",
+    "sourceBytes": 145724,
+    "packedBytes": 144452,
+    "byteVerifiedViews": 3
+  },
+  {
+    "name": "juewen.glb",
+    "sourceBytes": 2172364,
+    "packedBytes": 1654644,
+    "byteVerifiedViews": 35
+  },
+  {
+    "name": "library-finish.glb",
+    "sourceBytes": 28296,
+    "packedBytes": 16792,
+    "byteVerifiedViews": 8
+  },
+  {
+    "name": "plaza.glb",
+    "sourceBytes": 2231344,
+    "packedBytes": 1302288,
+    "byteVerifiedViews": 76
+  },
+  {
+    "name": "reading-lounge.glb",
+    "sourceBytes": 99360,
+    "packedBytes": 79300,
+    "byteVerifiedViews": 10
+  },
+  {
+    "name": "teaching.glb",
+    "sourceBytes": 1501484,
+    "packedBytes": 600016,
+    "byteVerifiedViews": 30
+  }
+]

@@ -1,0 +1,92 @@
+{
+  "grid": [
+    16,
+    9
+  ],
+  "samplesPerCell": 256,
+  "excursion": 44,
+  "recovery": 12,
+  "results": [
+    {
+      "name": "校名近景",
+      "samples": 83,
+      "durationMs": 4192,
+      "minimum": 129,
+      "maximum": 219,
+      "candidates": []
+    },
+    {
+      "name": "起孟楼绿色桁架",
+      "samples": 85,
+      "durationMs": 4207,
+      "minimum": 135,
+      "maximum": 213,
+      "candidates": []
+    },
+    {
+      "name": "元培楼与草坪",
+      "samples": 85,
+      "durationMs": 4211,
+      "minimum": 123,
+      "maximum": 216,
+      "candidates": []
+    },
+    {
+      "name": "厥文楼外观",
+      "samples": 85,
+      "durationMs": 4210,
+      "minimum": 111,
+      "maximum": 223,
+      "candidates": []
+    },
+    {
+      "name": "剧场观众厅",
+      "samples": 85,
+      "durationMs": 4212,
+      "minimum": 34,
+      "maximum": 166,
+      "candidates": []
+    },
+    {
+      "name": "小雨河岸",
+      "samples": 85,
+      "durationMs": 4212,
+      "minimum": 133,
+      "maximum": 216,
+      "candidates": []
+    },
+    {
+      "name": "夜间校园",
+      "samples": 85,
+      "durationMs": 4206,
+      "minimum": 41,
+      "maximum": 111,
+      "candidates": []
+    },
+    {
+      "name": "泳池",
+      "samples": 85,
+      "durationMs": 4208,
+      "minimum": 137,
+      "maximum": 186,
+      "candidates": []
+    },
+    {
+      "name": "篮球场",
+      "samples": 85,
+      "durationMs": 4213,
+      "minimum": 125,
+      "maximum": 193,
+      "candidates": []
+    },
+    {
+      "name": "运动场",
+      "samples": 84,
+      "durationMs": 4178,
+      "minimum": 141,
+      "maximum": 216,
+      "candidates": []
+    }
+  ],
+  "errors": []
+}
