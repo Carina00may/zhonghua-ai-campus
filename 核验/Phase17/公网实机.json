@@ -1,0 +1,112 @@
+{
+  "url": "https://carina00may.github.io/zhonghua-ai-campus/",
+  "browser": "159.0.8154.58",
+  "events": [
+    "图书馆入口、三维画面与分区资源",
+    "首层休闲家具、三层球馆与起孟楼泳池",
+    "码头、舞台与工业互联网实训室",
+    "四个地点及单镜配音逐条下载与浏览器解码",
+    "轻量图文、炎培楼配音完整播放",
+    "邀请函可打开，公网静态版关闭资料收集"
+  ],
+  "hashes": {
+    "campus.html": {
+      "sha256": "08428dac2649ce492353fef474ea65fa364f205e22ecfb3c1f6a87e32a552d9f",
+      "matches": true
+    },
+    "boot3d.js": {
+      "sha256": "9f690cf135d903ffac552eb10fe8cda8e756d24c82b154470fbd994afb8f75de",
+      "matches": true
+    },
+    "campus-drawing.svg": {
+      "sha256": "f1a9beef5dcabc3ef410b4938d546aa4474c205638f7bcfc138104f7c6032e5e",
+      "matches": true
+    },
+    "journey.css": {
+      "sha256": "1a1ea4c8a68d1cc13018ba7b4c4041284bf5a3de3ad11335598ae8241c36cdc9",
+      "matches": true
+    },
+    "preview.js": {
+      "sha256": "5783cd326d997778dcd6bc064cfc7b52170b5d30af4bfcd4a309ea00536a7b31",
+      "matches": true
+    },
+    "overview.glb": {
+      "sha256": "02c9cdeb9a4a5d0bd7a2b1ba1389dbb194b8db55bf69dfe4f2d73d258a35cab6",
+      "matches": true
+    },
+    "visit-registration.json": {
+      "sha256": "3f6d726f97377b049015ab674286b06dd696009d01f8402080b7bf0a1a83e90d",
+      "matches": true
+    },
+    "公共空间机位.json": {
+      "sha256": "e12a2714b3ed210abd60c024719bd5904bf41821502b3becb295b95d9c6b500b",
+      "matches": true
+    },
+    "voice.json": {
+      "sha256": "a08ef84f296baef28841686933960d8d70e03ac38de2b5bd0e8d409aa1c8b070",
+      "matches": true
+    },
+    "特写机位.json": {
+      "sha256": "5cc150bf9d8c84c1f1b38adf85ec5223a89ac6cc9447e9cae9ac8b4e732bbdf9",
+      "matches": true
+    },
+    "reading-library.glb": {
+      "sha256": "2648624528a14a345eb657b3d800cc36534a70455de1cfbcaebdace75a4decf8",
+      "matches": true
+    },
+    "juewen.glb": {
+      "sha256": "ef9a6764ea96c5c16813efb43793d32f459ea5c61c550dd7f6a13983c32c807b",
+      "matches": true
+    },
+    "library-finish.glb": {
+      "sha256": "f691891c3133a7b73eb541fe45f6dde54a6d839a72ee833651925c48a01947e0",
+      "matches": true
+    },
+    "reading-lounge.glb": {
+      "sha256": "84e8a0430e636f0899a5b432088394d3f6d7a3c4303ad2877df43a4b9d224e8f",
+      "matches": true
+    },
+    "plaza.glb": {
+      "sha256": "e7a419ac8e46e5698c9ccf46b1bd6a56781800f90291a5c36c0c4b8eddeef5fe",
+      "matches": true
+    },
+    "interior-ZHC-003.glb": {
+      "sha256": "1a51012b6714d055bf0596f872f12e54b0f1d354d39ceabf5ec8018fe11fdeb7",
+      "matches": true
+    },
+    "interior-ZHC-005-study.glb": {
+      "sha256": "40a82911b08857c2d57dc520b874b6325583fc620751a12379175fdce49cf863",
+      "matches": true
+    },
+    "dock.glb": {
+      "sha256": "6b142c2585d19579154f154259a5f888cfa2061296325432580ba00395b2b98e",
+      "matches": true
+    },
+    "stage-finish.glb": {
+      "sha256": "121031256a00cd529ad5cd4a2bd677b5d419cb0507c9b54a358ffe487e530222",
+      "matches": true
+    },
+    "voice/place-ZHC-003.m4a": {
+      "sha256": "0dd210ff5f45105221656adc176111cba6e33ba978dac062a39241778121eca6",
+      "matches": true
+    },
+    "voice/place-ZHC-004.m4a": {
+      "sha256": "381ae30238bc6f9ddfd0d67a87266e523551ab32ee45beb50047273e2a74c343",
+      "matches": true
+    },
+    "voice/discovery-4.m4a": {
+      "sha256": "3ef3979e5aff83332e599ba4563523484d23d988a7413bdc22d044d9a5f8fa97",
+      "matches": true
+    },
+    "voice/everyday-4.m4a": {
+      "sha256": "777ea42df7f68f7b1093a5e098b817c5ad92c580f511b1d145450479a5f4f318",
+      "matches": true
+    },
+    "voice/place-ZHC-005.m4a": {
+      "sha256": "cc39c0bd5b011910fa83e359bb9ab3f5d28aea0313e4190b35bef87e3b2984af",
+      "matches": true
+    }
+  },
+  "errors": [],
+  "bad": []
+}
