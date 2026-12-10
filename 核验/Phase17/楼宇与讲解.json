@@ -66,7 +66,7 @@
     },
     {
       "query": "厥文楼每层有什么",
-      "answer": "厥文楼是学生文体中心。一层是设有多组桌椅的公共休闲空间，二层是图书馆，三层是篮球场。可以从特色体验切换楼层。"
+      "answer": "厥文楼是学生文体中心。一层休闲厅有木背椅和窗边桌。二层是图书馆，书架旁有静音舱。三层是篮球场，两侧篮架从木格栅下悬吊。"
     },
     {
       "query": "思危楼和厥文楼有什么区别",
@@ -82,7 +82,7 @@
       "caption": "这里是思危楼，学生活动中心。你看，公共活动厅外的连桥，像不像一条空中的走廊？",
       "pins": [],
       "audio": "discovery-1.m4a",
-      "currentTime": 1.419699
+      "currentTime": 1.010308
     },
     {
       "chapterIndex": 3,
@@ -94,7 +94,7 @@
         "ZHC-004"
       ],
       "audio": "discovery-2.m4a",
-      "currentTime": 1.198985
+      "currentTime": 1.012311
     },
     {
       "chapterIndex": 3,
@@ -106,19 +106,19 @@
         "ZHC-009"
       ],
       "audio": "discovery-3.m4a",
-      "currentTime": 1.049317
+      "currentTime": 1.01213
     },
     {
       "chapterIndex": 3,
       "index": 3,
       "buildingId": "ZHC-004",
       "label": "厥文楼 · 三层篮球场",
-      "caption": "再去厥文楼三层看看。球场就在这里，楼下是图书馆。",
+      "caption": "到了厥文楼三层。你看，两边的篮架从木格栅下面吊下来，球场尽头的墙缝里透着光。",
       "pins": [
         "ZHC-004"
       ],
       "audio": "discovery-4.m4a",
-      "currentTime": 1.334108
+      "currentTime": 1.008607
     },
     {
       "chapterIndex": 3,
@@ -128,7 +128,7 @@
       "caption": "朱雀河到了。沿岸这片蓝色，是一块块浮筒拼起来的。我们去水面上看看吧。",
       "pins": [],
       "audio": "discovery-5.m4a",
-      "currentTime": 2.216202
+      "currentTime": 1.009818
     },
     {
       "chapterIndex": 4,
@@ -140,7 +140,7 @@
         "ZHC-003"
       ],
       "audio": "everyday-1.m4a",
-      "currentTime": 2.808739
+      "currentTime": 1.014601
     },
     {
       "chapterIndex": 4,
@@ -150,7 +150,7 @@
       "caption": "坐到餐厅窗边，你会选靠近朋友的位子，还是留给风景的位子？",
       "pins": [],
       "audio": "everyday-2.m4a",
-      "currentTime": 1.106735
+      "currentTime": 1.003762
     },
     {
       "chapterIndex": 4,
@@ -160,19 +160,19 @@
       "caption": "从桥边看朱雀河，岸上的树没有动，水里的倒影怎么一直在摇？",
       "pins": [],
       "audio": "everyday-3.m4a",
-      "currentTime": 1.008059
+      "currentTime": 1.009263
     },
     {
       "chapterIndex": 4,
       "index": 3,
       "buildingId": "ZHC-004",
       "label": "厥文楼 · 一层休闲厅",
-      "caption": "这一站是厥文楼的一层。老师和同学可以在这些桌椅间歇歇脚。",
+      "caption": "这里是厥文楼一层。沿着顶上的灯带往前看，一排排木背椅，就摆在休闲厅的长窗之间。",
       "pins": [
         "ZHC-004"
       ],
       "audio": "everyday-4.m4a",
-      "currentTime": 1.021983
+      "currentTime": 1.009651
     },
     {
       "chapterIndex": 5,
@@ -184,7 +184,7 @@
         "ZHC-008"
       ],
       "audio": "theatre-1.m4a",
-      "currentTime": 1.00928
+      "currentTime": 1.01445
     },
     {
       "chapterIndex": 5,
@@ -194,7 +194,7 @@
       "caption": "穿过前厅，我把脚步放慢。接下来，我们就要走进观众厅了。",
       "pins": [],
       "audio": "theatre-2.m4a",
-      "currentTime": 1.010323
+      "currentTime": 1.015716
     },
     {
       "chapterIndex": 5,
@@ -206,7 +206,7 @@
         "ZHC-008"
       ],
       "audio": "theatre-3.m4a",
-      "currentTime": 1.011612
+      "currentTime": 1.014731
     }
   ],
   "errors": [],

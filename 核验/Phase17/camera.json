@@ -79,7 +79,7 @@
     },
     {
       "shot": "三层篮球场",
-      "steps": 10,
+      "steps": 9,
       "radius": 0.3,
       "hits": [],
       "blockedByRoomOrFurniture": []
@@ -114,7 +114,7 @@
     },
     {
       "shot": "一层休闲厅",
-      "steps": 10,
+      "steps": 9,
       "radius": 0.3,
       "hits": [],
       "blockedByRoomOrFurniture": []
