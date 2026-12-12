@@ -1,0 +1,56 @@
+{
+  "url": "https://carina00may.github.io/zhonghua-ai-campus/",
+  "browser": "159.0.8154.58",
+  "visits": [
+    "阶梯教室",
+    "工业互联网实训室",
+    "炎培楼二层回廊",
+    "炎培楼中庭"
+  ],
+  "audio": {
+    "learning": {
+      "duration": 16.179854166666665,
+      "subtitleEnd": 15.89,
+      "voice": "b2f76aeab0f0-16mixA"
+    },
+    "place-ZHC-001": {
+      "duration": 8.967270833333334,
+      "subtitleEnd": 8.677,
+      "voice": "130b99667a34-16mixA"
+    },
+    "place-ZHC-005": {
+      "duration": 9.671395833333333,
+      "subtitleEnd": 9.381,
+      "voice": "3d2ab6f315e3-16mixA"
+    }
+  },
+  "hashes": {
+    "campus.html": "670a8b3816f73e0755319438e179f26c9484f8f21ce05a2541cbe28d5e140d50",
+    "boot3d.js": "c72cd63a257894eb82c0e8116553c22b70a2573e5983850aee9b9b7e545c70d7",
+    "preview.js": "eb49ec1d0a4bd5819a18baf9698c85c8e6ee6140be80034ef5419082dac485ff",
+    "journey.css": "a37b32df53fa55f0dc02cecf72bff420d6492a63503f8a4ef7b00dbd138e087d",
+    "overview.glb": "363a0365323f7c3b38f9735e5bb547de2bacc73a163f7cab9763b0f72c605335",
+    "teaching.glb": "19698efdab0b2aea361963ac5359bbf8cb91b07b68d491f5841bbaa543fafcea",
+    "yanpei-shell.glb": "0a9262ca741a0951b948feccb1e8d195b272af61da6b8570a184b202c9c9f18a",
+    "interior-ZHC-001.glb": "3f696a7fd51abf0b1358f869141059476a85a96966b7c4a5714dbb2661b6987d",
+    "interior-ZHC-005.glb": "8e9ee4a5c9b68cb682da5d6b6fea408d6d881afd0e0b0ea5533a256ff157f97a",
+    "interior-ZHC-005-study.glb": "e5593e863e5ba8ddc5e8bbe50e9cbcd060f087ee0cd931dab26c76f95dd7029b",
+    "校园路网.json": "68477dd3e7307269547e557ecb70fa48e0ebe2b1c59fd6f4c70d3bd881709411",
+    "机位与室内照明.json": "9a543ce8532a91fec2e5dc2c0f7aad515db5da5529bbb7d9dc8cc6be0f2f859a",
+    "visit-registration.json": "3f6d726f97377b049015ab674286b06dd696009d01f8402080b7bf0a1a83e90d",
+    "voice.json": "2f33c2765336f8e5cd73fa23216f3ec2690866bea4c683f5da59731a3e2d4e32"
+  },
+  "priorFeatures": [
+    "一层休闲厅",
+    "三层篮球场",
+    "赛艇码头",
+    "游泳馆池厅",
+    "观众厅",
+    "故事第二章"
+  ],
+  "lite": true,
+  "invitation": true,
+  "apiRequests": [],
+  "errors": [],
+  "failures": []
+}

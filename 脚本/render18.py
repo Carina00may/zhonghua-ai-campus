@@ -5,9 +5,19 @@ import sys,os
 series=sys.argv[sys.argv.index('--')+1]
 r=Path.cwd();s=bpy.context.scene;s.render.engine='CYCLES';s.cycles.samples=16;s.cycles.use_denoising=True;s.cycles.max_bounces=6
 pref=bpy.context.preferences.addons['cycles'].preferences
-pref.compute_device_type='METAL';pref.refresh_devices()
-for d in pref.devices:d.use=d.type=='METAL'
-if any(d.use for d in pref.devices):s.cycles.device='GPU'
+# Use an available local backend. CPU Cycles renders the same validation poses.
+s.cycles.device = 'CPU'
+for backend in ('METAL', 'OPTIX', 'CUDA', 'HIP', 'ONEAPI'):
+    try:
+        pref.compute_device_type = backend
+        pref.refresh_devices()
+    except (TypeError, RuntimeError):
+        continue
+    if any(device.type == backend for device in pref.devices):
+        for device in pref.devices:
+            device.use = device.type == backend
+        s.cycles.device = 'GPU'
+        break
 s.render.resolution_x=1280;s.render.resolution_y=720;s.render.resolution_percentage=100
 s.render.use_sequencer=False;s.render.use_compositing=False;s.render.image_settings.file_format='JPEG';s.render.image_settings.quality=92
 ns={};exec(bpy.data.texts['07 环境预设.py'].as_string(),ns);ns['environment']('春季',11,'晴天',.16)
