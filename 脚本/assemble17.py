@@ -4,8 +4,6 @@ import struct
 import sys
 from pathlib import Path
 
-baseline, deltas, target = map(Path, sys.argv[1:4])
-removed = json.loads((deltas/'removed.json').read_text())
 codec = 'EXT_meshopt_compression'
 
 
@@ -92,8 +90,11 @@ class Package:
         path.write_bytes(struct.pack('<4s4I',b'glTF',2,28+len(meta)+len(self.binary),len(meta),0x4e4f534a)+meta+
                          struct.pack('<I4s',len(self.binary),b'BIN\0')+self.binary)
 
-for path in sorted(deltas.glob('*.glb')):
-    result=Package()
-    result.add(baseline/path.name, removed.get(path.stem,[]))
-    result.add(path,[])
-    result.save(target/path.name)
+if __name__ == '__main__':
+    baseline, deltas, target = map(Path, sys.argv[1:4])
+    removed = json.loads((deltas/'removed.json').read_text())
+    for path in sorted(deltas.glob('*.glb')):
+        result=Package()
+        result.add(baseline/path.name, removed.get(path.stem,[]))
+        result.add(path,[])
+        result.save(target/path.name)

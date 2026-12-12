@@ -66,3 +66,5 @@ body:not(.cinema) #filmStory{display:none}.soundCorner{position:absolute;right:3
 .campusDrawing::before{content:"";position:absolute;width:min(90vw,1040px);height:68vh;background:center/contain no-repeat url("campus-drawing.svg");opacity:.32}
 .openingGuide{float:right;width:46px;height:52px;object-fit:contain;margin:0 0 4px 12px}
 @media(max-width:520px){.openingGuide{width:34px;height:38px}}
+
+#sceneTransition[data-kind=yuanpei] .yuanpei,#sceneTransition[data-kind=yanpei] .yanpei{display:block}

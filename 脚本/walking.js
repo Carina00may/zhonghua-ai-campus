@@ -58,7 +58,7 @@ export class WalkingSpace{
  }
  permitted(x,z){
   if(!inRing(x,z,this.map.boundary)&&!this.map.extra.some(r=>inRing(x,z,r)))return false
-  for(const b of this.map.private)if(b.some(r=>inRing(x,z,r)))return false
+  for(const b of this.map.private)if(b.some(r=>inRing(x,z,r)) && !(this.map.publicInterior||[]).some(r=>inRing(x,z,r)))return false
   return true
  }
  clear(x,z,h){

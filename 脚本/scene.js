@@ -138,7 +138,7 @@ export async function createCampus(renderer,overview,onRegion,validBuildingIds){
  }
  const proxyGroups=new Map(), entries=new Map()
  const proxyMaterial=new T.MeshStandardMaterial({vertexColors:true,roughness:.87,side:T.DoubleSide})
- const regionalKeys=['west','teaching','plaza','planting']
+ const regionalKeys=['west','teaching','yanpei-shell','plaza','planting']
  const overviewMesh=(await overview).scene
  overviewMesh.traverse(o=>{
   const k=o.userData.district
@@ -152,7 +152,7 @@ export async function createCampus(renderer,overview,onRegion,validBuildingIds){
  for(const [k,g] of proxyGroups){districts.set(k,g);scene.add(g)}
  const files={fixings:'近景安装件',details12:'细部12'}
  const bounds={
-  west:[-303,-131,-39,138],teaching:[-113,-112,87,104],plaza:[-55,88,65,211],
+  west:[-303,-131,-39,138],teaching:[15,-108,82,-2],'yanpei-shell':[-49,0,51,100],plaza:[-55,88,65,211],
   planting:[-298,-124,231,196],avenue:[46,113,145,210],'interior-ZHC-001':[18, -106, 78, -4],'interior-ZHC-002':[-116, -40, -49, 4],'interior-ZHC-003':[-118, 55, -38, 133],'interior-ZHC-005':[-47, 2, 50, 98],'interior-ZHC-006':[-213, -62, -132, 19],'interior-ZHC-007':[-148, -15, -89, 69],'interior-ZHC-P15':[-240, -125, -178, -26],
   details12:[-118,-105,103,185],joints:[-121,50,-37,136],fixings:[-121,-103,95,194]
  }
@@ -160,7 +160,7 @@ export async function createCampus(renderer,overview,onRegion,validBuildingIds){
   const [x,z,X,Z]=bounds[k]
   return Math.hypot(Math.max(0,x-p.x,p.x-X),Math.max(0,z-p.z,p.z-Z),Math.max(0,p.y-18))
  }
- const radius=k=>k==='planting'?95:k.startsWith('interior-')?23:k==='west'||k==='teaching'||k==='plaza'?105:53
+ const radius=k=>k==='planting'?95:k.startsWith('interior-')?23:regionalKeys.includes(k)?105:53
  function ensure(k,priority=1){
   const item=entries.get(k)
   if(item?.task)return item.task
@@ -203,7 +203,7 @@ export async function createCampus(renderer,overview,onRegion,validBuildingIds){
   }
  }
  async function ensureRoom(id){
-  const shell={'ZHC-001':'teaching','ZHC-005':'teaching','ZHC-002':'west','ZHC-003':'plaza','ZHC-008':'plaza'}[id]
+  const shell={'ZHC-001':'teaching','ZHC-005':'yanpei-shell','ZHC-002':'west','ZHC-003':'plaza','ZHC-008':'plaza'}[id]
   const regions=[shell,'interior-'+id,'details12'].filter(k=>bounds[k])
   await Promise.all(regions.map(k=>ensure(k)))
  }

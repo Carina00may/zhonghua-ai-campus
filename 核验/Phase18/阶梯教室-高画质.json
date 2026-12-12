@@ -1,0 +1,42 @@
+{
+  "chrome": "159.0.8154.58",
+  "url": "http://127.0.0.1:8920/campus.html#free",
+  "result": {
+    "overviewMs": 132.69999992847443,
+    "firstContentfulPaintMs": 72,
+    "overviewCompletedBytes": 2919761,
+    "overviewCompletedRequests": 24,
+    "readyRequests": 49,
+    "readyMs": 958.6000000238419,
+    "initialResourceBytes": 13489169,
+    "modelBytes": 5712368,
+    "modelFiles": [
+      "overview.glb",
+      "site.glb",
+      "entrance.glb",
+      "field.glb",
+      "forecourt.glb",
+      "perimeter.glb",
+      "turf.glb",
+      "juewen-shell.glb",
+      "river-ends.glb",
+      "ZHI-01.glb"
+    ],
+    "fps": 59.99532069969932,
+    "p95ms": 17.100000023841858,
+    "heap": 410286108,
+    "geometries": 497,
+    "textures": 50,
+    "frame": 557,
+    "calls": 646,
+    "triangles": 2180729,
+    "points": 0,
+    "lines": 0,
+    "qualitySelection": "high",
+    "shadowResolution": 2048,
+    "level": "high",
+    "ratio": 1
+  },
+  "errors": [],
+  "failed": []
+}

@@ -1,0 +1,116 @@
+{
+  "grid": [
+    16,
+    9
+  ],
+  "samplesPerCell": 256,
+  "excursion": 44,
+  "recovery": 12,
+  "results": [
+    {
+      "name": "元培草坪正面",
+      "samples": 42,
+      "durationMs": 4252,
+      "minimum": 94,
+      "maximum": 220,
+      "candidates": []
+    },
+    {
+      "name": "元培宿舍来向",
+      "samples": 85,
+      "durationMs": 4204,
+      "minimum": 94,
+      "maximum": 217,
+      "candidates": []
+    },
+    {
+      "name": "元培柱廊多入口",
+      "samples": 73,
+      "durationMs": 4197,
+      "minimum": 128,
+      "maximum": 216,
+      "candidates": []
+    },
+    {
+      "name": "元培翼间入口",
+      "samples": 43,
+      "durationMs": 4220,
+      "minimum": 120,
+      "maximum": 207,
+      "candidates": []
+    },
+    {
+      "name": "元培屋顶",
+      "samples": 43,
+      "durationMs": 4242,
+      "minimum": 100,
+      "maximum": 180,
+      "candidates": []
+    },
+    {
+      "name": "元培背面",
+      "samples": 39,
+      "durationMs": 4246,
+      "minimum": 129,
+      "maximum": 212,
+      "candidates": []
+    },
+    {
+      "name": "元培阶梯教室",
+      "samples": 42,
+      "durationMs": 4205,
+      "minimum": 91,
+      "maximum": 197,
+      "candidates": []
+    },
+    {
+      "name": "炎培街面",
+      "samples": 81,
+      "durationMs": 4194,
+      "minimum": 133,
+      "maximum": 214,
+      "candidates": []
+    },
+    {
+      "name": "炎培入口",
+      "samples": 81,
+      "durationMs": 4262,
+      "minimum": 139,
+      "maximum": 213,
+      "candidates": []
+    },
+    {
+      "name": "炎培中庭",
+      "samples": 44,
+      "durationMs": 4221,
+      "minimum": 108,
+      "maximum": 203,
+      "candidates": []
+    },
+    {
+      "name": "炎培二层",
+      "samples": 65,
+      "durationMs": 4239,
+      "minimum": 89,
+      "maximum": 205,
+      "candidates": []
+    },
+    {
+      "name": "炎培屋顶",
+      "samples": 30,
+      "durationMs": 4248,
+      "minimum": 96,
+      "maximum": 202,
+      "candidates": []
+    },
+    {
+      "name": "炎培实训室",
+      "samples": 58,
+      "durationMs": 4204,
+      "minimum": 126,
+      "maximum": 205,
+      "candidates": []
+    }
+  ],
+  "errors": []
+}

@@ -170,10 +170,15 @@ async function start(){
   if(features.levels.includes(name)||['赛艇码头','水上巡游'].includes(name))return features.open(name)
   const token=++state.revision,b=buildings.find(b=>b.rooms.includes(name))
   if(!b||!poses[name])return
-  const finish=beginTransition(rooms[name]?'theatre':'floors',name,rooms[name]?'属于想象力的舞台，即将开启。':'正在准备室内空间。')
+  const buildingCards={'ZHC-001':['yuanpei','每一个新的想法，都从这里开始。'],'ZHC-005':['yanpei','让知识在实践中生长。']}
+  const [kind,caption]=buildingCards[b.id]||(rooms[name]?['theatre','属于想象力的舞台，即将开启。']:['floors','正在准备室内空间。'])
+  const finish=beginTransition(kind,name,caption)
   try{
    if(rooms[name])await campus.loadTheatre()
-   await Promise.all([campus.ensureRoom(b.id),campus.rooms7.ensure(b.id)])
+   const jobs=[campus.ensureRoom(b.id),campus.rooms7.ensure(b.id)]
+   let completed=0
+   if(buildingCards[b.id])finish.progress(0,jobs.length)
+   await Promise.all(jobs.map(async job=>{await job;if(buildingCards[b.id])finish.progress(++completed,jobs.length)}))
   }catch{
    if(token===state.revision){
     panel('资源载入中断',name);btn($('actions'),'重新载入',()=>openRoom(name))
@@ -460,7 +465,7 @@ async function start(){
  const openingScene=(await overviewModel).scene
  openingScene.traverse(o=>{
   if(!o.isMesh)return
-  if(!['west','teaching','plaza','planting'].includes(o.userData.district))o.geometry.dispose()
+  if(!['west','teaching','yanpei-shell','plaza','planting'].includes(o.userData.district))o.geometry.dispose()
   o.material.dispose()
  })
  openingScene.clear()

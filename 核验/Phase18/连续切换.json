@@ -1,0 +1,196 @@
+{
+  "chrome": "159.0.8154.58",
+  "targetMinutes": 3,
+  "samples": [
+    {
+      "sec": 11.749,
+      "continuousSeconds": 11.749,
+      "view": "炎培楼中庭",
+      "heap": 321139623,
+      "geometries": 395,
+      "textures": 36,
+      "calls": 76,
+      "frame": 677,
+      "lost": false
+    },
+    {
+      "sec": 22.741,
+      "continuousSeconds": 22.741,
+      "view": "阶梯教室",
+      "heap": 359926408,
+      "geometries": 460,
+      "textures": 48,
+      "calls": 564,
+      "frame": 1168,
+      "lost": false
+    },
+    {
+      "sec": 33.51,
+      "continuousSeconds": 33.51,
+      "view": "炎培楼二层回廊",
+      "heap": 370999476,
+      "geometries": 471,
+      "textures": 48,
+      "calls": 273,
+      "frame": 1746,
+      "lost": false
+    },
+    {
+      "sec": 43.82,
+      "continuousSeconds": 43.82,
+      "view": "计算机房",
+      "heap": 350685675,
+      "geometries": 473,
+      "textures": 48,
+      "calls": 320,
+      "frame": 2307,
+      "lost": false
+    },
+    {
+      "sec": 54.04,
+      "continuousSeconds": 54.04,
+      "view": "工业互联网实训室",
+      "heap": 348249131,
+      "geometries": 478,
+      "textures": 49,
+      "calls": 270,
+      "frame": 2920,
+      "lost": false
+    },
+    {
+      "sec": 66.342,
+      "continuousSeconds": 66.342,
+      "view": "水上巡游",
+      "heap": 365523648,
+      "geometries": 519,
+      "textures": 53,
+      "calls": 963,
+      "frame": 3250,
+      "lost": false
+    },
+    {
+      "sec": 76.907,
+      "continuousSeconds": 76.907,
+      "view": "自由探索",
+      "heap": 383165574,
+      "geometries": 519,
+      "textures": 53,
+      "calls": 751,
+      "frame": 3607,
+      "lost": false
+    },
+    {
+      "sec": 87.549,
+      "continuousSeconds": 87.549,
+      "view": "故事",
+      "heap": 381552974,
+      "geometries": 528,
+      "textures": 52,
+      "calls": 550,
+      "frame": 4157,
+      "lost": false,
+      "postGC": 26203988
+    },
+    {
+      "sec": 97.797,
+      "continuousSeconds": 97.797,
+      "view": "炎培楼中庭",
+      "heap": 364513617,
+      "geometries": 529,
+      "textures": 52,
+      "calls": 300,
+      "frame": 4754,
+      "lost": false
+    },
+    {
+      "sec": 108.253,
+      "continuousSeconds": 108.253,
+      "view": "阶梯教室",
+      "heap": 367838126,
+      "geometries": 531,
+      "textures": 52,
+      "calls": 595,
+      "frame": 5215,
+      "lost": false
+    },
+    {
+      "sec": 118.495,
+      "continuousSeconds": 118.495,
+      "view": "炎培楼二层回廊",
+      "heap": 367782519,
+      "geometries": 531,
+      "textures": 52,
+      "calls": 274,
+      "frame": 5767,
+      "lost": false
+    },
+    {
+      "sec": 128.761,
+      "continuousSeconds": 128.761,
+      "view": "计算机房",
+      "heap": 364723779,
+      "geometries": 516,
+      "textures": 52,
+      "calls": 320,
+      "frame": 6383,
+      "lost": false
+    },
+    {
+      "sec": 138.924,
+      "continuousSeconds": 138.924,
+      "view": "工业互联网实训室",
+      "heap": 368901235,
+      "geometries": 516,
+      "textures": 52,
+      "calls": 269,
+      "frame": 6924,
+      "lost": false
+    },
+    {
+      "sec": 149.267,
+      "continuousSeconds": 149.267,
+      "view": "水上巡游",
+      "heap": 384578880,
+      "geometries": 524,
+      "textures": 52,
+      "calls": 153,
+      "frame": 7513,
+      "lost": false
+    },
+    {
+      "sec": 159.529,
+      "continuousSeconds": 159.529,
+      "view": "自由探索",
+      "heap": 366604855,
+      "geometries": 524,
+      "textures": 53,
+      "calls": 152,
+      "frame": 8147,
+      "lost": false
+    },
+    {
+      "sec": 170.309,
+      "continuousSeconds": 170.309,
+      "view": "故事",
+      "heap": 375240564,
+      "geometries": 575,
+      "textures": 56,
+      "calls": 614,
+      "frame": 8853,
+      "lost": false,
+      "postGC": 27975712
+    },
+    {
+      "sec": 180.525,
+      "continuousSeconds": 180.525,
+      "view": "炎培楼中庭",
+      "heap": 369491366,
+      "geometries": 575,
+      "textures": 54,
+      "calls": 405,
+      "frame": 9467,
+      "lost": false
+    }
+  ],
+  "errors": []
+}

@@ -15,4 +15,4 @@ const timer=setTimeout(()=>{
  const link=document.getElementById('retry3d')
  if(link&&!window.campusTest){link.href=location.href;link.hidden=false}
 },18000)
-import('./preview.js?v=5783cd326d99').catch(()=>location.replace('lite.html?reason=load'))
+import('./preview.js?v=eb49ec1d0a4b').catch(()=>location.replace('lite.html?reason=load'))

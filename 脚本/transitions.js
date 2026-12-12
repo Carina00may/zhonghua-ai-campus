@@ -14,7 +14,9 @@ export function beginTransition(kind,title,caption){
   node.querySelector('strong').textContent = title
   node.querySelector('span').textContent = caption
   delay = setTimeout(()=>{if(ticket===serial)node.hidden=false},180)
-  return ()=>{if(ticket===serial)clearTransition()}
+  const finish=()=>{if(ticket===serial)clearTransition()}
+  finish.progress=(done,total)=>{if(ticket===serial)node.querySelector('span').textContent=caption+'　'+done+' / '+total}
+  return finish
 }
 
 export function showTransitionError(title,retry){

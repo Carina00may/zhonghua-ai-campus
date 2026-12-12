@@ -53,7 +53,7 @@ function tree(mesh) {
     }
   }
 }
-for (const district of ['site','teaching','west','plaza','field','juewen-shell','entrance','planting','perimeter']) {
+for (const district of ['site','teaching','yanpei-shell','west','plaza','field','juewen-shell','entrance','planting','perimeter']) {
   const buffer = await readFile(new URL(district+'.glb',web))
   const {scene} = await loader.parseAsync(buffer.buffer.slice(buffer.byteOffset,buffer.byteOffset+buffer.byteLength),'')
   scene.updateMatrixWorld(true)

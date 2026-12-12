@@ -1,0 +1,12 @@
+{
+  "asset": "Yanpei",
+  "totalObjects": 461,
+  "meshes": 317,
+  "cameras": 6,
+  "lights": 136,
+  "buildingIDs": [
+    "ZHC-005"
+  ],
+  "images": 9,
+  "unpackedImages": []
+}

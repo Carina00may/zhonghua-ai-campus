@@ -1,0 +1,31 @@
+{
+  "errors": [],
+  "report": [
+    {
+      "name": "元培楼",
+      "waypoints": 9,
+      "reached": 9,
+      "foot": [
+        18.05,
+        0.09000000357627869,
+        -33
+      ],
+      "seconds": 39.773,
+      "frames": 1345,
+      "lost": false
+    },
+    {
+      "name": "炎培楼",
+      "waypoints": 7,
+      "reached": 7,
+      "foot": [
+        -11.39199848,
+        4.760000228881836,
+        25.867348439999997
+      ],
+      "seconds": 27.6475,
+      "frames": 1033,
+      "lost": false
+    }
+  ]
+}

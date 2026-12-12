@@ -1,0 +1,338 @@
+[
+  {
+    "file": "ZHI-01.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "avenue.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "dock.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "eight.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "entrance.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "field.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "forecourt.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "interior-ZHC-001-study.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "interior-ZHC-001.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "interior-ZHC-002.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "interior-ZHC-003.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "interior-ZHC-005-study.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "interior-ZHC-005.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "interior-ZHC-006.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "interior-ZHC-007.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "interior-ZHC-P15.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "joints.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "juewen-shell.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "juewen.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "lawn-sign.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "library-finish.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "overview.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "perimeter.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "planting.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "plaza.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "reading-library.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "reading-lounge.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "reading.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "river-ends.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "site.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "stage-finish.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "teaching.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "theatre.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "turf.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "west.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "yanpei-shell.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "公共家具.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "剧场灯面.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "室内结构.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "家具轮廓.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "细部12.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  },
+  {
+    "file": "近景安装件.glb",
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "truncated": false,
+    "issues": []
+  }
+]
